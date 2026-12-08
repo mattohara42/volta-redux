@@ -76,6 +76,9 @@ func configure(size: Vector2) -> void:
 
 ## Layer 4, matching `scenes/sword.tscn`'s `collision_layer`.
 const SWORD_LAYER: int = 1 << 3
+## The hit's weight, held and shaken by the sword's own numbers, since every
+## kill in this game is a sword's (thrown, recalled or slashed).
+const SWORD: SwordConfig = preload("res://config/sword.tres")
 
 
 func _on_area_entered(area: Area2D) -> void:
@@ -113,6 +116,8 @@ func _defeat() -> void:
 		EnemyGhost.of(_sprite.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D, get_parent())
 	Burst.emit(get_parent(), global_position, Burst.Kind.CHITIN)
 	Sfx.play(self, Sfx.CONFIG.kill, true)
+	Shake.kick(self, SWORD.shake_kill, SWORD.shake_kill_seconds)
+	HitStop.kick(self, SWORD.hit_stop_kill)
 	defeated.emit(global_position)
 	_fall()
 

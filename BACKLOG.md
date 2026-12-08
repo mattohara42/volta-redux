@@ -140,6 +140,15 @@ needed rather than optional, because the content is about to exist.
   `Backdrop`'s Works and Hall styles (Acts 3 and 4) are drawn by no room;
   only Cavern is, behind the ride out. Keep them as fallbacks or delete them.
 
+## From the design review (2026-12-08)
+
+- **The catch pays**: an in-air catch gives a small hop, capped well below a
+  storey so it never jumps one. The review's fourth change, held until S1's
+  first three are judged.
+- **A sword carries fire** for one flight after passing through a brazier,
+  lighting what it touches.
+- **A recall drags light things home** with the sword: a loose plank, a gem.
+
 ## Deferred from v1 deliberately
 
 - **A forgiving mode, for a kid.** Checkpoint density, hazard lethality and

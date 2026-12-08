@@ -19,6 +19,10 @@ signal destroyed
 
 @export var config: SwordConfig
 @export var world: WorldConfig
+## Which rules this sword obeys (`SwordRules`). The scene's default is the
+## game as it was; the thrower hands over its own at `launch`, which is how
+## F3 reaches a sword already in the air on its next throw, not this one.
+@export var rules: SwordRules
 
 ## How deep the standable surface of an embedded sword is, px. Thin, because a
 ## sword is thin, and the player stands on its top edge.
@@ -73,6 +77,9 @@ var _hum: AudioStreamPlayer2D
 ## Whether the step that destroyed it was a live barrier, which sounds
 ## different from a sword breaking on stone.
 var _burnt := false
+## Whether the fall it just started is a clang off stone or armour
+## (`SwordRules.stone_drops`) rather than a return that ran out.
+var _clanged := false
 
 @onready var _shape: CollisionShape2D = $CollisionShape2D
 ## The one-tile ledge an embedded sword becomes. A separate body because an
@@ -171,7 +178,9 @@ func killed() -> void:
 
 ## Called by whoever threw it. `direction` is -1 or 1: the sword has no arc and
 ## no vertical aim, which is the whole point of the flat return.
-func launch(thrower: Node2D, direction: float) -> void:
+func launch(thrower: Node2D, direction: float, with_rules: SwordRules = null) -> void:
+	if with_rules != null:
+		rules = with_rules
 	_thrower = thrower
 	global_position = thrower.global_position
 	_velocity = Vector2(signf(direction) * config.speed, 0.0)
@@ -208,7 +217,14 @@ func _physics_process(delta: float) -> void:
 		),
 		_landed,
 		_recalled,
-		_yank_speed != 0.0
+		_yank_speed != 0.0,
+		rules != null and rules.return_cuts,
+		rules != null and rules.stone_drops
+	)
+	_clanged = (
+		next == SwordFlight.State.FALLING
+		and (state == SwordFlight.State.FLYING or state == SwordFlight.State.RETURNING)
+		and _contact == SwordFlight.Contact.SOLID and not _killed
 	)
 	_contact = SwordFlight.Contact.NONE
 	_recalled = false
@@ -363,6 +379,7 @@ func _enter(next: SwordFlight.State, caught_in_flight: bool = false) -> void:
 			_velocity = Vector2.ZERO
 			_ledge.set_deferred("disabled", false)
 			_play(config.embed_sound)
+			Shake.kick(self, config.shake_embed, config.shake_embed_seconds)
 		SwordFlight.State.RECALLING:
 			# The ledge goes before the sword does. Standing on the one you are
 			# recalling is a legitimate and bad idea, per SPEC.md, and this is
@@ -374,6 +391,15 @@ func _enter(next: SwordFlight.State, caught_in_flight: bool = false) -> void:
 				var point := global_position + Vector2.RIGHT.rotated(rotation) * world.sword_length * 0.5
 				Burst.emit(get_parent(), point, Burst.Kind.SPARKS if _bit_metal else Burst.Kind.CHIPS, -cos(rotation))
 		SwordFlight.State.FALLING:
+			if _clanged:
+				# Knocked off stone or armour (`SwordRules.stone_drops`): out of
+				# the face it hit, back the way it came, to be picked up. Lost
+				# tempo, not a lost sword.
+				var going := signf(_velocity.x)
+				_settle_against_the_surface(going)
+				Burst.emit(get_parent(), _point(), Burst.Kind.SPARKS, -going)
+				Sfx.play(self, config.clatter_sound, true)
+				_velocity.x = -going * rules.clang_speed
 			# Keeps whatever horizontal speed it had, so a sword that sailed
 			# past you lands past you.
 			_velocity.y = 0.0

@@ -2035,4 +2035,94 @@ SCENARIOS: list[dict] = [
 				"message": "a late somersault should be caught by the scorpion"},
 		],
 	},
+	# S1, the slice (`BUILD_PLAN.md`): each of the sword's three rule switches
+	# played both ways with the same input. The room starts on the sharp
+	# rules; `debug_sword_rules` (F3) swaps to the game as it was.
+	{
+		"name": "S1 slice: sharp, a throw into the standing stone clangs off and is picked up again",
+		"scene": "res://scenes/rooms/s1_slice.tscn",
+		"out": "s1_clang_sharp.png",
+		"input": "throw:4;-:60;move_right:30;-:20",
+		"zoom": 1.0,
+		"centre": (200, 380),
+		"checks": [
+			{"type": "contains", "pattern": "3 sword(s) held",
+				"message": "the sword should have dropped off the stone and been walked over"},
+		],
+	},
+	{
+		"name": "S1 slice: 1984, the same throw breaks on the stone",
+		"scene": "res://scenes/rooms/s1_slice.tscn",
+		"out": "s1_clang_plain.png",
+		"input": "debug_sword_rules:1;-:2;throw:4;-:60;move_right:30;-:20",
+		"zoom": 1.0,
+		"centre": (200, 380),
+		"checks": [
+			{"type": "contains", "pattern": "2 sword(s) held",
+				"message": "under the old rules stone destroys the sword"},
+		],
+	},
+	{
+		"name": "S1 slice: sharp, a running jump throws mid-somersault",
+		"scene": "res://scenes/rooms/s1_slice.tscn",
+		"out": "s1_flip_sharp.png",
+		"input": "move_right:20;move_right,jump:6;move_right,throw:4;-:2",
+		"zoom": 1.0,
+		"centre": (300, 380),
+		"checks": [
+			{"type": "contains", "pattern": "2 sword(s) held",
+				"message": "the throw should leave the hand in the flip"},
+			{"type": "contains", "pattern": "capture: sword flying",
+				"message": "and be in the air"},
+		],
+	},
+	{
+		"name": "S1 slice: 1984, the somersault locks the throw out",
+		"scene": "res://scenes/rooms/s1_slice.tscn",
+		"out": "s1_flip_plain.png",
+		"input": "debug_sword_rules:1;move_right:20;move_right,jump:6;move_right,throw:4;-:2",
+		"zoom": 1.0,
+		"centre": (300, 380),
+		"checks": [
+			{"type": "contains", "pattern": "3 sword(s) held",
+				"message": "under the old rules the flip ignores the throw"},
+			{"type": "contains", "pattern": "capture: no swords in play",
+				"message": "and nothing is in the air"},
+		],
+	},
+	{
+		"name": "S1 slice: the trunk, a sword in it is the step up, recalled from the top",
+		"scene": "res://scenes/rooms/s1_slice.tscn",
+		"out": "s1_trunk.png",
+		"input": "-:10;throw:4;-:30;move_left:12;-:10;move_right,jump:14;move_right:8;-:20;jump:14;move_right:10;-:20;throw:40;-:60",
+		"zoom": 2.0,
+		"centre": (1040, 360),
+		"at": (1000, 416),
+		"checks": [
+			{"type": "player_position", "min_x": 1030, "max_y": 340,
+				"message": "the hero should be on the high ground past the trunk"},
+			{"type": "contains", "pattern": "capture: no deaths",
+				"message": "nothing on the way up kills"},
+		],
+	},
+	{
+		# The beat 16 bench with the sharp rules switched on by its first
+		# frame, one frame earlier than the bench's own scenario to keep the
+		# same relative timing: the return takes the scorpion in the back and
+		# comes on home.
+		"name": "S1 rules on the N4 bench: sharp, the return cuts through the scorpion and is caught",
+		"scene": "res://scenes/rooms/bench_n4_moat.tscn",
+		"out": "s1_return_cuts.png",
+		"input": "debug_sword_rules:1;-:85;move_left:1;throw:4;-:38;move_right,jump:20;move_right:10;-:90",
+		"zoom": 1.0,
+		"centre": (400, 240),
+		"checks": [
+			{"type": "contains", "pattern": "capture: no deaths",
+				"message": "the somersault should clear the scorpion"},
+			{"type": "not_contains", "pattern": "scorpion alive",
+				"message": "the return should have killed it from behind"},
+			{"type": "contains", "pattern": "3 sword(s) held",
+				"message": "and come on home to the hand"},
+		],
+	},
 ]

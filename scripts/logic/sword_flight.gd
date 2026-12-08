@@ -67,6 +67,11 @@ enum Contact {
 ## the price of it is the ledge you just gave up, not the sword. The one
 ## exception is current: a sword that crosses a live barrier is destroyed
 ## whatever it was doing (Matt, 2026-10-04).
+##
+## The last two arguments are the slice's rule switches (`SwordRules`):
+## `return_cuts` lets a returning sword survive a kill as a recalled one
+## does, and `stone_drops` turns "destroyed on stone" into a fall. Both
+## default off, which is the game as it was.
 static func next_state(
 	state: State,
 	at_max_range: bool,
@@ -77,18 +82,22 @@ static func next_state(
 	overshot: bool,
 	on_floor: bool,
 	recalled: bool,
-	yanked: bool = false
+	yanked: bool = false,
+	return_cuts: bool = false,
+	stone_drops: bool = false
 ) -> State:
 	if contact == Contact.LIVE and state != State.CAUGHT and state != State.DESTROYED:
 		return State.DESTROYED
-	if contact == Contact.KILL and state != State.RECALLING and state != State.CAUGHT and state != State.DESTROYED:
+	var survives_a_kill := state == State.RECALLING or (return_cuts and state == State.RETURNING)
+	if contact == Contact.KILL and not survives_a_kill and state != State.CAUGHT and state != State.DESTROYED:
 		return State.DESTROYED
+	var hit_stone := State.FALLING if stone_drops else State.DESTROYED
 	match state:
 		State.FLYING:
 			if contact == Contact.WOOD:
 				return State.EMBEDDED
 			if contact == Contact.SOLID:
-				return State.DESTROYED
+				return hit_stone
 			if at_max_range:
 				return State.RETURNING
 			return State.FLYING
@@ -98,7 +107,7 @@ static func next_state(
 			if contact == Contact.WOOD:
 				return State.EMBEDDED
 			if contact == Contact.SOLID:
-				return State.DESTROYED
+				return hit_stone
 			if overshot or return_spent:
 				return State.FALLING
 			return State.RETURNING

@@ -347,3 +347,27 @@ func test_the_atmosphere_numbers_are_sane() -> void:
 	check(atmosphere.arc_subdivisions >= 1 and atmosphere.arc_subdivisions <= 6, "a bolt is split a few times")
 	check(atmosphere.arc_jag >= 0.0 and atmosphere.arc_jag < 0.5, "a bolt jags but stays a bolt")
 
+
+
+## The slice's two rule sets (`SwordRules`) are an A and a B: the plain one is
+## the game as it was, the sharp one turns every switch on, and the one number
+## they share stays the same so the switches are the only difference.
+func test_the_sword_rules_are_the_old_game_and_the_slice() -> void:
+	var plain: SwordRules = load("res://config/sword_rules.tres")
+	var sharp: SwordRules = load("res://config/sword_rules_sharp.tres")
+	check(plain != null and sharp != null, "both rule files load as SwordRules")
+	check(not plain.return_cuts and not plain.stone_drops and not plain.throw_in_somersault, "the plain set changes nothing")
+	check(sharp.return_cuts and sharp.stone_drops and sharp.throw_in_somersault, "the sharp set turns every switch on")
+	check_eq(plain.clang_speed, sharp.clang_speed, "the clang is the same in both")
+	check(sharp.clang_speed > 0.0, "and knocks the sword back")
+
+
+## The feel pass's numbers: zero turns a kick off, nothing negative, and the
+## stops stay short enough to read as weight rather than lag.
+func test_the_feel_numbers_are_small_and_not_negative() -> void:
+	var sword: SwordConfig = load(SWORD)
+	for name in ["hit_stop_kill", "hit_stop_catch", "shake_kill", "shake_kill_seconds", "shake_embed", "shake_embed_seconds", "counter_pulse_px", "counter_pulse_seconds"]:
+		check(float(sword.get(name)) >= 0.0, "%s is not negative" % name)
+	check(sword.hit_stop_kill <= 0.1, "a kill holds for a tenth of a second at most")
+	check(sword.hit_stop_catch <= sword.hit_stop_kill, "a catch is no heavier than a kill")
+	check(sword.shake_kill <= 3.0 and sword.shake_embed <= sword.shake_kill, "a sword's shake stays a nudge")

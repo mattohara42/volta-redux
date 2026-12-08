@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/sword.gd" id="1_sword"]
 [ext_resource type="Resource" path="res://config/sword.tres" id="2_config"]
 [ext_resource type="Resource" path="res://config/world.tres" id="3_world"]
+[ext_resource type="Resource" path="res://config/sword_rules.tres" id="4_rules"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_blade"]
 size = Vector2(16, 6)
@@ -16,6 +17,7 @@ collision_mask = 33
 script = ExtResource("1_sword")
 config = ExtResource("2_config")
 world = ExtResource("3_world")
+rules = ExtResource("4_rules")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_blade")

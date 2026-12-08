@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
 [ext_resource type="Resource" path="res://config/movement.tres" id="2_climb"]
@@ -10,6 +10,8 @@
 [ext_resource type="Script" path="res://scripts/sword_counter.gd" id="8_counter"]
 [ext_resource type="Script" path="res://scripts/hero_camera.gd" id="9_camera"]
 [ext_resource type="Resource" path="res://config/camera.tres" id="10_camera_config"]
+[ext_resource type="Resource" path="res://config/sword_rules.tres" id="11_rules"]
+[ext_resource type="Resource" path="res://config/sword_rules_sharp.tres" id="12_rules_sharp"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
 radius = 9.0
@@ -26,6 +28,8 @@ preset_climb = ExtResource("2_climb")
 preset_strong = ExtResource("3_strong")
 world = ExtResource("4_world")
 sword_config = ExtResource("5_sword_config")
+sword_rules = ExtResource("11_rules")
+sword_rules_other = ExtResource("12_rules_sharp")
 death_config = ExtResource("7_death_config")
 sword_scene = ExtResource("6_sword_scene")
 
