@@ -187,7 +187,9 @@ font, because it is an instrument.
   different pixel sizes on one screen.
 - Bloom as a substitute for drawn light. A little is fine. Reaching for it to
   make a scene read means the values are wrong.
-- Screen shake on anything except the generator boss and lava impacts. It is a
-  spice and this game has a lot of impacts.
+- Screen shake on anything except the generator boss, lava impacts and a
+  sword's hits (a kill, a bite into wood or metal: Matt, 2026-12-08, with the
+  slice). It is a spice and this game has a lot of impacts, so a sword's kick
+  stays at one or two pixels (`config/sword.tres`, *Feel*).
 - Any UI element that competes with gold. Gold means interactive and nothing else
   gets to use it.

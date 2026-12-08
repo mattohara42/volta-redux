@@ -19,14 +19,32 @@ const ICON_SIZE := Vector2(5.0, 13.0)
 const SPACING: float = 7.0
 const GEM_SIZE := Vector2(6.0, 8.0)
 const GEM_SPACING: float = 9.0
+## How long the rules' name stays up after F3 swaps them, seconds. A bench
+## tool's readout, not tuning.
+const RULES_SHOWN_FOR: float = 2.0
 
 var _player: Player
 var _icons: Array[bool] = []
 var _gems := 0
+## The hand's count last frame, so a sword coming home can be seen arriving.
+var _held_before := -1
+## Seconds left of the newest sword's jump (`SwordConfig.counter_pulse_px`).
+var _pulse_left := 0.0
+## The rules' name after F3, and how long it has left on screen.
+var _rules_name := ""
+var _rules_left := 0.0
 
 
 func _ready() -> void:
 	_player = _find_player()
+	if _player != null:
+		_player.rules_swapped.connect(_on_rules_swapped)
+
+
+func _on_rules_swapped(rules: SwordRules) -> void:
+	_rules_name = rules.rules_name
+	_rules_left = RULES_SHOWN_FOR
+	queue_redraw()
 
 
 func _find_player() -> Player:
@@ -38,9 +56,24 @@ func _find_player() -> Player:
 	return null
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if _player == null:
 		return
+	# Real seconds, not game seconds: a catch's hit-stop holds game time at
+	# zero, and the jump that marks the catch should not wait it out.
+	var real := delta / Engine.time_scale if Engine.time_scale > 0.0 else 1.0 / 60.0
+	if _held_before >= 0 and _player.swords_held > _held_before:
+		_pulse_left = _player.sword_config.counter_pulse_seconds
+		queue_redraw()
+	_held_before = _player.swords_held
+	if _pulse_left > 0.0:
+		_pulse_left = maxf(_pulse_left - real, 0.0)
+		if _pulse_left <= 0.0:
+			queue_redraw()
+	if _rules_left > 0.0:
+		_rules_left = maxf(_rules_left - real, 0.0)
+		if _rules_left <= 0.0:
+			queue_redraw()
 	var out := 0
 	for node in get_tree().get_nodes_in_group("swords"):
 		var sword := node as Sword
@@ -58,8 +91,21 @@ func _draw() -> void:
 	var width := get_viewport_rect().size.x
 	var count := _icons.size()
 	var left := width - MARGIN.x - ICON_SIZE.x - SPACING * float(maxi(count - 1, 0))
+	# The newest sword in hand jumps when one comes home, in whole pixels.
+	var newest := _player.swords_held - 1 if _player != null else -1
+	var lift := roundf(_player.sword_config.counter_pulse_px) if _pulse_left > 0.0 and _player != null else 0.0
 	for i in count:
-		_draw_icon(Vector2(left + SPACING * float(i), MARGIN.y), _icons[i])
+		var up := lift if i == newest else 0.0
+		_draw_icon(Vector2(left + SPACING * float(i), MARGIN.y - up), _icons[i])
+	if _rules_left > 0.0:
+		# Under the counter, right-aligned, with the lettering's shadow one
+		# font pixel down and right (`ART_DIRECTION.md`, *Lettering*).
+		var font := Lettering.font()
+		var size := Lettering.SMALL
+		var text_width := font.get_string_size(_rules_name, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+		var at := Vector2(width - MARGIN.x - text_width, MARGIN.y + ICON_SIZE.y + 12.0)
+		draw_string(font, at + Vector2.ONE, _rules_name, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Palette.STONE_DEEP.darkened(0.4))
+		draw_string(font, at, _rules_name, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Palette.STONE_LIT)
 	# Act 4's gems, a row below the swords, only once there are any.
 	for i in _gems:
 		var centre := Vector2(width - MARGIN.x - 3.0 - GEM_SPACING * float(i), MARGIN.y + ICON_SIZE.y + 9.0)

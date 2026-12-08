@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SwordRules" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://config/sword_rules_config.gd" id="1_rules"]
+
+[resource]
+script = ExtResource("1_rules")
+rules_name = "1984 RULES"
+note = "The sword as it was before the slice: a kill spends it on either leg, stone destroys it, and a somersault locks the throw out. Every room but the slice starts with these."
+return_cuts = false
+stone_drops = false
+throw_in_somersault = false
+clang_speed = 90.0

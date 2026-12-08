@@ -73,6 +73,27 @@ extends Resource
 ## How far the blade swings, degrees, drawn through the strike. Look only.
 @export var slash_sweep_degrees: float = 150.0
 
+@export_group("Feel")
+## The weight of a hit, approved by Matt with the slice (2026-12-08): the
+## game holds still for this long when a sword or a slash kills, seconds.
+## Zero turns it off. `HitStop` does the holding.
+@export var hit_stop_kill: float = 0.06
+## The same for a sword caught in the air: shorter, a click rather than a thud.
+@export var hit_stop_catch: float = 0.03
+## Screen shake on a kill, art px at the start, and how long it takes to
+## settle, seconds. `ART_DIRECTION.md` allows shake for sword hits since the
+## slice; keep it small, because this game has a lot of them.
+@export var shake_kill: float = 2.0
+@export var shake_kill_seconds: float = 0.15
+## The same for a sword biting wood or metal: a nudge, not a hit.
+@export var shake_embed: float = 1.0
+@export var shake_embed_seconds: float = 0.08
+## How far the newest sword in the counter jumps when one comes home, whole
+## art px, and how long it stays up, seconds. Whole pixels, so the HUD keeps
+## the art's pixel size.
+@export var counter_pulse_px: float = 2.0
+@export var counter_pulse_seconds: float = 0.15
+
 @export_group("Sound")
 ## BUILD_PLAN.md M15: "The throw, the catch, the embed and the recall need
 ## four distinguishable sounds, because the sword's state is information the

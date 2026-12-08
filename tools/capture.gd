@@ -181,11 +181,11 @@ class CaptureAgent:
 			var guard := 0
 			while player.velocity.y >= 0.0 and guard < 30:
 				guard += 1
-				await get_tree().physics_frame
+				await _step()
 			# The apex is the frame the sign of vertical velocity flips back.
 			while player.velocity.y < 0.0 and guard < 240:
 				guard += 1
-				await get_tree().physics_frame
+				await _step()
 			Input.action_release("jump")
 
 		if player != null:
@@ -237,7 +237,7 @@ class CaptureAgent:
 			for i in int(phase["frames"]):
 				if wanted.has(index):
 					frames.append(await _capture_frame())
-				await get_tree().physics_frame
+				await _step()
 				index += 1
 		# The loop above only ever captures a frame *before* a physics step, so
 		# its last possible capture is the state before the sequence's final
@@ -504,4 +504,13 @@ class CaptureAgent:
 	## different distance every time the machine changes speed.
 	func _wait(frames: int) -> void:
 		for i in frames:
+			await _step()
+
+	## One physics frame of game time. A hit-stop (`HitStop`) holds the time
+	## scale at zero while physics frames keep ticking with nothing moving, so
+	## those frames are waited out rather than counted: a scripted run's frame
+	## counts mean the same game time whether or not a hit landed in it.
+	func _step() -> void:
+		await get_tree().physics_frame
+		while Engine.time_scale == 0.0:
 			await get_tree().physics_frame

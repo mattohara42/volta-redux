@@ -3,38 +3,36 @@
 > **Rewrite this file, never append.** State snapshot and pointers only. No
 > session narrative, that is what `git log` is for. Keep it under 150 lines.
 
-**Updated:** 2026-11-12 · **Phase:** 3 rebuilt, depth before breadth.
-**G2 passed** on the rebuilt Act 1 (Matt, 2026-11-12: "much better ... but we
-need to keep evolving it"). N3 is done.
-**Active milestone:** N4, the forest rebuilt from a beat sheet
-(`BUILD_PLAN.md`; named by Claude, Matt to confirm).
-**N4 done-when:** Matt has approved `levels/act1_forest.beats`, route,
-walkback, tests and scenarios pass, every beat is shot where the sheet puts
-it, and Matt plays Act 1 and says the forest now matches the wall.
-**Proposed next:** N5, the look of a level (`BUILD_PLAN.md`, Matt to confirm).
+**Updated:** 2026-12-08 · **Phase:** 3 rebuilt, depth before breadth.
+**G2 passed** on the rebuilt Act 1 (Matt, 2026-11-12). N3 is done.
+**Active milestone:** S1, the slice: the sword's rules on trial
+(`BUILD_PLAN.md`, Matt 2026-12-08). It comes before N4 and N5.
+**S1 done-when:** Matt plays `s1_slice.tscn` under both rule sets (F3
+swaps) and says which is the game; the winner goes into `SPEC.md` and the
+switches go.
+**Then:** N4, the forest from its beat sheet, re-read against S1's answer;
+N5, the look of a level, aimed at the slice room first.
 
 ## Where it is
 
-The three features held for G2 are on `main`: the scorpion hunts (#203), the
-slash (#210), the portal (#206). Their open calls are in *Blocked on Matt*.
-Merge rule: enable auto-merge, never merge over red (`CLAUDE.md`, #208).
-
-**The look is reviewed.** Matt, 2026-11-12: the levels look "blocky,
-awkward, amateurish, unpolished" beside the characters; ladders, vines and
-trees "too straight, flat, blocky, unnatural". So N2's look is not natural.
-Cause, plan and two tested experiments: N5 in `BUILD_PLAN.md`, pictures on
-Matt's page (https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3) and in
-`assets/art_raw/_experiments/look_*.png`.
+**The design review** (2026-12-08, https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3)
+found the sword's rules punish using it; S1 tests the fix. **The look is
+reviewed** too (N5 in `BUILD_PLAN.md`, Matt's page
+https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). Merge rule: enable
+auto-merge, never merge over red (`CLAUDE.md`, #208).
 
 ## The next action
 
-**`levels/act1_forest.beats` waits on Matt's approval as a whole.** His
-four answers are in (2026-11-12, at its foot): the portal is the way round,
-beat 8 stays, beat 16 is rewritten, and pocket 4a shows the caged dragon.
-Beat 16's move is benched (`bench_n4_moat`, two scenarios): it works, with
-a window of about 6 frames for the jump and 5 for the throw. Whether that
-is too tight for level 1 is Matt's to play. Nothing is built until he
-approves the sheet.
+**Matt plays the slice**: `tools/dev.sh play res://scenes/rooms/s1_slice.tscn`
+(or F2 to it). It starts on the sharp rules; F3 swaps to 1984's and back,
+and the name shows under the counter. The feel pass (hit-stop, a small
+shake, the counter's jump) is on everywhere, its numbers in
+`config/sword.tres` (*Feel*). Each switch has a scenario both ways
+(`tools/dev.sh scenarios S1`). N4's sheet waits: beats 4, 13 and 16 assume
+a throw into armour is simply lost, which the sharp rules change.
+
+**`levels/act1_forest.beats` still waits on Matt's approval as a whole**,
+after S1. Beat 16's move is benched (`bench_n4_moat`): a 6 frame window.
 
 ## Blocked on Matt
 

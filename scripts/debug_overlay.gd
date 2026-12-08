@@ -33,6 +33,7 @@ const BENCHES: PackedStringArray = [
 	"res://scenes/rooms/bench_n1.tscn",
 	"res://scenes/rooms/bench_n1_found.tscn",
 	"res://scenes/rooms/bench_n1_combos.tscn",
+	"res://scenes/rooms/s1_slice.tscn",
 	"res://scenes/rooms/act1_forest.tscn",
 	"res://scenes/rooms/act1_wall.tscn",
 	"res://scenes/rooms/act1_wall_old.tscn",
@@ -226,6 +227,7 @@ func _process(_delta: float) -> void:
 		"preset      %s   (jump %.0f px in %.2f s)" % [
 			config.preset_name, config.jump_height, config.time_to_apex
 		],
+		"rules       %s   (F3 swaps)" % (_player.sword_rules.rules_name if _player.sword_rules != null else "none"),
 		"derived     gravity %.0f px/s^2   takeoff %.0f px/s" % [gravity, takeoff],
 		"hero        %.0f x %.0f px   tier %.0f px" % [
 			_world.hero_width, _world.hero_height, _world.tier_height

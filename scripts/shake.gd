@@ -1,7 +1,8 @@
 ## The camera shaken, in whole art pixels and settling over a few tenths of a
-## second. `ART_DIRECTION.md` allows it for two things only, the generator and
-## lava impacts, because it is a spice and this game has a lot of impacts:
-## anything else that calls this is breaking that rule.
+## second. `ART_DIRECTION.md` allows it for the generator, lava impacts and,
+## since the slice (Matt, 2026-12-08), small kicks for a sword's hits, because
+## it is a spice and this game has a lot of impacts: anything else that calls
+## this is breaking that rule.
 ##
 ## Purely how it looks. It moves the camera's `offset`, never the camera or
 ## anything the game measures.

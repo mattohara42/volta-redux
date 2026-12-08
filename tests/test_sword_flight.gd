@@ -184,6 +184,30 @@ func test_a_sword_that_kills_is_lost_unless_it_was_recalled() -> void:
 	check_eq(_step(S.CAUGHT, {"contact": SwordFlight.Contact.KILL}), S.CAUGHT, "one in hand is not")
 
 
+## The slice's first switch (`SwordRules.return_cuts`): a returning sword
+## that kills keeps coming home, as a recalled one does. The outbound leg
+## still spends it, and off is the game as it was.
+func test_with_return_cuts_the_return_leg_survives_a_kill() -> void:
+	var kill := SwordFlight.Contact.KILL
+	check_eq(_step(S.RETURNING, {"contact": kill, "return_cuts": true}), S.RETURNING, "it keeps coming home")
+	check_eq(_step(S.RETURNING, {"contact": kill, "return_cuts": true, "caught": true}), S.CAUGHT, "and can be caught the same step")
+	check_eq(_step(S.FLYING, {"contact": kill, "return_cuts": true}), S.DESTROYED, "the way out still spends it")
+	check_eq(_step(S.EMBEDDED, {"contact": kill, "return_cuts": true}), S.DESTROYED, "so does being walked into")
+	check_eq(_step(S.RETURNING, {"contact": kill}), S.DESTROYED, "off, both die")
+
+
+## The slice's second switch (`SwordRules.stone_drops`): stone or armour
+## knocks a sword down rather than breaking it. Wood still bites, current
+## still destroys, and off is the game as it was.
+func test_with_stone_drops_stone_knocks_a_sword_down() -> void:
+	check_eq(_step(S.FLYING, {"contact": SOLID, "stone_drops": true}), S.FALLING, "outbound, it falls")
+	check_eq(_step(S.RETURNING, {"contact": SOLID, "stone_drops": true}), S.FALLING, "on the way back too")
+	check_eq(_step(S.FLYING, {"contact": WOOD, "stone_drops": true}), S.EMBEDDED, "wood still bites")
+	check_eq(_step(S.RETURNING, {"contact": SOLID, "stone_drops": true, "caught": true}), S.CAUGHT, "a catch still beats a wall")
+	check_eq(_step(S.FLYING, {"contact": SwordFlight.Contact.LIVE, "stone_drops": true}), S.DESTROYED, "current still destroys")
+	check_eq(_step(S.FLYING, {"contact": SOLID}), S.DESTROYED, "off, stone breaks it")
+
+
 ## An embedded sword answers nothing except the recall, because a ledge that
 ## vanished when something brushed it would not be a ledge.
 func test_an_embedded_sword_ignores_everything_but_the_recall() -> void:
@@ -284,5 +308,7 @@ func _step(state: SwordFlight.State, facts: Dictionary = {}) -> SwordFlight.Stat
 		facts.get("overshot", false),
 		facts.get("on_floor", false),
 		facts.get("recalled", false),
-		facts.get("yanked", false)
+		facts.get("yanked", false),
+		facts.get("return_cuts", false),
+		facts.get("stone_drops", false)
 	)

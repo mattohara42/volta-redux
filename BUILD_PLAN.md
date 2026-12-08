@@ -380,6 +380,35 @@ scenarios still pass; frame time is no worse; and Matt plays Act 1 and says
 the forest now matches the characters. The caverns take the method when R4
 builds them, and the wall last.
 
+### S1: the slice, the sword's rules on trial (Matt, 2026-12-08)
+A design review (https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3) found
+that almost every use of the sword ended in losing it: a kill spends it on
+either leg, stone destroys it, a running jump cannot throw, and the slash
+kills for free. So the safe play was not to throw, and the game played as
+walking, climbing and slashing. Matt agreed to test three changes in one
+room before N4 and N5 go further, with the review's answers to its three
+calls: the slice comes before N4, changes 1 to 3 go in, and a sword's hits
+get hit-stop and a small shake (`ART_DIRECTION.md` now allows it).
+
+The three changes are switches in `SwordRules` (`config/sword_rules.tres`,
+all off, is the game as it was; `config/sword_rules_sharp.tres`, all on):
+the return cuts through what it kills and comes on home; stone and armour
+knock a sword down rather than break it; and a somersault can throw. F3
+swaps the two sets live in any debug build. The room is
+`scenes/rooms/s1_slice.tscn` (`levels/s1_slice.level`), which starts on the
+sharp set and is on F2's bench cycle. The feel pass applies everywhere,
+its numbers in `config/sword.tres` (*Feel*): hit-stop on a kill and on an
+in-air catch, a one or two pixel shake on a kill and a bite, and the
+newest sword in the counter jumping when one comes home.
+
+Not in this step: the review's fourth change (an in-air catch gives a hop),
+held until the first three are judged; and the N5 art target on this room,
+which follows once the rules are settled.
+
+**Done when**: Matt plays the slice under both rule sets and says which is
+the game. The winner goes into `SPEC.md` and becomes the only set (the
+switches and the loser are deleted); N4's beat sheet is re-read against it.
+
 ### R4: Acts 2 to 4 at full size
 Only after N3, and G2 passing on the rebuilt Act 1. Each act's existing rooms become sections of its levels; the
 dragon, the generator and Volta stay. Then M14, then M16.

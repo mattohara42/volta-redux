@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SwordRules" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://config/sword_rules_config.gd" id="1_rules"]
+
+[resource]
+script = ExtResource("1_rules")
+rules_name = "SHARP RULES"
+note = "The design review's three changes (2026-12-08): the return cuts through what it meets and keeps coming home, stone and armour knock a sword down instead of breaking it, and a running jump can throw. The slice room starts with these."
+return_cuts = true
+stone_drops = true
+throw_in_somersault = true
+clang_speed = 90.0
