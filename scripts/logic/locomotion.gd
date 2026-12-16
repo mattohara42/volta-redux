@@ -116,10 +116,8 @@ static func lands_a_dive(fall_speed: float, dive_speed: float) -> bool:
 	return fall_speed >= dive_speed
 
 
-## The throw button does nothing mid-somersault and nothing during the pause
-## after a dive. Recall is the same button held, so it waits too: committing to
-## the flip is the price of the reach it gives you (`ANIMATION.md`).
-## `allow_in_somersault` is the slice's switch (`SwordRules`) that lifts the
-## first half of that; the dive's recovery still holds.
-static func can_throw(somersaulting: bool, recovering: bool, allow_in_somersault: bool = false) -> bool:
-	return (allow_in_somersault or not somersaulting) and not recovering
+## The throw button works mid-somersault (S1, Matt, 2026-12-16) and does
+## nothing during the pause after a dive. Recall is the same button held, so it
+## waits with it.
+static func can_throw(recovering: bool) -> bool:
+	return not recovering

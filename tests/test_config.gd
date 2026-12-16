@@ -349,17 +349,11 @@ func test_the_atmosphere_numbers_are_sane() -> void:
 
 
 
-## The slice's two rule sets (`SwordRules`) are an A and a B: the plain one is
-## the game as it was, the sharp one turns every switch on, and the one number
-## they share stays the same so the switches are the only difference.
-func test_the_sword_rules_are_the_old_game_and_the_slice() -> void:
-	var plain: SwordRules = load("res://config/sword_rules.tres")
-	var sharp: SwordRules = load("res://config/sword_rules_sharp.tres")
-	check(plain != null and sharp != null, "both rule files load as SwordRules")
-	check(not plain.return_cuts and not plain.stone_drops and not plain.throw_in_somersault, "the plain set changes nothing")
-	check(sharp.return_cuts and sharp.stone_drops and sharp.throw_in_somersault, "the sharp set turns every switch on")
-	check_eq(plain.clang_speed, sharp.clang_speed, "the clang is the same in both")
-	check(sharp.clang_speed > 0.0, "and knocks the sword back")
+## A clang knocks the sword back the way it came, so a sword off stone lands
+## short of the wall and can be walked to.
+func test_a_clang_knocks_the_sword_back() -> void:
+	var sword: SwordConfig = load("res://config/sword.tres")
+	check(sword.clang_speed > 0.0, "a clang knocks the sword back")
 
 
 ## The feel pass's numbers: zero turns a kick off, nothing negative, and the

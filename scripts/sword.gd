@@ -19,10 +19,6 @@ signal destroyed
 
 @export var config: SwordConfig
 @export var world: WorldConfig
-## Which rules this sword obeys (`SwordRules`). The scene's default is the
-## game as it was; the thrower hands over its own at `launch`, which is how
-## F3 reaches a sword already in the air on its next throw, not this one.
-@export var rules: SwordRules
 
 ## How deep the standable surface of an embedded sword is, px. Thin, because a
 ## sword is thin, and the player stands on its top edge.
@@ -78,7 +74,7 @@ var _hum: AudioStreamPlayer2D
 ## different from a sword breaking on stone.
 var _burnt := false
 ## Whether the fall it just started is a clang off stone or armour
-## (`SwordRules.stone_drops`) rather than a return that ran out.
+## rather than a return that ran out.
 var _clanged := false
 
 @onready var _shape: CollisionShape2D = $CollisionShape2D
@@ -178,9 +174,7 @@ func killed() -> void:
 
 ## Called by whoever threw it. `direction` is -1 or 1: the sword has no arc and
 ## no vertical aim, which is the whole point of the flat return.
-func launch(thrower: Node2D, direction: float, with_rules: SwordRules = null) -> void:
-	if with_rules != null:
-		rules = with_rules
+func launch(thrower: Node2D, direction: float) -> void:
 	_thrower = thrower
 	global_position = thrower.global_position
 	_velocity = Vector2(signf(direction) * config.speed, 0.0)
@@ -217,9 +211,7 @@ func _physics_process(delta: float) -> void:
 		),
 		_landed,
 		_recalled,
-		_yank_speed != 0.0,
-		rules != null and rules.return_cuts,
-		rules != null and rules.stone_drops
+		_yank_speed != 0.0
 	)
 	_clanged = (
 		next == SwordFlight.State.FALLING
@@ -392,14 +384,14 @@ func _enter(next: SwordFlight.State, caught_in_flight: bool = false) -> void:
 				Burst.emit(get_parent(), point, Burst.Kind.SPARKS if _bit_metal else Burst.Kind.CHIPS, -cos(rotation))
 		SwordFlight.State.FALLING:
 			if _clanged:
-				# Knocked off stone or armour (`SwordRules.stone_drops`): out of
+				# Knocked off stone or armour: out of
 				# the face it hit, back the way it came, to be picked up. Lost
 				# tempo, not a lost sword.
 				var going := signf(_velocity.x)
 				_settle_against_the_surface(going)
 				Burst.emit(get_parent(), _point(), Burst.Kind.SPARKS, -going)
 				Sfx.play(self, config.clatter_sound, true)
-				_velocity.x = -going * rules.clang_speed
+				_velocity.x = -going * config.clang_speed
 			# Keeps whatever horizontal speed it had, so a sword that sailed
 			# past you lands past you.
 			_velocity.y = 0.0

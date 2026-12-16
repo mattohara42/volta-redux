@@ -23,10 +23,9 @@ static func is_striking(elapsed: float, active: float) -> bool:
 
 ## Whether a new slash may start: the last one is `elapsed` seconds old, and a
 ## slash takes `active` to strike and `recovery` more before the hand is free.
-## A somersault or a dive's recovery holds it as it holds the throw
-## (`Locomotion.can_throw`).
+## A somersault holds it, though not the throw, and so does a dive's recovery.
 static func can_slash(elapsed: float, active: float, recovery: float, somersaulting: bool, recovering: bool) -> bool:
-	if not Locomotion.can_throw(somersaulting, recovering):
+	if somersaulting or recovering:
 		return false
 	return elapsed >= active + recovery
 

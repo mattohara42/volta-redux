@@ -44,6 +44,9 @@ extends Resource
 ## it passed you, not sail to the end of the room.
 @export var fall_drag: float = 600.0
 @export var max_fall_speed: float = 500.0
+## How fast a sword that clanged off stone or armour is knocked back the way it
+## came, px/s, before gravity and drag have it.
+@export var clang_speed: float = 90.0
 
 @export_group("Ammunition")
 ## SPEC.md: three swords, cap five. Ten was the original's number and it is why
