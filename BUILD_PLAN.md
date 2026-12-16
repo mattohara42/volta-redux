@@ -380,7 +380,11 @@ scenarios still pass; frame time is no worse; and Matt plays Act 1 and says
 the forest now matches the characters. The caverns take the method when R4
 builds them, and the wall last.
 
-### S1: the slice, the sword's rules on trial (Matt, 2026-12-08)
+### S1: the slice, the sword's rules on trial (Matt, 2026-12-08). Done 2026-12-16
+**Result** (Matt, 2026-12-16): the sharp rules, "a lot better". They are
+the only rules now, written into `SPEC.md`; the switches and F3 are gone.
+The slash's pose no longer outlasts its strike (Matt found the arm hung).
+
 A design review (https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3) found
 that almost every use of the sword ended in losing it: a kill spends it on
 either leg, stone destroys it, a running jump cannot throw, and the slash
@@ -390,13 +394,11 @@ room before N4 and N5 go further, with the review's answers to its three
 calls: the slice comes before N4, changes 1 to 3 go in, and a sword's hits
 get hit-stop and a small shake (`ART_DIRECTION.md` now allows it).
 
-The three changes are switches in `SwordRules` (`config/sword_rules.tres`,
-all off, is the game as it was; `config/sword_rules_sharp.tres`, all on):
-the return cuts through what it kills and comes on home; stone and armour
-knock a sword down rather than break it; and a somersault can throw. F3
-swaps the two sets live in any debug build. The room is
-`scenes/rooms/s1_slice.tscn` (`levels/s1_slice.level`), which starts on the
-sharp set and is on F2's bench cycle. The feel pass applies everywhere,
+The three changes were switches in `SwordRules`, F3 swapping them live: the
+return cuts through what it kills and comes on home; stone and armour knock
+a sword down rather than break it; and a somersault can throw. The room is
+`scenes/rooms/s1_slice.tscn` (`levels/s1_slice.level`), on F2's bench
+cycle. The feel pass applies everywhere,
 its numbers in `config/sword.tres` (*Feel*): hit-stop on a kill and on an
 in-air catch, a one or two pixel shake on a kill and a bite, and the
 newest sword in the counter jumping when one comes home.

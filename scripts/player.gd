@@ -13,10 +13,6 @@ extends CharacterBody2D
 @export var preset_strong: MovementConfig
 @export var world: WorldConfig
 @export var sword_config: SwordConfig
-## The rules the next thrown sword obeys (`SwordRules`), and the other set F3
-## swaps them with in a debug build: the slice's A and B (`BUILD_PLAN.md`, S1).
-@export var sword_rules: SwordRules
-@export var sword_rules_other: SwordRules
 @export var death_config: DeathConfig
 @export var sword_scene: PackedScene
 
@@ -41,8 +37,6 @@ const AUDIO: AudioConfig = preload("res://config/audio.tres")
 ## Back at the checkpoint, at `at`, with the controls returning after
 ## `frozen_for` seconds. The room listens and resets what it built nearby.
 signal respawned(at: Vector2, frozen_for: float)
-## F3 swapped the sword's rules (`SwordRules`). The counter shows the name.
-signal rules_swapped(rules: SwordRules)
 
 var config: MovementConfig
 ## Null only if `SPRITE_SCENE` fails to load, in which case `_draw` falls back
@@ -103,7 +97,8 @@ var _recall_fired := false
 var _slash := Slash.new()
 
 ## Set by a jump taken while moving, cleared on landing or on grabbing a ladder.
-## While it holds the throw button does nothing (`Locomotion.can_throw`).
+## While it holds the slash does nothing (`SlashRules.can_slash`); the throw
+## still goes.
 var _somersaulting := false
 ## Counts down after landing from a dive, rooting the hero. Read by `Locomotion`
 ## the way the landing hold is.
@@ -348,9 +343,9 @@ func _step_airborne(input_dir: float, climb_dir: float, on_floor: bool, delta: f
 ## down longer than any tap. Holding therefore throws and then calls everything
 ## home, which is what you want when you are out of swords and standing on one.
 func _step_throw_button(delta: float) -> void:
-	# A held button that starts before a somersault and runs through it never
-	# recalls: the count resets every frame the flip lasts.
-	if not Locomotion.can_throw(_somersaulting, _recovery_timer > 0.0, sword_rules != null and sword_rules.throw_in_somersault):
+	# A held button that runs into a dive's recovery never recalls: the count
+	# resets every frame the recovery lasts.
+	if not Locomotion.can_throw(_recovery_timer > 0.0):
 		_throw_held = 0.0
 		_recall_fired = false
 		return
@@ -369,14 +364,15 @@ func _step_throw_button(delta: float) -> void:
 ## The slash, on its own button so the throw and its hold-to-recall are
 ## untouched. Free and always there; `Slash` owns its reach and recovery.
 ## Until the hero has a slash animation he holds the throw pose while the
-## blade sweeps.
+## blade sweeps, and only that long: the recovery after it gates the next
+## slash but holds no pose, or the arm hangs out after the blade has finished.
 func _step_slash() -> void:
 	if not Input.is_action_just_pressed("slash"):
 		return
 	if not _slash.ready_to_slash(_somersaulting, _recovery_timer > 0.0):
 		return
 	_slash.strike(facing, world.hero_width * 0.5)
-	_throw_timer = maxf(_throw_timer, sword_config.slash_active + sword_config.slash_recovery)
+	_throw_timer = maxf(_throw_timer, sword_config.slash_active)
 	if sword_config.throw_sound != null:
 		_sound.stream = sword_config.throw_sound
 		_sound.play()
@@ -606,7 +602,7 @@ func _throw() -> void:
 		return
 	var sword := sword_scene.instantiate() as Sword
 	get_parent().add_child(sword)
-	sword.launch(self, facing, sword_rules)
+	sword.launch(self, facing)
 	sword.recovered.connect(_on_sword_recovered)
 	swords_held -= 1
 	_throw_cooldown = sword_config.throw_cooldown
@@ -707,11 +703,6 @@ func _handle_debug_keys() -> void:
 		return
 	if Input.is_action_just_pressed("debug_next_preset"):
 		config = preset_strong if config == preset_climb else preset_climb
-	if Input.is_action_just_pressed("debug_sword_rules") and sword_rules_other != null:
-		var was := sword_rules
-		sword_rules = sword_rules_other
-		sword_rules_other = was
-		rules_swapped.emit(sword_rules)
 	if Input.is_action_just_pressed("debug_respawn"):
 		# R stays an instant teleport rather than a death. It is how you get out
 		# of a bench you have wedged, and routing it through the death loop would

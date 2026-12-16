@@ -172,11 +172,6 @@ func test_a_jump_starts_a_somersault_only_when_moving() -> void:
 	check(not Locomotion.starts_somersault(19.0, 20.0), "drifting")
 
 
-func test_the_throw_button_is_dead_mid_somersault_and_during_recovery() -> void:
-	check(Locomotion.can_throw(false, false), "on your feet")
-	check(not Locomotion.can_throw(true, false), "mid-somersault")
-	check(not Locomotion.can_throw(false, true), "recovering from a dive")
-	check(not Locomotion.can_throw(true, true), "both")
-	check(Locomotion.can_throw(true, false, true), "mid-somersault, with the slice's switch on")
-	check(not Locomotion.can_throw(true, true, true), "the dive's recovery still holds it")
-	check(not Locomotion.can_throw(false, true, true), "on its own too")
+func test_the_throw_button_is_dead_only_during_recovery() -> void:
+	check(Locomotion.can_throw(false), "on your feet or mid-somersault")
+	check(not Locomotion.can_throw(true), "recovering from a dive")

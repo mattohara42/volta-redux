@@ -3,36 +3,29 @@
 > **Rewrite this file, never append.** State snapshot and pointers only. No
 > session narrative, that is what `git log` is for. Keep it under 150 lines.
 
-**Updated:** 2026-12-08 · **Phase:** 3 rebuilt, depth before breadth.
-**G2 passed** on the rebuilt Act 1 (Matt, 2026-11-12). N3 is done.
-**Active milestone:** S1, the slice: the sword's rules on trial
-(`BUILD_PLAN.md`, Matt 2026-12-08). It comes before N4 and N5.
-**S1 done-when:** Matt plays `s1_slice.tscn` under both rule sets (F3
-swaps) and says which is the game; the winner goes into `SPEC.md` and the
-switches go.
-**Then:** N4, the forest from its beat sheet, re-read against S1's answer;
-N5, the look of a level, aimed at the slice room first.
+**Updated:** 2026-12-16 · **Phase:** 3 rebuilt, depth before breadth.
+**G2 passed** on the rebuilt Act 1 (Matt, 2026-11-12). N3 and S1 are done:
+Matt picked the sharp rules (2026-12-16), now the only rules (`SPEC.md`).
+**Active milestone:** N4, the forest from its beat sheet (`BUILD_PLAN.md`).
+**N4 done-when:** see `BUILD_PLAN.md`; it starts once Matt approves
+`levels/act1_forest.beats`.
+**Then:** N5, the look of a level, aimed at the slice room first.
 
 ## Where it is
 
 **The design review** (2026-12-08, https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3)
-found the sword's rules punish using it; S1 tests the fix. **The look is
+found the sword's rules punish using it; S1 fixed it. **The look is
 reviewed** too (N5 in `BUILD_PLAN.md`, Matt's page
 https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). Merge rule: enable
 auto-merge, never merge over red (`CLAUDE.md`, #208).
 
 ## The next action
 
-**Matt plays the slice**: `tools/dev.sh play res://scenes/rooms/s1_slice.tscn`
-(or F2 to it). It starts on the sharp rules; F3 swaps to 1984's and back,
-and the name shows under the counter. The feel pass (hit-stop, a small
-shake, the counter's jump) is on everywhere, its numbers in
-`config/sword.tres` (*Feel*). Each switch has a scenario both ways
-(`tools/dev.sh scenarios S1`). N4's sheet waits: beats 4, 13 and 16 assume
-a throw into armour is simply lost, which the sharp rules change.
-
-**`levels/act1_forest.beats` still waits on Matt's approval as a whole**,
-after S1. Beat 16's move is benched (`bench_n4_moat`): a 6 frame window.
+**Matt approves `levels/act1_forest.beats`.** Beats 4, 8, 13, 14 and 16
+were written for the old rules (armour lost the sword); rewordings for the
+sharp rules are proposed in the project thread, not yet in the file. Beat
+16's move is benched (`bench_n4_moat`): a 6 frame window, and a throw
+mid-flip may now be a second answer.
 
 ## Blocked on Matt
 
@@ -43,8 +36,8 @@ after S1. Beat 16's move is benched (`bench_n4_moat`): a 6 frame window.
 2. **The slash's art, next 15 credits**: the first `animate` turned the hero
    round and curved the blade (`ART.md`, *The slash*). Same prompt again, or
    the reworded one there? The placeholder stands until then.
-3. **Approve `levels/act1_forest.beats`**, and play `bench_n4_moat` to
-   judge beat 16's window. Blocks building N4. N5's support
+3. **Approve `levels/act1_forest.beats`** with the reworded beats, and
+   play `bench_n4_moat` to judge beat 16's window. Blocks building N4. N5's support
    rule (every platform and climbable visibly held up) is free if it goes in
    first. **And `levels/act2_caverns.beats`**, which blocks Act 2 (R4).
 4. **N5's calls** (`BUILD_PLAN.md`, N5): whether N5 follows N4 (blocks N5);

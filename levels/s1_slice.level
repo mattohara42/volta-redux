@@ -1,14 +1,13 @@
-# S1, the slice (`BUILD_PLAN.md`): one room to play the sword's two rule
-# sets against each other. It starts on the sharp rules; F3 swaps them, and
-# the name shows under the sword counter.
+# S1, the slice (`BUILD_PLAN.md`): one room built to try the sword's rules.
+# Matt picked the sharp set on 2026-12-16 and it is now the only one.
 #
 # 1. The clearing: a brazier, a chest, and a standing stone to throw at.
-#    Sharp, the sword clangs off and drops; 1984, it breaks.
+#    The sword clangs off and drops, to be picked up.
 # 2. The sleeper: a scorpion asleep on open ground. Its front is armour. Throw
-#    the other way, flip over it, and the return takes it in the back. Sharp,
-#    the sword comes on home; 1984, both die.
+#    the other way, flip over it, and the return takes it in the back and
+#    comes on home.
 # 3. The spikes and the bat: a running jump over the spikes with a bat over
-#    the far side. Sharp, the flip can throw; 1984, it cannot.
+#    the far side. The flip can throw.
 # 4. The trunk: the high ground's face, in wood, 64 px, just past a jump.
 #    A sword in the trunk is the step up. Recall it from the top.
 # 5. The high ground: a scorpion hunting between you and the exit, armour

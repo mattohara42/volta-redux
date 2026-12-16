@@ -63,13 +63,11 @@ jump. Here it is **a distinct movement state**, because a move that looks that
 different should behave differently or the animation is lying.
 
 **Settled by Matt, 2026-09-28.** A jump taken while moving is a somersault, from
-takeoff to landing (`somersault_min_speed`, `config/movement.tres`). **You cannot
-throw during it.** Recall is the same button held, so it waits too. That is the
-whole of the difference in what you can do, and it is the interesting one: it
-makes the game's best-looking move also its most committed, and committing is
-exactly what the 1984 game was criticised for. The difference is that here it is
-a choice you make rather than the only jump you have. A jump from a standstill is
-a plain jump and throws as usual.
+takeoff to landing (`somersault_min_speed`, `config/movement.tres`). **You can
+throw during it but not slash** (S1, Matt, 2026-12-16; until then it locked the
+throw out too, and the slice found that made the best-looking move the one
+that could not use the verb). Throwing down at a scorpion's back from the top
+of a flip is the move this buys.
 
 **The flip flies the jump's own arc.** Not further, not lower. Every room from M2
 to M4 is measured against a full-speed jump's reach (`Motion.jump_reach`), and

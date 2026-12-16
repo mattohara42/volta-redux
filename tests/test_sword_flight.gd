@@ -13,11 +13,11 @@ const WOOD := SwordFlight.Contact.WOOD
 func test_the_machine_goes_where_it_says_it_goes() -> void:
 	check_eq(_step(S.FLYING), S.FLYING, "flying stays flying")
 	check_eq(_step(S.FLYING, {"at_max_range": true}), S.RETURNING, "range turns it around")
-	check_eq(_step(S.FLYING, {"contact": SOLID}), S.DESTROYED, "a wall consumes it")
+	check_eq(_step(S.FLYING, {"contact": SOLID}), S.FALLING, "a wall knocks it down")
 
 	check_eq(_step(S.RETURNING), S.RETURNING, "returning stays returning")
 	check_eq(_step(S.RETURNING, {"caught": true}), S.CAUGHT, "a catch ends it well")
-	check_eq(_step(S.RETURNING, {"contact": SOLID}), S.DESTROYED, "a wall ends it badly")
+	check_eq(_step(S.RETURNING, {"contact": SOLID}), S.FALLING, "on the way back too")
 	check_eq(_step(S.RETURNING, {"overshot": true}), S.FALLING, "passing you spends it")
 	check_eq(_step(S.RETURNING, {"return_spent": true}), S.FALLING, "so does running away")
 
@@ -132,11 +132,13 @@ func test_a_spent_sword_falls_and_bleeds_off_its_speed() -> void:
 ## Wood is the whole of M2. It has to bite on both legs, or which way the sword
 ## happened to be travelling would decide whether you get a ledge, and the
 ## player has no way to reason about that.
-func test_wood_bites_and_stone_kills() -> void:
+## Stone and armour knock a sword down to be picked up (S1, Matt, 2026-12-16).
+func test_wood_bites_and_stone_knocks_it_down() -> void:
 	check_eq(_step(S.FLYING, {"contact": WOOD}), S.EMBEDDED, "wood catches it on the way out")
 	check_eq(_step(S.RETURNING, {"contact": WOOD}), S.EMBEDDED, "and on the way back")
-	check_eq(_step(S.FLYING, {"contact": SOLID}), S.DESTROYED, "stone still kills it")
-	check_eq(_step(S.RETURNING, {"contact": SOLID}), S.DESTROYED, "on either leg")
+	check_eq(_step(S.FLYING, {"contact": SOLID}), S.FALLING, "stone knocks it down")
+	check_eq(_step(S.RETURNING, {"contact": SOLID}), S.FALLING, "on either leg")
+	check_eq(_step(S.FLYING, {"contact": SwordFlight.Contact.LIVE}), S.DESTROYED, "current still destroys")
 
 
 ## A catch is still the best outcome available. Wood inside your catch radius
@@ -175,37 +177,17 @@ func test_a_live_barrier_destroys_a_sword_in_any_state() -> void:
 	check_eq(_step(S.CAUGHT, {"contact": SwordFlight.Contact.LIVE}), S.CAUGHT, "one already in hand is not")
 
 
-## A sword that kills is lost wherever it was (Matt, 2026-10-07), except on
-## its way home from a recall: a recall cannot fail, bar current.
-func test_a_sword_that_kills_is_lost_unless_it_was_recalled() -> void:
-	for state in [S.FLYING, S.RETURNING, S.EMBEDDED, S.FALLING, S.GROUNDED]:
-		check_eq(_step(state, {"contact": SwordFlight.Contact.KILL}), S.DESTROYED, "%s is lost" % SwordFlight.state_name(state))
-	check_eq(_step(S.RECALLING, {"contact": SwordFlight.Contact.KILL}), S.RECALLING, "a recalled one comes home")
-	check_eq(_step(S.CAUGHT, {"contact": SwordFlight.Contact.KILL}), S.CAUGHT, "one in hand is not")
-
-
-## The slice's first switch (`SwordRules.return_cuts`): a returning sword
-## that kills keeps coming home, as a recalled one does. The outbound leg
-## still spends it, and off is the game as it was.
-func test_with_return_cuts_the_return_leg_survives_a_kill() -> void:
+## A sword that kills on the way out is lost (Matt, 2026-10-07). On its way
+## home it cuts through and keeps coming, from a recall or a plain return
+## (S1, Matt, 2026-12-16).
+func test_a_sword_that_kills_is_lost_unless_it_was_coming_home() -> void:
 	var kill := SwordFlight.Contact.KILL
-	check_eq(_step(S.RETURNING, {"contact": kill, "return_cuts": true}), S.RETURNING, "it keeps coming home")
-	check_eq(_step(S.RETURNING, {"contact": kill, "return_cuts": true, "caught": true}), S.CAUGHT, "and can be caught the same step")
-	check_eq(_step(S.FLYING, {"contact": kill, "return_cuts": true}), S.DESTROYED, "the way out still spends it")
-	check_eq(_step(S.EMBEDDED, {"contact": kill, "return_cuts": true}), S.DESTROYED, "so does being walked into")
-	check_eq(_step(S.RETURNING, {"contact": kill}), S.DESTROYED, "off, both die")
-
-
-## The slice's second switch (`SwordRules.stone_drops`): stone or armour
-## knocks a sword down rather than breaking it. Wood still bites, current
-## still destroys, and off is the game as it was.
-func test_with_stone_drops_stone_knocks_a_sword_down() -> void:
-	check_eq(_step(S.FLYING, {"contact": SOLID, "stone_drops": true}), S.FALLING, "outbound, it falls")
-	check_eq(_step(S.RETURNING, {"contact": SOLID, "stone_drops": true}), S.FALLING, "on the way back too")
-	check_eq(_step(S.FLYING, {"contact": WOOD, "stone_drops": true}), S.EMBEDDED, "wood still bites")
-	check_eq(_step(S.RETURNING, {"contact": SOLID, "stone_drops": true, "caught": true}), S.CAUGHT, "a catch still beats a wall")
-	check_eq(_step(S.FLYING, {"contact": SwordFlight.Contact.LIVE, "stone_drops": true}), S.DESTROYED, "current still destroys")
-	check_eq(_step(S.FLYING, {"contact": SOLID}), S.DESTROYED, "off, stone breaks it")
+	for state in [S.FLYING, S.EMBEDDED, S.FALLING, S.GROUNDED]:
+		check_eq(_step(state, {"contact": kill}), S.DESTROYED, "%s is lost" % SwordFlight.state_name(state))
+	check_eq(_step(S.RETURNING, {"contact": kill}), S.RETURNING, "a returning one keeps coming home")
+	check_eq(_step(S.RETURNING, {"contact": kill, "caught": true}), S.CAUGHT, "and can be caught the same step")
+	check_eq(_step(S.RECALLING, {"contact": kill}), S.RECALLING, "a recalled one comes home")
+	check_eq(_step(S.CAUGHT, {"contact": kill}), S.CAUGHT, "one in hand is not")
 
 
 ## An embedded sword answers nothing except the recall, because a ledge that
@@ -308,7 +290,5 @@ func _step(state: SwordFlight.State, facts: Dictionary = {}) -> SwordFlight.Stat
 		facts.get("overshot", false),
 		facts.get("on_floor", false),
 		facts.get("recalled", false),
-		facts.get("yanked", false),
-		facts.get("return_cuts", false),
-		facts.get("stone_drops", false)
+		facts.get("yanked", false)
 	)

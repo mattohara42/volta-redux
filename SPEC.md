@@ -58,10 +58,10 @@ change anything below, but do not treat "ten swords" as a settled number.
 ## The sword is the game
 
 The boomerang sword is the whole reason to build this. **A throwable that
-returns to you, that you can catch to reuse, and that is consumed when it hits
-something, is a risk and reward economy sitting inside a single button.** Every
-throw is a decision: spend the sword to kill the thing, or place the throw so it
-comes home.
+returns to you, that you can catch to reuse, and that is spent when it kills
+on the way out, is a risk and reward economy sitting inside a single button.**
+Every throw is a decision: spend the sword to kill the thing, or place the throw
+so it comes home through it.
 
 The reimagination makes that the core verb and builds the puzzles, the enemies
 and the level geometry to serve it. Concretely, the sword does five things:
@@ -69,9 +69,15 @@ and the level geometry to serve it. Concretely, the sword does five things:
 1. **Throw and catch.** It flies out along a flat arc to a maximum range, then
    turns and returns to where you are *now*, not to where you threw from. Stand
    in its path and it is back in your hand. Miss the catch and it lands on the
-   floor, retrievable, but you have lost your position and your tempo.
-2. **Kill.** It hits an enemy and both die. The sword is gone. Lava takes a
-   sword that falls into it the same way (Matt, 2026-10-25).
+   floor, retrievable, but you have lost your position and your tempo. A
+   running jump can throw (S1, Matt, 2026-12-16).
+2. **Kill.** On the way out, it hits an enemy and both die. The sword is gone.
+   **On the way home it cuts**: a returning or recalled sword kills what it
+   passes through and keeps coming (S1, Matt, 2026-12-16). Lava takes a sword
+   that falls into it (Matt, 2026-10-25).
+   **Stone and armour knock a sword down** rather than break it: it clangs off,
+   falls back the way it came, and is picked up off the floor. Lost tempo, not a
+   lost sword (S1, Matt, 2026-12-16).
 3. **Embed.** It hits **wood** and sticks, and a stuck sword is **a one-tile
    ledge you can stand on**. This is the move that turns a weapon into a
    traversal tool, and it is where the puzzles live. The art has to read as

@@ -19,9 +19,6 @@ const ICON_SIZE := Vector2(5.0, 13.0)
 const SPACING: float = 7.0
 const GEM_SIZE := Vector2(6.0, 8.0)
 const GEM_SPACING: float = 9.0
-## How long the rules' name stays up after F3 swaps them, seconds. A bench
-## tool's readout, not tuning.
-const RULES_SHOWN_FOR: float = 2.0
 
 var _player: Player
 var _icons: Array[bool] = []
@@ -30,21 +27,10 @@ var _gems := 0
 var _held_before := -1
 ## Seconds left of the newest sword's jump (`SwordConfig.counter_pulse_px`).
 var _pulse_left := 0.0
-## The rules' name after F3, and how long it has left on screen.
-var _rules_name := ""
-var _rules_left := 0.0
 
 
 func _ready() -> void:
 	_player = _find_player()
-	if _player != null:
-		_player.rules_swapped.connect(_on_rules_swapped)
-
-
-func _on_rules_swapped(rules: SwordRules) -> void:
-	_rules_name = rules.rules_name
-	_rules_left = RULES_SHOWN_FOR
-	queue_redraw()
 
 
 func _find_player() -> Player:
@@ -70,10 +56,6 @@ func _process(delta: float) -> void:
 		_pulse_left = maxf(_pulse_left - real, 0.0)
 		if _pulse_left <= 0.0:
 			queue_redraw()
-	if _rules_left > 0.0:
-		_rules_left = maxf(_rules_left - real, 0.0)
-		if _rules_left <= 0.0:
-			queue_redraw()
 	var out := 0
 	for node in get_tree().get_nodes_in_group("swords"):
 		var sword := node as Sword
@@ -97,15 +79,6 @@ func _draw() -> void:
 	for i in count:
 		var up := lift if i == newest else 0.0
 		_draw_icon(Vector2(left + SPACING * float(i), MARGIN.y - up), _icons[i])
-	if _rules_left > 0.0:
-		# Under the counter, right-aligned, with the lettering's shadow one
-		# font pixel down and right (`ART_DIRECTION.md`, *Lettering*).
-		var font := Lettering.font()
-		var size := Lettering.SMALL
-		var text_width := font.get_string_size(_rules_name, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
-		var at := Vector2(width - MARGIN.x - text_width, MARGIN.y + ICON_SIZE.y + 12.0)
-		draw_string(font, at + Vector2.ONE, _rules_name, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Palette.STONE_DEEP.darkened(0.4))
-		draw_string(font, at, _rules_name, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Palette.STONE_LIT)
 	# Act 4's gems, a row below the swords, only once there are any.
 	for i in _gems:
 		var centre := Vector2(width - MARGIN.x - 3.0 - GEM_SPACING * float(i), MARGIN.y + ICON_SIZE.y + 9.0)

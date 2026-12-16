@@ -29,6 +29,7 @@ recall_hold_time = 0.35
 fall_gravity = 900.0
 fall_drag = 600.0
 max_fall_speed = 500.0
+clang_speed = 90.0
 starting_swords = 3
 max_swords = 5
 chest_fill = 3
