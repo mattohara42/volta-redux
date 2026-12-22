@@ -312,6 +312,16 @@ builds Acts 2 to 4 the same way, as fewer, denser levels.
 The three features held for the gate (the scorpion's hunt, the slash, the
 portal) merge now, and the forest's density pass is next.
 
+### W1: the wall is a fight (Matt, 2026-12-22). Before N4
+From his playtest of the outer wall: too empty, too much sword puzzle, the
+slash too short to use, the bats in step and predictable, and a tunnel too low
+to jump in. In order, a PR each: the bats fly paths of their own; the slash is
+longer and quicker; the wall's low ceilings are raised and its empty
+stretches get fights the slash wins, ants first.
+
+**Done when**: Matt plays the wall from its first brazier and says it is a
+challenge to get through, with more slashing than throwing.
+
 ### N4: the forest rebuilt from a beat sheet
 The same method on level 1. The forest gets its own sheet
 (`levels/act1_forest.beats`): every screen a beat or cut, each idea given

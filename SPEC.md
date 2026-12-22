@@ -110,15 +110,21 @@ and the level geometry to serve it. Concretely, the sword does five things:
    held open by a sword would always cost that sword; barriers are therefore
    always on, and the decision is where you stand when you recall.
 
-**A slash is coming** (Matt, 2026-10-25, built after G2). The hero carries
+**The slash is how you fight; the throw is for what the slash cannot do**
+(Matt, 2026-12-22, after playing the wall: "more slashing going on and less
+throwing", and a level that is "challenging to play through", not a sword
+puzzle with an occasional scorpion). Most enemies on a level's main line are
+met with the slash. The throw opens gates, makes ledges, and reaches what the
+slash cannot: armour from behind, a bat over a gap, an enemy on another floor.
+
+**The slash** (Matt, 2026-10-25, built after G2). The hero carries
 the throwing swords (three, cap five) and one more that never leaves his
 hand. He slashes with that one, so the slash is always there, even with
 every throwing sword spent, and it costs nothing. It is its own button (K,
 gamepad B), so the throw and its hold-to-recall are untouched. **It cannot
 hurt the bosses** (Matt, 2026-10-25), and **armour turns it** as it bounces
-a throw: a scorpion is cut only from behind or above. Its reach (22 px past
-his front) and recovery (0.3 s) are the dials that stop it making the throw
-optional (`config/sword.tres`), Matt's to judge by playing.
+a throw: a scorpion is cut only from behind or above. Its reach
+and recovery are dials in `config/sword.tres`, Matt's to judge by playing.
 
 **The sword count is the difficulty dial and it is small.** Start with three,
 cap at five. Ten was too many to make any single throw matter.

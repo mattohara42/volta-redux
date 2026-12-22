@@ -20,6 +20,22 @@ extends Resource
 ## draws a circle, which reads as a patrol rather than as erratic, so this is
 ## kept well off it.
 @export var bat_axis_ratio: float = 0.63
+## How far one bat's speed may be from the next one's, as a fraction either
+## way, so two side by side never keep time.
+@export var bat_rate_spread: float = 0.2
+## How much of a bat's path is a second, quicker wave, 0 to 1. Zero is the
+## smooth figure Matt found too predictable (2026-12-22).
+@export var bat_flutter: float = 0.3
+## How far a bat runs ahead of its own clock and falls behind, radians: it
+## darts, then hangs. Past about 2.4 it would fly backwards.
+@export var bat_dart: float = 0.9
+## A sleeping bat wakes when the hero is this near, px. Further than
+## `dormant_wake_range`, since it hovers in the open and hides from nobody.
+@export var bat_wake_range: float = 80.0
+## How much of its full swing a sleeping bat drifts through, 0 to 1.
+@export var bat_sleep_swing: float = 0.15
+## Seconds a woken bat takes to swing out to its full path: the warning.
+@export var bat_wake_ease: float = 0.5
 
 @export_group("Scorpion")
 ## Ground speed, px/s. Slower than the hero's run, so patrolling into one is a

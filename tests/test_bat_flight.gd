@@ -30,11 +30,51 @@ func test_the_ratio_keeps_it_off_an_ellipse() -> void:
 
 
 func test_facing_holds_through_a_zero_crossing() -> void:
-	# velocity_at's x term is a cosine, which crosses zero at t = period/4.
+	# The swing turns, so its x speed is zero, at t = period/4.
 	var period_x := TAU / SPEED
 	var quarter := period_x * 0.25
 	var facing := BatFlight.facing_at(quarter, SPEED, RATIO, HALF, 1.0)
 	check(facing == 1.0, "a zero-velocity frame should keep the facing it was given, got %.1f" % facing)
+
+
+func _tempers() -> Array[BatFlight.Temper]:
+	var c: EnemyConfig = load("res://config/enemies.tres")
+	var found: Array[BatFlight.Temper] = []
+	for seed in 12:
+		found.append(BatFlight.temper(seed, c.bat_rate_spread, c.bat_flutter, c.bat_dart))
+	return found
+
+
+func test_no_temper_leaves_the_box() -> void:
+	for temper in _tempers():
+		var t := -1.0
+		while t < 60.0:
+			var offset := BatFlight.offset_at(t, SPEED, RATIO, HALF, temper)
+			check(absf(offset.x) <= HALF.x + 0.001 and absf(offset.y) <= HALF.y + 0.001, "out at %s" % offset)
+			t += 0.13
+
+
+## Matt, 2026-12-22: "they also move in unison and they should not".
+func test_two_bats_do_not_keep_time() -> void:
+	var all := _tempers()
+	for i in all.size() - 1:
+		var apart := 0.0
+		var t := 0.0
+		while t < 10.0:
+			var a := BatFlight.offset_at(t, SPEED, RATIO, HALF, all[i])
+			apart += a.distance_to(BatFlight.offset_at(t, SPEED, RATIO, HALF, all[i + 1])) * 0.01
+			t += 0.1
+		check(apart > HALF.y * 0.5, "bats %d and %d average %.1f px apart" % [i, i + 1, apart])
+
+
+## A bat never jumps: the darting never outruns what a throw can meet.
+func test_a_bat_never_teleports() -> void:
+	for temper in _tempers():
+		var last := BatFlight.offset_at(0.0, SPEED, RATIO, HALF, temper)
+		for frame in range(1, 1800):
+			var now := BatFlight.offset_at(frame / 60.0, SPEED, RATIO, HALF, temper)
+			check(last.distance_to(now) < 10.0, "%.1f px in a frame" % last.distance_to(now))
+			last = now
 
 
 ## Matt, 2026-10-25: bats flew into the walls and floors round their box.

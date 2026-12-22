@@ -39,6 +39,9 @@ var _config: EnemyConfig
 ## it rather than once per costume.
 var is_dormant := false
 var _wake_range := 0.0
+## Whether it still moves its wings or legs asleep. Off for what poses as a
+## statue, on for a bat, which hangs in open air (`Bat`).
+var _animates_asleep := false
 
 ## Whether this one comes back at a respawn when it was killed since the last
 ## brazier (`RespawnRules.revives`). Off for one whose death leaves something
@@ -150,7 +153,7 @@ func revive(frozen_for: float) -> void:
 	add_to_group("enemies")
 	add_to_group("mechanisms")
 	is_dormant = _starts_dormant
-	_set_sprite_animating(not is_dormant)
+	_set_sprite_animating(_animates_asleep or not is_dormant)
 	set_deferred("monitoring", true)
 	set_deferred("monitorable", true)
 	set_physics_process(true)
@@ -220,7 +223,7 @@ func _step_dormancy(_delta: float) -> bool:
 		is_dormant = false
 		_set_sprite_animating(true)
 		return false
-	_set_sprite_animating(false)
+	_set_sprite_animating(_animates_asleep)
 	return true
 
 

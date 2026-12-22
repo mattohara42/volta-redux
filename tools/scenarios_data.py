@@ -638,7 +638,9 @@ SCENARIOS: list[dict] = [
 		"scene": "res://scenes/rooms/act1_forest.tscn",
 		"out": "act1_forest_river.png",
 		"at": (1080, 544),
-		"input": "move_right:5;move_right,jump:14;move_right:13;move_right:12;move_right,jump:14;move_right:13;-:30",
+		# The wait is for the river's bat, which has a path of its own now:
+		# a run started here goes in the middle of two clear seconds.
+		"input": "-:96;move_right:5;move_right,jump:14;move_right:13;move_right:12;move_right,jump:14;move_right:13;-:30",
 		"zoom": 1.0,
 		"centre": (1200, 480),
 		"checks": [
