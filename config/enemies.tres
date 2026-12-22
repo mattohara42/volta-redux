@@ -6,6 +6,12 @@
 script = ExtResource("1_enemy")
 bat_angular_speed = 2.4
 bat_axis_ratio = 0.63
+bat_rate_spread = 0.2
+bat_flutter = 0.3
+bat_dart = 0.9
+bat_wake_range = 80.0
+bat_sleep_swing = 0.15
+bat_wake_ease = 0.5
 scorpion_speed = 60.0
 scorpion_armor_top_fraction = 0.35
 scorpion_hunt_speed = 100.0

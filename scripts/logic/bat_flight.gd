@@ -14,39 +14,74 @@ class_name BatFlight
 ## Splits the two axes out of phase, so the path is a figure rather than a
 ## line traced twice. A quarter turn, the way two waves are put in quadrature.
 const PHASE: float = PI * 0.5
+## The second waves' speeds against the first, and the darting's: none a
+## simple fraction of another, so a path does not come round again soon.
+const FLUTTER_RATIO := Vector2(2.3, 1.7)
+const DART_RATIO: float = 0.41
+## The slice of path `facing_at` reads its direction from, and what counts as
+## not moving across it.
+const FACING_STEP: float = 0.01
+const FACING_DEAD_PX: float = 0.01
 
 
-## Offset from the centre of the box, at `elapsed` seconds.
+## What makes one bat's flight its own (Matt, 2026-12-22: they moved in unison
+## and too predictably). The defaults are the plain figure.
+class Temper:
+	extends RefCounted
+	## Where in each wave it starts, radians.
+	var phase := Vector2.ZERO
+	## How fast it flies against the config's speed.
+	var rate := 1.0
+	## How much of its path is a second, quicker wave: the tumble.
+	var flutter := 0.0
+	## How far it runs ahead of its own clock and falls behind it, radians:
+	## the darting.
+	var dart := 0.0
+
+
+## A temper drawn from `seed`, so a run can still be replayed and tested.
+static func temper(seed: int, rate_spread: float, flutter: float, dart: float) -> Temper:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed
+	var t := Temper.new()
+	t.phase = Vector2(rng.randf() * TAU, rng.randf() * TAU)
+	t.rate = 1.0 + rng.randf_range(-rate_spread, rate_spread)
+	t.flutter = flutter
+	t.dart = dart
+	return t
+
+
+## Offset from the centre of the box, at `elapsed` seconds. The two waves on
+## an axis share it out between them, so it never leaves the box.
 static func offset_at(
-	elapsed: float, angular_speed: float, axis_ratio: float, half_extents: Vector2
+	elapsed: float, angular_speed: float, axis_ratio: float, half_extents: Vector2,
+	temper: Temper = null
 ) -> Vector2:
+	var own := temper if temper != null else Temper.new()
+	var angle := elapsed * angular_speed * own.rate
+	angle += own.dart * sin(angle * DART_RATIO + own.phase.y)
+	# Half the tumble sideways, or it would flip its facing mid-crossing.
+	var across := own.flutter * 0.5
 	return Vector2(
-		half_extents.x * sin(elapsed * angular_speed),
-		half_extents.y * sin(elapsed * angular_speed * axis_ratio + PHASE)
-	)
-
-
-## The derivative of `offset_at`, for facing and for a future draw call that
-## wants to bank into the turn.
-static func velocity_at(
-	elapsed: float, angular_speed: float, axis_ratio: float, half_extents: Vector2
-) -> Vector2:
-	return Vector2(
-		half_extents.x * angular_speed * cos(elapsed * angular_speed),
-		half_extents.y * angular_speed * axis_ratio * cos(elapsed * angular_speed * axis_ratio + PHASE)
+		half_extents.x * lerpf(sin(angle + own.phase.x), sin(angle * FLUTTER_RATIO.x + own.phase.y), across),
+		half_extents.y * lerpf(
+			sin(angle * axis_ratio + PHASE + own.phase.y), sin(angle * FLUTTER_RATIO.y + own.phase.x), own.flutter
+		)
 	)
 
 
 ## Which way it is pointed, for the sprite. Holds the last facing rather than
-## flipping at the instant the horizontal speed is exactly zero, which a sine
-## crosses every half-cycle.
+## flipping at the instant the horizontal speed is exactly zero, which it
+## crosses at each end of every swing.
 static func facing_at(
-	elapsed: float, angular_speed: float, axis_ratio: float, half_extents: Vector2, previous: float
+	elapsed: float, angular_speed: float, axis_ratio: float, half_extents: Vector2, previous: float,
+	temper: Temper = null
 ) -> float:
-	var vx := velocity_at(elapsed, angular_speed, axis_ratio, half_extents).x
-	if is_zero_approx(vx):
+	var before := offset_at(elapsed - FACING_STEP, angular_speed, axis_ratio, half_extents, temper).x
+	var after := offset_at(elapsed + FACING_STEP, angular_speed, axis_ratio, half_extents, temper).x
+	if absf(after - before) < FACING_DEAD_PX:
 		return previous
-	return signf(vx)
+	return signf(after - before)
 
 
 ## The box a bat's centre roams, given the box the level drew for it. A side

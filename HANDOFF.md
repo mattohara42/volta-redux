@@ -6,19 +6,19 @@
 
 | | |
 |---|---|
-| **State** | blocked on Matt |
+| **State** | active |
 | **Updated** | 2026-12-22 |
-| **Last change** | Fixed: a bat reached the brazier past the ditch and killed the hero at every respawn. A test now holds this for every act level. |
-| **Blocked on Matt** | Whether the slash becomes the main way to fight (his playtest asks for more slashing; `SPEC.md` keeps it weak), and whether the outer wall goes ahead of N4. Then *Blocked on Matt* below. |
-| **Next** | His 2026-12-22 notes on the wall: bats in unison and too predictable, the two sleeping bats read as frozen, the 48 px tunnel from gatehouse to dragon is cramped and empty, more fights and less sword puzzle. |
+| **Last change** | W1 started: every bat flies its own path, and sleeping bats hover instead of hanging frozen. |
+| **Blocked on Matt** | Nothing for W1 until he plays it. Then *Blocked on Matt* below. |
+| **Next** | W1: a longer, quicker slash, then the wall (raise the 48 px tunnel from gatehouse to dragon, fill the empty stretches with fights). |
 | **Links** | [Design review](https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3), [look review](https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). No live site: it is a native app. |
 
 **Phase:** 3 rebuilt, depth before breadth. **G2 passed** on the rebuilt Act 1 (Matt, 2026-11-12). N3 and S1 are done:
 Matt picked the sharp rules (2026-12-16), now the only rules (`SPEC.md`).
-**Active milestone:** N4, the forest from its beat sheet (`BUILD_PLAN.md`).
-**N4 done-when:** see `BUILD_PLAN.md`; it starts once Matt approves
-`levels/act1_forest.beats`.
-**Then:** N5, the look of a level, aimed at the slice room first.
+**Active milestone:** W1, the wall is a fight (`BUILD_PLAN.md`). Then N4.
+**W1 done-when:** Matt plays the wall and says it is a challenge to get
+through, with more slashing than throwing.
+**Then:** N4, once Matt approves `levels/act1_forest.beats`, then N5.
 
 ## Where it is
 

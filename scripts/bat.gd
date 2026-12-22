@@ -15,6 +15,11 @@ var _half_extents := Vector2.ZERO
 var _centre := Vector2.ZERO
 var _elapsed: float = 0.0
 var _facing := 1.0
+var _temper: BatFlight.Temper
+## How many times it has started over, so each life flies a new path.
+var _starts := 0
+## How far out along its path it is let swing, 0 to 1: grows as it wakes.
+var _swing := 1.0
 
 
 ## Not `configure`: `Hazard` already gives that name one argument, and a
@@ -31,33 +36,56 @@ func place(size: Vector2, half_extents: Vector2, enemy_config: EnemyConfig) -> v
 
 func _ready() -> void:
 	_centre = position
+	_take_temper()
 	_attach_sprite(SPRITE_SCENE, "fly")
+	# Its wings start partway through a beat of their own, too.
+	_sprite_tree.advance(_temper.phase.x / TAU)
 	_face_sprite(_facing)
 
 
+## A sleeping bat hovers about where it is, flapping: it hangs in open air, where
+## one held still read as broken (Matt, 2026-12-22).
+func start_dormant() -> void:
+	super.start_dormant()
+	_wake_range = _config.bat_wake_range
+	_animates_asleep = true
+	_swing = _config.bat_sleep_swing
+
+
 func _physics_process(delta: float) -> void:
-	if _step_dormancy(delta):
-		return
+	var asleep := _step_dormancy(delta)
 	_elapsed += delta
+	if not asleep:
+		_swing = move_toward(_swing, 1.0, delta / maxf(_config.bat_wake_ease, 0.001))
 	_update()
 
 
 func _update() -> void:
 	_facing = BatFlight.facing_at(
-		_elapsed, _config.bat_angular_speed, _config.bat_axis_ratio, _half_extents, _facing
+		_elapsed, _config.bat_angular_speed, _config.bat_axis_ratio, _half_extents, _facing, _temper
 	)
-	position = _centre + BatFlight.offset_at(
-		_elapsed, _config.bat_angular_speed, _config.bat_axis_ratio, _half_extents
+	position = _centre + _swing * BatFlight.offset_at(
+		_elapsed, _config.bat_angular_speed, _config.bat_axis_ratio, _half_extents, _temper
 	)
 	_face_sprite(_facing)
 
 
-## Back to the centre of its box at the first frame of its path. A bat left
-## running through a respawn could be anywhere in the box, including on top of
-## the checkpoint it just put the hero at, which is the geyser bug M3 found
-## applied to something that also kills on touch.
+## Its own path, from where it was put and how often it has started over:
+## no two bats alike, and no two lives alike, but the same run plays the same.
+func _take_temper() -> void:
+	_temper = BatFlight.temper(
+		hash([Vector2i(_centre), _starts]), _config.bat_rate_spread, _config.bat_flutter, _config.bat_dart
+	)
+
+
+## Back to the start of a new path. A bat left running through a respawn could
+## be anywhere in its box; that no box reaches a brazier is a test's to hold
+## (`test_bat_flight.gd`), not this function's.
 func reset(frozen_for: float) -> void:
+	_starts += 1
+	_take_temper()
 	_elapsed = -maxf(frozen_for, 0.0)
+	_swing = _config.bat_sleep_swing if is_dormant else 1.0
 	_update()
 
 
