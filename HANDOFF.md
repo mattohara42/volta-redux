@@ -1,7 +1,6 @@
 # HANDOFF.md
 
-> **Rewrite this file, never append.** State snapshot and pointers only. No
-> session narrative, that is what `git log` is for. Keep it under 150 lines.
+> **Rewrite this file, never append.** Snapshot and pointers only, under 150 lines.
 
 ## Status
 
@@ -14,8 +13,7 @@
 | **Next** | Turn the playtest notes into feature sessions; N4 once its beat sheet is approved. |
 | **Links** | [Design review](https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3), [look review](https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). No live site: it is a native app. |
 
-**Phase:** 3 rebuilt, depth before breadth.
-**G2 passed** on the rebuilt Act 1 (Matt, 2026-11-12). N3 and S1 are done:
+**Phase:** 3 rebuilt, depth before breadth. **G2 passed** on the rebuilt Act 1 (Matt, 2026-11-12). N3 and S1 are done:
 Matt picked the sharp rules (2026-12-16), now the only rules (`SPEC.md`).
 **Active milestone:** N4, the forest from its beat sheet (`BUILD_PLAN.md`).
 **N4 done-when:** see `BUILD_PLAN.md`; it starts once Matt approves
@@ -24,11 +22,9 @@ Matt picked the sharp rules (2026-12-16), now the only rules (`SPEC.md`).
 
 ## Where it is
 
-**The design review** (2026-12-08, https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3)
-found the sword's rules punish using it; S1 fixed it. **The look is
-reviewed** too (N5 in `BUILD_PLAN.md`, Matt's page
-https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). Merge rule: enable
-auto-merge, never merge over red (`CLAUDE.md`, #208).
+The design review (2026-12-08) found the sword's rules punish using it; S1
+fixed it. The look is reviewed too (N5 in `BUILD_PLAN.md`). Merge rule:
+enable auto-merge, never merge over red (`CLAUDE.md`, #208).
 
 ## The next action
 
