@@ -21,3 +21,10 @@ func test_he_can_move_again_before_he_can_be_hit_again() -> void:
 	var config: DeathConfig = load("res://config/death.tres")
 	check(config.ward_hits >= 1, "he starts with a ward")
 	check(config.knock_seconds < config.mercy_seconds * 0.5, "most of the mercy is his to use")
+
+
+func test_each_coal_adds_a_touch_up_to_the_cap() -> void:
+	check_eq(WardRules.full(1, 0, 3), 1, "none found")
+	check_eq(WardRules.full(1, 1, 3), 2, "one")
+	check_eq(WardRules.full(1, 9, 3), 3, "never past the cap")
+	check_eq(WardRules.full(0, 2, 3), 0, "and none with the ward turned off")

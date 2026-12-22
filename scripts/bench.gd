@@ -121,6 +121,9 @@ func _dress_the_room() -> void:
 		var inside := indoors(false)
 		if inside != null:
 			field.darken_indoors(inside, indoors_size(), _art(act).indoor_light)
+			var fires := firelight()
+			if fires != null:
+				field.keep_dark(fires.map, _art(act).unlit_light)
 		# Dust in the air, only seen where something lights it. Ash in the
 		# caverns, where the air is hot.
 		var ash := act.backdrop == Backdrop.Style.CAVERN
@@ -136,6 +139,12 @@ func _dress_the_room() -> void:
 ## (`GridRoom`), or null for a room that cannot say. With `stone`, solid stone
 ## counts too.
 func indoors(_stone: bool) -> ImageTexture:
+	return null
+
+
+## What keeps this room's insides dark until a fire is lit (`GridRoom`), or
+## null for a room that is as lit as it will ever be.
+func firelight() -> Firelight:
 	return null
 
 

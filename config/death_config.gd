@@ -45,6 +45,8 @@ extends Resource
 ## How many touches from an enemy the ward takes before one kills. Zero is the
 ## 1984 rule, where any touch does.
 @export var ward_hits: int = 1
+## The most it can ever take, however many live coals he has found.
+@export var ward_most: int = 3
 ## How long after a hit nothing can hit him again, seconds.
 @export var mercy_seconds: float = 1.0
 ## How a hit throws him, px/s: away from what hit him, and up.

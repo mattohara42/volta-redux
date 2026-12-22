@@ -26,6 +26,7 @@ var _player: Player
 var _icons: Array[bool] = []
 var _gems := 0
 var _ward := 0
+var _ward_full := 0
 ## The hand's count last frame, so a sword coming home can be seen arriving.
 var _held_before := -1
 ## Seconds left of the newest sword's jump (`SwordConfig.counter_pulse_px`).
@@ -60,10 +61,11 @@ func _process(delta: float) -> void:
 		if _pulse_left <= 0.0:
 			queue_redraw()
 	var icons := SwordTally.icons(_player.swords_held, _player.swords_out(), _player.sword_config.max_swords)
-	if icons != _icons or _player.gems_held != _gems or _player.ward != _ward:
+	if icons != _icons or _player.gems_held != _gems or _player.ward != _ward or _player.ward_full() != _ward_full:
 		_icons = icons
 		_gems = _player.gems_held
 		_ward = _player.ward
+		_ward_full = _player.ward_full()
 		queue_redraw()
 
 
@@ -78,7 +80,7 @@ func _draw() -> void:
 		var up := lift if i == newest else 0.0
 		_draw_icon(Vector2(left + SPACING * float(i), MARGIN.y - up), _icons[i])
 	var flames := MARGIN.y + ICON_SIZE.y + 5.0
-	for i in _player.death_config.ward_hits if _player != null else 0:
+	for i in _ward_full:
 		_draw_flame(Vector2(width - MARGIN.x - WARD_SIZE.x - SPACING * float(i), flames), i < _ward)
 	# Act 4's gems, a row below the ward, only once there are any.
 	for i in _gems:

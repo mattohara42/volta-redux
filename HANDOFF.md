@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| **State** | active |
+| **State** | blocked on Matt |
 | **Updated** | 2026-12-22 |
-| **Last change** | The ward: an enemy's first touch breaks it and throws you clear, the next kills; braziers and respawns restore it. Before it: a sword is never lost to a kill, and scenarios can run headless. |
-| **Blocked on Matt** | W1: is the wall a challenge, how the slash feels, and whether a slash should stagger scorpions. Then *Blocked on Matt* below. |
-| **Next** | The rest of his notes of 2026-12-22: rooms dark until a fire is lit, hidden places opened by fire, a big centrepiece in the guardroom. Then N4. |
+| **Last change** | Fire on the wall: rooms dark until a brazier or torch is lit, a beacon that opens a hidden vault, live coals that let the ward take more, fire baskets in the guardroom. Before it: the ward, and swords never lost to a kill. |
+| **Blocked on Matt** | Play the wall again: is it a challenge, is the dark right, is one touch enough mercy, how the slash feels, and whether a slash should stagger scorpions. Then *Blocked on Matt* below. |
+| **Next** | His notes, then the guardroom's windows and set pieces through the rest of the wall; then N4. |
 | **Links** | [Design review](https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3), [look review](https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). No live site: it is a native app. |
 
 **Phase:** 3 rebuilt, depth before breadth. **G2 passed** on the rebuilt Act 1 (Matt, 2026-11-12). N3 and S1 are done:

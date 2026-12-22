@@ -20,6 +20,12 @@ static func struck(ward: int, mercy_left: float) -> Outcome:
 	return Outcome.HELD if ward > 0 else Outcome.DIES
 
 
+## What the ward takes when it is whole, with `coals` live coals found. With
+## the ward turned off a coal gives nothing.
+static func full(hits: int, coals: int, most: int) -> int:
+	return mini(hits + coals, maxi(most, hits)) if hits > 0 else 0
+
+
 ## Which way a hit throws him: away from what hit him, and backward if it is
 ## dead centre. `knock` is the push for a hit from his left.
 static func knock_velocity(hero_x: float, from_x: float, facing: float, knock: Vector2) -> Vector2:

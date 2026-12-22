@@ -32,6 +32,10 @@ uniform float flickers[MAX_LIGHTS];
 uniform sampler2D inside : filter_nearest, repeat_disable, hint_default_black;
 uniform vec2 covers = vec2(1.0);
 uniform vec4 indoor_light : source_color = vec4(1.0);
+// Which of it a fire has lit yet, the same way, and the ambient where none has
+// (`LightField.keep_dark`). Smoothed, so the light rolls rather than steps.
+uniform sampler2D lit : filter_linear, repeat_disable, hint_default_white;
+uniform vec4 unlit_light : source_color = vec4(1.0);
 
 varying vec2 world_px;
 
@@ -50,7 +54,9 @@ void fragment() {
 	vec2 p = floor(world_px) + 0.5;
 	float height = clamp(p.y / room_height, 0.0, 1.0);
 	vec3 light = ambient.rgb * (1.0 - ceiling_dim * (1.0 - height));
-	light *= 1.0 - texture(inside, clamp(p / covers, 0.0, 1.0)).r * (1.0 - indoor_light.rgb);
+	vec2 cell = clamp(p / covers, 0.0, 1.0);
+	vec3 room = mix(unlit_light.rgb, indoor_light.rgb, texture(lit, cell).r);
+	light *= 1.0 - texture(inside, cell).r * (1.0 - room);
 	for (int i = 0; i < MAX_LIGHTS; i++) {
 		if (i >= light_count) {
 			break;

@@ -343,6 +343,8 @@ class CaptureAgent:
 				print("capture: brazier at %s %s" % [
 					brazier.global_position, "LIT" if brazier.is_lit else "dark"
 				])
+		for node in get_tree().get_nodes_in_group(Firelight.GROUP):
+			print("capture: %s" % (node as Firelight).status())
 
 
 	## Where every hazard is and how big the box that kills actually is.

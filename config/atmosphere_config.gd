@@ -124,6 +124,15 @@ extends Resource
 ## Bands between full dark and full light in a room's light (`LightField`).
 ## Fewer is chunkier pixel-art banding, more is smoother.
 @export var light_field_steps: float = 8.0
+## Rooms are dark until a fire is lit in them (`Firelight`): how many cells a
+## brazier's light rolls out through the open, and a torch's you light yourself;
+## how fast, cells a second; and over how many cells it fades out at the end.
+@export var light_basket_radius: float = 190.0
+@export_range(0.0, 1.0) var light_basket_strength: float = 0.9
+@export var fire_reach_brazier: int = 64
+@export var fire_reach_torch: int = 14
+@export var fire_speed: float = 34.0
+@export var fire_fade: float = 8.0
 ## The hero's own light, so the thing you steer is never lost in the dark.
 ## Faint on purpose: it is a rim of firelight, not a lantern.
 @export var light_hero_radius: float = 72.0

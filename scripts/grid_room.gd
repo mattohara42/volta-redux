@@ -24,6 +24,9 @@ const GROUND_SHADE: Shader = preload("res://shaders/ground_shade.gdshader")
 const WEATHER: Shader = preload("res://shaders/weather.gdshader")
 ## Above the hero and every creature, below the room's dark (`LightField.Z`).
 const FRONT_Z := 50
+## A hidden gate going up somewhere, as he feels it at the beacon: art px, s.
+const BEACON_SHAKE: float = 2.0
+const BEACON_SHAKE_SECONDS: float = 0.5
 
 @export_file("*.level") var level_file: String
 ## The level's own art, if it is not its act's (the forest is Act 1 and is not
@@ -37,6 +40,7 @@ var gates := {}
 ## Each sword the level lays, by where it lies, so a death can lay it again.
 var _loose := {}
 var _tiles: ActTiles
+var _firelight: Firelight
 
 
 ## A plate marked on the air above a floor lies on that floor, as the
@@ -93,6 +97,10 @@ func _ready() -> void:
 
 
 func _build() -> void:
+	if _tiles != null and _tiles.unlit_light != Color.WHITE:
+		_firelight = Firelight.new()
+		_firelight.setup(level)
+		add_child(_firelight)
 	for rect in level.ground:
 		_add_solid(rect)
 	for rect in level.walls:
@@ -146,6 +154,18 @@ func _build_things() -> void:
 		for opener: Node in held:
 			opener.held_changed.connect(func(_is_held: bool) -> void:
 				gate.set_open(held.all(func(o: Node) -> bool: return o.is_held)))
+	for t in level.of_kind("beacon"):
+		var opens := String(t.params.get("opens", ""))
+		if not gates.has(opens):
+			push_error("%s: beacon '%s' opens no gate ('%s')" % [level_file, t.anchor, opens])
+			continue
+		var hidden: Gate = gates[opens]
+		_add_brazier(Vector2(t.rect.get_center().x, t.rect.end.y)).lit.connect(func() -> void:
+			hidden.set_open(true)
+			# Felt from wherever he is, since the gate is somewhere else.
+			Shake.kick(self, BEACON_SHAKE, BEACON_SHAKE_SECONDS))
+	for t in level.of_kind("coal"):
+		_add_coal(t)
 	for t in level.of_kind("lift"):
 		_add_moving_platform(t.rect, lift_travel(t, level.cell))
 	for t in level.of_kind("geyser"):
@@ -186,7 +206,15 @@ func _build_things() -> void:
 	for at in level.decor_cells("torch"):
 		var torch := WallTorch.new()
 		torch.position = Vector2((at.x + 0.5) * level.cell, (at.y + 1) * level.cell)
+		if _firelight != null and _is_indoors(at):
+			_firelight.wait_for_fire(torch, at)
 		add_child(torch)
+	for at in level.decor_cells("fire_basket"):
+		var basket := FireBasket.new()
+		basket.position = Vector2((at.x + 0.5) * level.cell, at.y * level.cell)
+		if _firelight != null and _is_indoors(at):
+			_firelight.wait_for_fire(basket, at)
+		add_child(basket)
 	for at in level.decor_cells("window"):
 		add_child(StormWindow.at(Vector2((at.x + 0.5) * level.cell, (at.y + 1) * level.cell)))
 	for t in level.of_kind("bat"):
@@ -195,6 +223,17 @@ func _build_things() -> void:
 		var bat := _add_bat(Rect2(roam.get_center() - size * 0.5, size), roam.size * 0.5)
 		if bat != null and t.flag("dormant"):
 			bat.start_dormant()
+
+
+func _add_coal(t: LevelGrid.Thing) -> void:
+	var coal := LiveCoal.new()
+	coal.key = "%s:%s" % [level_file.get_file(), t.anchor]
+	coal.position = Vector2(t.rect.get_center().x, t.rect.end.y)
+	var act_state := get_node_or_null("/root/ActState")
+	if act_state != null and act_state.coals.has(coal.key):
+		coal.free()
+		return
+	add_child(coal)
 
 
 func _art(act: ActConfig) -> ActTiles:
@@ -275,6 +314,15 @@ func _add_fronds() -> void:
 	front.z_as_relative = false
 	front.draw.connect(func() -> void: TileArt.draw_fronds(front, level))
 	add_child(front)
+
+
+func firelight() -> Firelight:
+	return _firelight
+
+
+## Whether a cell has a room's masonry behind it.
+func _is_indoors(at: Vector2i) -> bool:
+	return level.back_rects("#").any(func(r: Rect2) -> bool: return r.has_point((Vector2(at) + Vector2(0.5, 0.5)) * level.cell))
 
 
 func indoors(stone: bool) -> ImageTexture:

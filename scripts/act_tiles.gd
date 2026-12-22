@@ -57,6 +57,9 @@ extends Resource
 ## dark its torches, braziers and windows push back. White leaves it as lit as
 ## the open air.
 @export var indoor_light: Color = Color.WHITE
+## The same where no fire has been lit yet (`Firelight`). White keeps no dark:
+## a room is as lit when you walk in as it will ever be.
+@export var unlit_light: Color = Color.WHITE
 
 @export_group("Decoration (N2)")
 ## What grows on the grass and hangs under the earth (`DecorRules`, forest).
