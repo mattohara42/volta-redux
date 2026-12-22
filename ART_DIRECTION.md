@@ -81,6 +81,11 @@ breaking the rule. The flash over everything is the arc's core, `#eafcff`,
 never a pure white, and a bolt is only ever drawn where the sky shows
 (Act 4's windows). Rain is cold stone, `#7d7a99`, under the room's dark.
 
+**Indoors is darker than outdoors, and rain stays out** (Matt, 2026-12-22).
+Under a roof the act's ambient drops and torches, braziers and windows are what
+you see by, so a room is pools of warm and cold with dark between them. A
+castle window is code (`StormWindow`): night, rain and Volta's lightning.
+
 **Gold.** Gems, keys, the sword's edge, anything the player collects or uses.
 Reserved. If it is gold, it is interactive.
 `#e8c25a` face, `#a37c26` shade.

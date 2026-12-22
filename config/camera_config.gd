@@ -6,6 +6,9 @@ extends Resource
 ## How far ahead of the hero the view sits, design px: a tenth of the 640 px
 ## view.
 @export var look_ahead: float = 64.0
+## How far above the hero the view sits, design px, so the ground he stands on
+## fills less of the screen than the room over it.
+@export var raise: float = 40.0
 ## How fast the view swings to the other side when you turn and run, px/s. Slow
 ## enough that a turn is a glide rather than a cut.
 @export var look_ahead_speed: float = 160.0

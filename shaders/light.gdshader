@@ -10,7 +10,7 @@ render_mode blend_add;
 
 uniform vec4 tint : source_color;
 uniform float strength = 0.5;
-uniform float steps = 4.0;
+uniform float steps = 10.0;
 // 0 is steady. 1 dips the light to nothing at the bottom of its flicker.
 uniform float flicker = 0.0;
 uniform float flicker_speed = 9.0;

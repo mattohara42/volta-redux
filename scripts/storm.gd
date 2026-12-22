@@ -20,6 +20,7 @@ const AUDIO: AudioConfig = preload("res://config/audio.tres")
 ## Rain falls in front of the room and its dust, under the dark, so a torch
 ## lights the streaks near it.
 const RAIN_Z := 95
+const RAIN_SHADER: Shader = preload("res://shaders/rain.gdshader")
 ## The flash goes over everything in the room, the dark and its lights
 ## included. The HUD lives on its own canvas layer and stays readable.
 const FLASH_Z := LightField.Z + 2
@@ -54,6 +55,7 @@ func setup(storm_kind: Kind, windows: Array[Rect2], room_seed: int) -> void:
 	kind = storm_kind
 	_windows = windows
 	_rng.seed = room_seed
+	add_to_group("storms")
 	_until_strike = CONFIG.first_strike_seconds
 
 	if kind == Kind.RAIN:
@@ -88,6 +90,18 @@ func setup(storm_kind: Kind, windows: Array[Rect2], room_seed: int) -> void:
 	_show()
 
 
+## Keeps the rain out from under roofs. `sheltered` is one texel a cell over
+## `covers` art px, white where no rain falls (`GridRoom.indoors`).
+func shelter(sheltered: Texture2D, covers: Vector2) -> void:
+	if _rain == null:
+		return
+	var material := ShaderMaterial.new()
+	material.shader = RAIN_SHADER
+	material.set_shader_parameter("sheltered", sheltered)
+	material.set_shader_parameter("covers", covers)
+	_rain.material = material
+
+
 ## Strikes now, whatever the clock says: for a capture that wants to see one.
 func strike() -> void:
 	_strike_t = 0.0
@@ -116,14 +130,14 @@ func _process(delta: float) -> void:
 
 ## How bright the sky is this frame, 0 to 1.
 ## Scaled by the player's own setting (`Flashes`).
-func _sky_now() -> float:
+func sky_now() -> float:
 	if _strike_t < 0.0:
 		return 0.0
 	return Flashes.level() * StormRules.sky(_strike_t, _pulses, CONFIG.pulse_seconds, CONFIG.pulse_gap_seconds, CONFIG.afterglow_seconds, CONFIG.gap_level)
 
 
 func _show() -> void:
-	var sky := _sky_now()
+	var sky := sky_now()
 	var white := 0.0 if _strike_t < 0.0 else StormRules.whiteout(_strike_t, CONFIG.whiteout_hold_seconds, CONFIG.whiteout_fade_seconds)
 	white *= Flashes.level()
 	if _sky != null:
@@ -137,7 +151,7 @@ func _show() -> void:
 
 
 func _draw_panes() -> void:
-	var sky := _sky_now()
+	var sky := sky_now()
 	if sky <= 0.0:
 		return
 	var glass := Color(Palette.ARC_CORE, sky * CONFIG.pane_lift)

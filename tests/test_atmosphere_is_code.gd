@@ -48,7 +48,9 @@ func test_no_shader_samples_a_texture_but_the_screen() -> void:
 		var text := _text(path)
 		check(text != "", "%s is readable" % path)
 		for line in text.split("\n"):
-			if line.contains("sampler2D"):
+			# The level's own map of where it is roofed, worked out from its
+			# cells (`TileArt.indoor_field`), is not a picture anyone drew.
+			if line.contains("sampler2D") and not line.contains("sampler2D inside "):
 				check(line.contains("hint_screen_texture"), "%s: %s" % [path, line.strip_edges()])
 
 

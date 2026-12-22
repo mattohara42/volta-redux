@@ -111,10 +111,16 @@ func _dress_the_room() -> void:
 		# over the room's own drawing (the painting) and under everything the
 		# room built on top of it.
 		move_child(storm, 0)
+		var roofs := indoors(true)
+		if roofs != null:
+			storm.shelter(roofs, indoors_size())
 	if act.ambient_light != Color.WHITE:
 		var field := LightField.new()
 		field.setup(act.ambient_light, act.ceiling_dim, room_height)
 		add_child(field)
+		var inside := indoors(false)
+		if inside != null:
+			field.darken_indoors(inside, indoors_size(), _art(act).indoor_light)
 		# Dust in the air, only seen where something lights it. Ash in the
 		# caverns, where the air is hot.
 		var ash := act.backdrop == Backdrop.Style.CAVERN
@@ -124,6 +130,18 @@ func _dress_the_room() -> void:
 			var window := LightSource.point(ATMOSPHERE.light_window_radius, Palette.FIRE_CORE, ATMOSPHERE.light_window_strength, ATMOSPHERE.light_window_flicker)
 			window.position = point
 			add_child(window)
+
+
+## Where this room is under a roof, one texel a cell, white inside
+## (`GridRoom`), or null for a room that cannot say. With `stone`, solid stone
+## counts too.
+func indoors(_stone: bool) -> ImageTexture:
+	return null
+
+
+## The art px `indoors` covers.
+func indoors_size() -> Vector2:
+	return Vector2(_room_width(), room_height)
 
 
 ## The art this room is drawn in: its act's, unless the room has its own.

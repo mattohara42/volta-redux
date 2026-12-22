@@ -26,8 +26,14 @@ tools/dev.sh play [scene]  # the game, from the save, or one scene
 tools/dev.sh test          # headless assertions
 tools/dev.sh route         # every exit, in order, to the ending
 tools/dev.sh walkback      # every room can be walked back
-tools/dev.sh scenarios     # the capture scenarios CI runs
+tools/dev.sh scenarios NAME  # one capture scenario, by name
 ```
+
+**Never run the whole scenario set on Matt's Mac** (Matt, 2026-12-22): it opens
+dozens of Godot windows over whatever he is doing. CI runs it on every push.
+Locally run `test`, `route` and `walkback`, which open no window, and take
+screenshots one at a time. He often has the game open from this folder, so
+work in a separate `git worktree`.
 
 Controls and the playthrough steps are in `README.md` → *A playthrough, step by
 step*. After a playtest, `python3 tools/play_log.py` sums up the log.

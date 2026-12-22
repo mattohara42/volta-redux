@@ -187,6 +187,8 @@ func _build_things() -> void:
 		var torch := WallTorch.new()
 		torch.position = Vector2((at.x + 0.5) * level.cell, (at.y + 1) * level.cell)
 		add_child(torch)
+	for at in level.decor_cells("window"):
+		add_child(StormWindow.at(Vector2((at.x + 0.5) * level.cell, (at.y + 1) * level.cell)))
 	for t in level.of_kind("bat"):
 		var size := t.size("size", BAT_SIZE)
 		var roam := BatFlight.fitted_box(t.rect, BAT_DRAWN_HALF, level.solids())
@@ -273,6 +275,14 @@ func _add_fronds() -> void:
 	front.z_as_relative = false
 	front.draw.connect(func() -> void: TileArt.draw_fronds(front, level))
 	add_child(front)
+
+
+func indoors(stone: bool) -> ImageTexture:
+	return TileArt.indoor_field(level, stone)
+
+
+func indoors_size() -> Vector2:
+	return Vector2(level.rows[0].length(), level.rows.size()) * level.cell
 
 
 ## The painting stays the room's own drawing, behind the bake.

@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_camera")
 look_ahead = 64.0
+raise = 40.0
 look_ahead_speed = 160.0
 look_ahead_min_speed = 20.0
 smoothing_speed = 8.0

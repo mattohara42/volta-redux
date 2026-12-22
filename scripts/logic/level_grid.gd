@@ -88,6 +88,7 @@ const DECOR := {
 	"T": "trebuchet", "A": "ballista", "W": "cart", "R": "barrels", "X": "crates",
 	"G": "rack", "O": "shot", "U": "rubble", "S": "sacks",
 	"F": "flat_rock", "M": "mossy_log", "E": "reeds", "B": "boulder_fern", "N": "fungus",
+	"w": "window",
 	"D": "leaf_drift", "V": "ruin", "J": "hang_roots",
 }
 const KINDS: PackedStringArray = [

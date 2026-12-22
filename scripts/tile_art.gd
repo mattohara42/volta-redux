@@ -143,6 +143,11 @@ const UNSHADED: Array[Color] = [Color.WHITE]
 ## How far down its tile the forest lip's grass starts: a tuft roots there,
 ## in the grass, rather than standing on the tile's empty top rows.
 const TUFT_SINK: float = 3.0
+## How many cells of stone round a room share its dark.
+const INDOOR_REACH := 8
+## The yard's pieces that are wood, drawn umber (`Palette.YARD_WOOD`): the
+## sheet came cold as the stone it stood on.
+const YARD_WOOD: PackedStringArray = ["trebuchet", "ballista", "cart", "barrels", "crates", "rack"]
 
 ## One floor tile's width, the unit a ledge's length is counted in so its art
 ## ends on a tile edge.
@@ -445,7 +450,8 @@ static func draw_decor(canvas: CanvasItem, level: LevelGrid.Level, tiles: ActTil
 	# Set into the back wall, so shaded with it: the art's own big stones are
 	# what stand out from the brick, not a brightness the wall does not have.
 	_draw_kit(canvas, level, KIT, false, Palette.KIT_SHADE)
-	_draw_kit(canvas, level, YARD, false, Color.WHITE)
+	for kind: String in YARD:
+		_draw_kit(canvas, level, {kind: YARD[kind]}, false, Palette.YARD_WOOD if YARD_WOOD.has(kind) else Color.WHITE)
 	# Standing on the grass, unshaded as the tufts are: the forest's art is
 	# darker than the castle's, and shaded it went to grey shapes.
 	_draw_kit(canvas, level, FOREST_KIT, false, Color.WHITE)
@@ -637,6 +643,47 @@ static func shade_field(level: LevelGrid.Level, config: AtmosphereConfig, tiles:
 			var t := clampf((depths[y * width + x] - config.ground_shade_from) / config.ground_shade_span, 0.0, 1.0)
 			var dark := ACT1.interior_dark if level.rows[y][x] == "&" else own
 			image.set_pixel(x, y, Color(dark, t * config.ground_shade_most))
+	return ImageTexture.create_from_image(image)
+
+
+## Where a level is under a roof, one texel a cell: a masonry back wall is a
+## room. With `stone`, solid cells are too, whole (rain falls in no stone);
+## without, only stone within `INDOOR_REACH` cells of a room, fading, so a
+## room's own floor and walls share its dark and the wall's outside does not.
+static func indoor_field(level: LevelGrid.Level, stone: bool) -> ImageTexture:
+	var width := level.rows[0].length()
+	var height := level.rows.size()
+	var near := PackedFloat32Array()
+	near.resize(width * height)
+	var edge: Array[Vector2i] = []
+	for rect in level.back_rects("#"):
+		for y in range(int(rect.position.y / level.cell), int(rect.end.y / level.cell)):
+			for x in range(int(rect.position.x / level.cell), int(rect.end.x / level.cell)):
+				near[y * width + x] = 1.0
+				edge.append(Vector2i(x, y))
+	if stone:
+		for y in height:
+			for x in width:
+				if TileShape.is_solid(level.rows, x, y):
+					near[y * width + x] = 1.0
+	else:
+		# Out from the rooms through the stone, a ring at a time.
+		for ring in INDOOR_REACH:
+			var next: Array[Vector2i] = []
+			for at in edge:
+				for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+					var to := at + step
+					if to.x < 0 or to.y < 0 or to.x >= width or to.y >= height or near[to.y * width + to.x] > 0.0:
+						continue
+					if TileShape.is_solid(level.rows, to.x, to.y):
+						near[to.y * width + to.x] = 1.0 - float(ring) / INDOOR_REACH
+						next.append(to)
+			edge = next
+	var image := Image.create(width, height, false, Image.FORMAT_L8)
+	for y in height:
+		for x in width:
+			var lit := near[y * width + x]
+			image.set_pixel(x, y, Color(lit, lit, lit))
 	return ImageTexture.create_from_image(image)
 
 
