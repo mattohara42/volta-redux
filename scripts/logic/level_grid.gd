@@ -47,6 +47,8 @@
 ##     eyeball                  roams the rect it fills, starting in the middle
 ##     slab holds=1             a falling slab that holds this many landings
 ##                              and goes on the next
+##     beacon opens=G           a brazier that opens gate G, for good, when lit
+##     coal                     a live coal: his ward takes one more touch
 ##     sword                    a sword lying on the floor of its cell, to be
 ##                              found; a death takes it back to where it lay
 ##
@@ -88,12 +90,12 @@ const DECOR := {
 	"T": "trebuchet", "A": "ballista", "W": "cart", "R": "barrels", "X": "crates",
 	"G": "rack", "O": "shot", "U": "rubble", "S": "sacks",
 	"F": "flat_rock", "M": "mossy_log", "E": "reeds", "B": "boulder_fern", "N": "fungus",
-	"w": "window",
+	"w": "window", "I": "fire_basket",
 	"D": "leaf_drift", "V": "ruin", "J": "hang_roots",
 }
 const KINDS: PackedStringArray = [
 	"gate", "switch", "plate", "scorpion", "bat", "lift", "geyser", "ant",
-	"eyeball", "slab", "sword", "sill", "cage", "portal",
+	"eyeball", "slab", "sword", "sill", "cage", "portal", "beacon", "coal",
 ]
 
 

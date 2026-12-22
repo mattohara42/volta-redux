@@ -217,6 +217,24 @@ retried before you have finished being annoyed.
 **Nothing is a difficulty option in v1.** One ruleset. A kid-forgiving mode is
 in `BACKLOG.md` and stays there until the game exists.
 
+### Fire is what you hunt for
+
+Matt, 2026-12-22: "let's make lighting the braziers add light to the room. give
+us a fog-of-war kind of effect. finding and lighting more torches could unlock
+hidden areas", and "a long pathway up top, that is out of the way, should
+always lead to something useful".
+
+- **A castle room is near dark until a fire is lit in it.** A brazier's light
+  rolls out through the open air, the wall torches it passes catch, and the room
+  stays lit. A torch you walk past lights its own few yards.
+- **A beacon is a brazier that opens a hidden gate**, for good. It stands where
+  the way there is the challenge, and the gate it opens shows from the main line
+  first, so you want it before you know how.
+- **A live coal** makes the ward take one more touch, up to three, and is kept
+  through deaths and in the save. It is what a long way round leads to.
+- **No path out of the way is empty.** It ends in a coal, a sword, a beacon or a
+  short way back.
+
 ### The death messages, which are kept
 
 The original named each death: fifteen short, mock-heroic lines drawn in a box

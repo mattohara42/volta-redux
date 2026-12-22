@@ -528,3 +528,38 @@ func test_the_corridor_to_the_dragon_is_tall_enough_to_jump_in() -> void:
 		var over := Rect2(column * 16.0, FLOOR_2 - need, 16.0, need - 40.0)
 		for s in _level().solids():
 			check(not s.intersects(over), "stone at %s is in a jump's way" % s)
+
+
+## Matt, 2026-12-22: a long way up top leads to something, and finding a fire
+## opens somewhere hidden. The beacon at the west roof's end opens the vault
+## in the block under it, whose gate is out of a jump's reach but for the
+## ladder, and each long roof ends in something to take.
+func test_the_beacon_opens_a_vault_worth_the_walk() -> void:
+	var move: MovementConfig = load(MOVE)
+	var level := _level()
+	var beacons := level.of_kind("beacon")
+	check_eq(beacons.size(), 1, "one beacon")
+	var gate := level.thing(String(beacons[0].params["opens"]))
+	check_eq(gate.kind, "gate", "it opens a gate")
+	for kind: String in ["switch", "plate"]:
+		for t in level.of_kind(kind):
+			check(t.params.get("opens", "") != gate.anchor, "nothing else does")
+	var coal := level.thing("ε")
+	check(coal.rect.end.x < gate.rect.position.x and is_equal_approx(coal.rect.end.y, gate.rect.end.y), "a coal behind it, on its floor")
+	check(FLOOR_2 - gate.rect.end.y > move.jump_height, "out of a jump's reach from the hall")
+	check(level.ladders.any(func(l: Rect2) -> bool:
+		return is_equal_approx(l.position.y, gate.rect.end.y) and absf(l.position.x - gate.rect.end.x) <= level.cell), "with a ladder to its sill")
+	var top := level.thing("η")
+	check(top.rect.end.y < beacons[0].rect.end.y, "and another at the end of the highest roof")
+
+
+## Where a beacon is a brazier, no bat may be waiting on whoever comes back at it.
+func test_no_bat_flies_at_the_beacon() -> void:
+	var world: WorldConfig = load(WORLD)
+	var level := _level()
+	for beacon in level.of_kind("beacon"):
+		var hero := Vector2(world.hero_width, world.hero_height)
+		var base := Vector2(beacon.rect.get_center().x, beacon.rect.end.y)
+		var body := Rect2(Checkpoints.stand_point(base, hero.y) - hero * 0.5, hero)
+		for t in level.of_kind("bat"):
+			check(not t.rect.grow(GridRoom.BAT_SIZE.x).intersects(body), "bat '%s' reaches the beacon" % t.anchor)

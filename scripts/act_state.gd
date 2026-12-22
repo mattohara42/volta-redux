@@ -34,6 +34,9 @@ var _leaving_from := ""
 ## game was not paused. A new game starts both again.
 var run_deaths := 0
 var run_seconds := 0.0
+## The live coals taken this run (`LiveCoal.key`), each a touch more the ward
+## will take. Kept through deaths and in the save.
+var coals: Array[String] = []
 ## `run_deaths` when the current act began, for the act's own card.
 var _act_start_deaths := 0
 ## The act being played, by index, and the swords carried into it (-1 for the
@@ -88,6 +91,13 @@ func record_death(cause: int = DeathMessages.Cause.ANY) -> void:
 	if _room_path != "":
 		_room_deaths += 1
 		_room_causes[cause] = _room_causes.get(cause, 0) + 1
+
+
+## A coal taken, saved at once: it is his whatever happens next.
+func coal_taken(key: String) -> void:
+	if not coals.has(key):
+		coals.append(key)
+		_write_save()
 
 
 ## A new room starts a new line in the play log; the same room loaded again
@@ -158,6 +168,7 @@ func _start_or_resume() -> void:
 	if saved.is_empty():
 		get_tree().root.add_child(OpeningCard.make(first.title, first.card_font_size))
 		return
+	coals.assign(saved["coals"])
 	run_deaths = saved["deaths"]
 	run_seconds = saved["seconds"]
 	_act_start_deaths = saved["act_deaths_before"]
@@ -188,6 +199,7 @@ func _start_or_resume() -> void:
 ## at nothing, and saves that. The pause menu's NEW GAME, and the ending.
 func new_game() -> void:
 	_log_room(-1, "new game")
+	coals.clear()
 	run_deaths = 0
 	run_seconds = 0.0
 	_carried = -1
@@ -232,7 +244,7 @@ func _write_save() -> void:
 	var file := ConfigFile.new()
 	var data := SavePoint.make(
 		_act_now, _save_swords, _act_start_deaths, run_deaths, run_seconds,
-		_save_room, _save_brazier, _save_has_brazier, _save_gems
+		_save_room, _save_brazier, _save_has_brazier, _save_gems, coals
 	)
 	for key: String in data:
 		file.set_value(SavePoint.SECTION, key, data[key])

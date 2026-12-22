@@ -20,7 +20,8 @@ const SECTION := "game"
 ## first room, and `has_brazier` false for a room's start.
 static func make(
 	act: int, swords: int, act_deaths_before: int, deaths: int, seconds: float,
-	room: String = "", brazier: Vector2 = Vector2.ZERO, has_brazier: bool = false, gems: int = -1
+	room: String = "", brazier: Vector2 = Vector2.ZERO, has_brazier: bool = false, gems: int = -1,
+	coals: Array = []
 ) -> Dictionary:
 	return {
 		"version": VERSION,
@@ -33,6 +34,7 @@ static func make(
 		"brazier": brazier,
 		"has_brazier": has_brazier,
 		"gems": gems,
+		"coals": coals,
 	}
 
 
@@ -57,6 +59,7 @@ static func resume(data: Dictionary, act_count: int, max_swords: int) -> Diction
 		data.get("brazier", Vector2.ZERO) as Vector2,
 		bool(data.get("has_brazier", false)),
 		maxi(int(data.get("gems", -1)), -1),
+		(data.get("coals", []) as Array).filter(func(k: Variant) -> bool: return k is String),
 	)
 
 

@@ -319,6 +319,11 @@ to jump in. In order, a PR each: the bats fly paths of their own; the slash is
 longer and quicker; the wall's low ceilings are raised and its empty
 stretches get fights the slash wins, ants first.
 
+From his second playtest, the same day: swords are never lost to a kill, an
+enemy's first touch breaks a ward, castle rooms are dark until a fire is lit,
+and the two long roofs lead to a beacon and live coals (`SPEC.md` → *Fire is
+what you hunt for*).
+
 **Done when**: Matt plays the wall from its first brazier and says it is a
 challenge to get through, with more slashing than throwing.
 

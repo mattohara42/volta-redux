@@ -28,6 +28,9 @@ const FLAME_HEIGHT: float = 18.0
 
 const CONFIG: AtmosphereConfig = preload("res://config/atmosphere.tres")
 
+## Lit, the once.
+signal lit
+
 ## True once it has been walked past. There is no way back to false: SPEC.md has
 ## no mechanic that puts a brazier out.
 var is_lit := false
@@ -78,7 +81,9 @@ func _on_body_entered(body: Node2D) -> void:
 	Burst.emit(get_parent(), bowl, Burst.Kind.FLARE)
 	Sfx.play(self, Sfx.CONFIG.brazier)
 	add_child(Embers.rising(Vector2(0.0, -POST_HEIGHT - BOWL_HEIGHT - FLAME_HEIGHT * 0.5), BOWL_WIDTH * 0.3))
+	Firelight.kindle(self, CONFIG.fire_reach_brazier)
 	player.light_checkpoint(global_position)
+	lit.emit()
 	queue_redraw()
 
 

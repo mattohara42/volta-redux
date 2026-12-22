@@ -17,6 +17,13 @@ func test_a_save_at_a_brazier_reads_back_too() -> void:
 	check_eq(SavePoint.resume(SavePoint.make(0, 2, 0, 0, 0.0), 4, 5)["has_brazier"], false, "a room's start has no brazier")
 
 
+func test_the_coals_he_found_come_back() -> void:
+	var saved := SavePoint.make(0, 2, 0, 5, 100.0, "", Vector2.ZERO, false, -1, ["wall:a"])
+	check_eq(SavePoint.resume(saved, 4, 5)["coals"], ["wall:a"], "the coal")
+	saved.erase("coals")
+	check_eq(SavePoint.resume(saved, 4, 5)["coals"], [], "a save from before there were any still resumes")
+
+
 func test_nothing_saved_is_nothing_to_resume() -> void:
 	check(SavePoint.resume({}, 4, 5).is_empty(), "no save")
 	var old := SavePoint.make(1, 3, 0, 0, 0.0)

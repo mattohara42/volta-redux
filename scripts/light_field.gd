@@ -57,6 +57,13 @@ func darken_indoors(inside: ImageTexture, covers: Vector2, dim: Color) -> void:
 	_material.set_shader_parameter("indoor_light", dim)
 
 
+## And darker still where no fire has been lit yet: `lit` is laid over the
+## level as `inside` is, white where one has (`Firelight`).
+func keep_dark(lit: ImageTexture, dim: Color) -> void:
+	_material.set_shader_parameter("lit", lit)
+	_material.set_shader_parameter("unlit_light", dim)
+
+
 func _process(_delta: float) -> void:
 	_cover_the_view()
 	_gather()

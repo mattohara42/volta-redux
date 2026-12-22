@@ -184,7 +184,7 @@ func _ready() -> void:
 	if act_state != null:
 		swords_at_spawn = act_state.arriving_swords(swords_at_spawn)
 	swords_held = swords_at_spawn
-	ward = death_config.ward_hits
+	ward = ward_full()
 	gems_held = starting_gems
 	if act_state != null:
 		gems_held = act_state.arriving_gems(starting_gems)
@@ -568,7 +568,7 @@ func _place_at_checkpoint(restore_swords: bool) -> void:
 	# Whatever was carrying you is not carrying you any more, and it is about to
 	# be put back at the start of its own clock a few lines below.
 	_lift_speed = 0.0
-	ward = death_config.ward_hits
+	ward = ward_full()
 	_mercy = 0.0
 	_knocked = 0.0
 	if restore_swords:
@@ -678,9 +678,24 @@ func swords_out() -> int:
 ## A brazier: the ward is whole again, swords you no longer own are made up,
 ## and a death at it gives you as many back (`ActRoute.brazier_top_up`).
 func rekindle() -> void:
-	ward = death_config.ward_hits
+	ward = ward_full()
 	swords_held = ActRoute.brazier_top_up(swords_held, swords_out(), _brazier_fill, sword_config.max_swords)
 	swords_at_spawn = maxi(swords_at_spawn, _brazier_fill)
+
+
+## What the ward takes when it is whole (`WardRules.full`).
+func ward_full() -> int:
+	var act_state := get_node_or_null("/root/ActState")
+	var coals: int = act_state.coals.size() if act_state != null else 0
+	return WardRules.full(death_config.ward_hits, coals, death_config.ward_most)
+
+
+## A live coal found: remembered for the run, and the ward is whole again.
+func take_coal(key: String) -> void:
+	var act_state := get_node_or_null("/root/ActState")
+	if act_state != null:
+		act_state.coal_taken(key)
+	ward = ward_full()
 
 
 ## Spends a sword. The count drops now, not when the throw resolves, because
