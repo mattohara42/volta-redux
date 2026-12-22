@@ -297,8 +297,11 @@ class CaptureAgent:
 	## the done-when is about, and it is the only way a headless CI run can tell
 	## that lava killed anybody at all.
 	func _report_deaths(player: Player) -> void:
+		# A run that took a hit is not a clean one, so it does not say so.
+		if player.hits_taken > 0:
+			print("capture: ward took %d hit(s), %d left" % [player.hits_taken, player.ward])
 		if player.deaths == 0:
-			print("capture: no deaths")
+			print("capture: %s" % ("no deaths" if player.hits_taken == 0 else "alive, but hit"))
 			return
 		print("capture: %d death(s), last loop %.3f s, %s, last by %s: \"%s\"" % [
 			player.deaths, player.last_downtime,

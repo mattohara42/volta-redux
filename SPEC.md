@@ -156,7 +156,7 @@ this for every level. Only a level's exit is one way.
 |---|---|---|
 | Seven one-screen levels | **Four acts of large levels**, five to ten floors tall, each about ten times one of today's rooms | "bigger boards" means a castle you climb through, not a screen you memorise. The first build had ~18 small rooms and a family playtest found it short and linear (2026-10-06) |
 | Committed, unsteerable jumps | Coyote time, jump buffering, variable height, real air control | The single most-cited complaint, and it is a solved problem |
-| Insta-death everywhere, few lives | **Insta-death everywhere, instant respawn** | The lethality is the good part. The punishment was the bad part |
+| Insta-death everywhere, few lives | **The room kills outright, an enemy breaks your ward first; instant respawn** | The lethality is the good part. The punishment was the bad part. One touch from anything made fights stilted (Matt, 2026-12-22) |
 | Puzzles are fixed sequences to memorise | Puzzles are **uses of the sword** | A puzzle you solve by understanding a verb replays well. A sequence you memorise does not |
 | Ten swords | Three, cap five | Scarcity is what makes the catch matter |
 | Somersault as decoration | Somersault as **a state with different physics** | See `ANIMATION.md`. A move that looks different should behave differently |
@@ -196,8 +196,15 @@ Ladders are traversal now rather than furniture, and every room plan in
 ## Difficulty
 
 **Faithful and hard, for an adult who wants it hard.** Lava kills on contact,
-spikes kill on contact, a scorpion kills on contact. There is no health bar and
-no regenerating shield.
+spikes kill on contact, live metal kills on contact.
+
+**The ward takes one touch from an enemy** (Matt, 2026-12-22: "maybe a single
+touch from an enemy is also not instant death", because "the gameplay just
+feels stilted"). It is fire, shown as a small flame under the swords. A beast,
+the dragon's breath or a boss breaks it: he is thrown clear, nothing can hit him
+for a second, and the next touch kills. It comes back at any brazier and on a
+respawn, never by itself, so a fight still has to be won. How many touches it
+takes is `ward_hits` in `config/death.tres`; zero is the old rule.
 
 The modernisation is entirely in **the cost of dying**, not in the chance of it.
 Death restores your swords, respawns you at the last lit brazier, and takes

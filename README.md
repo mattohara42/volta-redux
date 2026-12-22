@@ -19,7 +19,8 @@ on, recall it, and run current through it.
 Volta is a unit of electric potential, and the original's boss hazard was already
 an electrical generator gone haywire, so the third act is wiring.
 
-Faithful and hard. Lava kills, spikes kill, no health bar, three swords. The
+Faithful and hard. Lava kills, spikes kill, an enemy gets one touch
+before the next kills, three swords. The
 modernisation is in the cost of dying rather than the chance of it: under a
 second from death to moving again.
 
