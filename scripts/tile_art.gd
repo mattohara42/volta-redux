@@ -653,25 +653,37 @@ static func shade_field(level: LevelGrid.Level, config: AtmosphereConfig, tiles:
 static func indoor_field(level: LevelGrid.Level, stone: bool) -> ImageTexture:
 	var width := level.rows[0].length()
 	var height := level.rows.size()
-	var image := Image.create(width, height, false, Image.FORMAT_L8)
-	var rooms: Array[Rect2i] = []
+	var near := PackedFloat32Array()
+	near.resize(width * height)
+	var edge: Array[Vector2i] = []
 	for rect in level.back_rects("#"):
-		var cells := Rect2i(Rect2(rect.position / level.cell, rect.size / level.cell))
-		rooms.append(cells)
+		for y in range(int(rect.position.y / level.cell), int(rect.end.y / level.cell)):
+			for x in range(int(rect.position.x / level.cell), int(rect.end.x / level.cell)):
+				near[y * width + x] = 1.0
+				edge.append(Vector2i(x, y))
+	if stone:
+		for y in height:
+			for x in width:
+				if TileShape.is_solid(level.rows, x, y):
+					near[y * width + x] = 1.0
+	else:
+		# Out from the rooms through the stone, a ring at a time.
+		for ring in INDOOR_REACH:
+			var next: Array[Vector2i] = []
+			for at in edge:
+				for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+					var to := at + step
+					if to.x < 0 or to.y < 0 or to.x >= width or to.y >= height or near[to.y * width + to.x] > 0.0:
+						continue
+					if TileShape.is_solid(level.rows, to.x, to.y):
+						near[to.y * width + to.x] = 1.0 - float(ring) / INDOOR_REACH
+						next.append(to)
+			edge = next
+	var image := Image.create(width, height, false, Image.FORMAT_L8)
 	for y in height:
 		for x in width:
-			var near := 0.0
-			var solid := TileShape.is_solid(level.rows, x, y)
-			if stone and solid:
-				near = 1.0
-			else:
-				for room in rooms:
-					var dx := maxi(maxi(room.position.x - x, x - room.end.x + 1), 0)
-					var dy := maxi(maxi(room.position.y - y, y - room.end.y + 1), 0)
-					var away := maxi(dx, dy)
-					if away == 0 or (solid and away <= INDOOR_REACH):
-						near = maxf(near, 1.0 - float(maxi(away - 1, 0)) / (INDOOR_REACH * 2.0))
-			image.set_pixel(x, y, Color(near, near, near))
+			var lit := near[y * width + x]
+			image.set_pixel(x, y, Color(lit, lit, lit))
 	return ImageTexture.create_from_image(image)
 
 

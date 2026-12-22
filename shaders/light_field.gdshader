@@ -50,7 +50,7 @@ void fragment() {
 	vec2 p = floor(world_px) + 0.5;
 	float height = clamp(p.y / room_height, 0.0, 1.0);
 	vec3 light = ambient.rgb * (1.0 - ceiling_dim * (1.0 - height));
-	light *= mix(vec3(1.0), indoor_light.rgb, texture(inside, clamp(p / covers, 0.0, 1.0)).r);
+	light *= 1.0 - texture(inside, clamp(p / covers, 0.0, 1.0)).r * (1.0 - indoor_light.rgb);
 	for (int i = 0; i < MAX_LIGHTS; i++) {
 		if (i >= light_count) {
 			break;

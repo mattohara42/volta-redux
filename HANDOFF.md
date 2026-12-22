@@ -8,9 +8,9 @@
 |---|---|
 | **State** | blocked on Matt |
 | **Updated** | 2026-12-22 |
-| **Last change** | W1 built: bats fly their own paths; the slash is longer, quicker and drawn as far as it cuts; the wall has a jumpable corridor and ants, bats and an eyeball where it was empty. |
-| **Blocked on Matt** | Play the wall for W1. Judge the slash and bat dials (`config/sword.tres`, `config/enemies.tres`), and say whether scorpions need an answer to the slash: their armour still turns it. Then *Blocked on Matt* below. |
-| **Next** | W1 fixes from his play, then N4. |
+| **Last change** | The guardroom as a look target: a taller hall, storm windows, dark interiors lit by fire, no rain indoors, the camera 40 px higher. The whole wall takes the new light. |
+| **Blocked on Matt** | Is the guardroom the look? If so the rest of the wall gets it. Also W1: is the wall a challenge, how the slash feels, and whether a slash should stagger scorpions. Then *Blocked on Matt* below. |
+| **Next** | His answer on the guardroom, then windows and set pieces through the wall; then N4. |
 | **Links** | [Design review](https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3), [look review](https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). No live site: it is a native app. |
 
 **Phase:** 3 rebuilt, depth before breadth. **G2 passed** on the rebuilt Act 1 (Matt, 2026-11-12). N3 and S1 are done:

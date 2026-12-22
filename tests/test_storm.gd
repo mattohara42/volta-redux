@@ -85,3 +85,34 @@ func test_the_storm_is_out_on_the_wall_and_in_the_hall_windows() -> void:
 func test_the_flash_is_volta_and_never_pure_white() -> void:
 	check(Palette.ARC_CORE != Color.WHITE, "the flash is not pure white")
 	check(CONFIG.whiteout < 1.0, "the flash never quite covers the room")
+
+
+## Matt, 2026-12-22: "it's weird that the rain is showing and you're inside".
+func test_no_rain_falls_in_a_room_or_in_stone() -> void:
+	var level := GridRoom.read("res://levels/act1_wall.level")
+	var roofed := TileArt.indoor_field(level, true).get_image()
+	check(level.back_rects("#").size() > 0, "the wall has rooms")
+	for rect in level.back_rects("#"):
+		var at := Vector2i(rect.get_center() / level.cell)
+		check(roofed.get_pixelv(at).r > 0.5, "rain falls in the room at %s" % at)
+	for rect in level.ground:
+		var at := Vector2i(rect.get_center() / level.cell)
+		check(roofed.get_pixelv(at).r > 0.5, "rain falls in the stone at %s" % at)
+	check(roofed.get_pixel(80, 10).r < 0.5, "and it still falls on the open roof")
+
+
+## A window stands in a room's back wall, all of it, or it is a hole in the air.
+func test_every_storm_window_is_set_in_a_back_wall() -> void:
+	var level := GridRoom.read("res://levels/act1_wall.level")
+	var size := Storm.CONFIG.window_size
+	var windows := level.decor_cells("window")
+	check(windows.size() > 0, "the wall has windows")
+	for at in windows:
+		var foot := Vector2((at.x + 0.5) * level.cell, (at.y + 1) * level.cell)
+		var pane := Rect2(foot - Vector2(size.x * 0.5, size.y), size)
+		var covered := 0.0
+		for rect in level.back_rects("#"):
+			covered += rect.intersection(pane).get_area()
+		check_near(covered, pane.get_area(), 1.0, "the window at %s has wall behind all of it" % at)
+		for s in level.solids():
+			check(not s.intersects(pane), "the window at %s is behind stone" % at)
