@@ -29,6 +29,8 @@ const ATMOSPHERE: AtmosphereConfig = preload("res://config/atmosphere.tres")
 const DUST_LANDING_SPEED: float = 260.0
 ## The shake when lava takes you: art px, and how long it takes to settle.
 ## Smaller than the generator's, because this one happens a lot.
+## How often he flickers while nothing can hit him, seconds. Only how it looks.
+const MERCY_BLINK: float = 0.2
 const LAVA_SHAKE: float = 2.0
 const LAVA_SHAKE_SECONDS: float = 0.25
 const AUDIO: AudioConfig = preload("res://config/audio.tres")
@@ -124,6 +126,14 @@ var last_downtime := 0.0
 ## M3's done-when and counting them is how you know you did.
 var deaths := 0
 
+## Touches from an enemy the ward will still take (`WardRules`).
+var ward := 0
+## Read by the capture tool: hits the ward has taken.
+var hits_taken := 0
+## Seconds left in which nothing can hit him, and in which a hit is throwing him.
+var _mercy := 0.0
+var _knocked := 0.0
+
 ## The death message, which the 1984 original had fifteen of. A bag per cause
 ## is what makes the rotation unique: every line a cause can say is seen once
 ## before any repeats. `message_index` is read by `_draw` and by the overlay.
@@ -174,6 +184,7 @@ func _ready() -> void:
 	if act_state != null:
 		swords_at_spawn = act_state.arriving_swords(swords_at_spawn)
 	swords_held = swords_at_spawn
+	ward = death_config.ward_hits
 	gems_held = starting_gems
 	if act_state != null:
 		gems_held = act_state.arriving_gems(starting_gems)
@@ -217,6 +228,9 @@ func _physics_process(delta: float) -> void:
 		_step_death(delta)
 		return
 
+	_step_mercy(delta)
+	if _dead:
+		return
 	var on_floor := is_on_floor()
 	_recovery_timer = maxf(_recovery_timer - delta, 0.0)
 	var recovering := _recovery_timer > 0.0
@@ -237,7 +251,10 @@ func _physics_process(delta: float) -> void:
 		_buffer_timer, config.jump_buffer_time, delta
 	)
 
-	if recovering:
+	if _knocked > 0.0:
+		_knocked -= delta
+		_step_knock(delta)
+	elif recovering:
 		_step_recovery(delta)
 	elif climbing:
 		_step_climbing(input_dir, climb_dir, delta)
@@ -289,6 +306,25 @@ func _step_climbing(input_dir: float, climb_dir: float, delta: float) -> void:
 		velocity.x, input_dir, config.air_accel, config.ground_friction,
 		config.climb_speed, delta
 	)
+
+
+## Thrown by a hit: gravity, and nothing he presses.
+func _step_knock(delta: float) -> void:
+	var gravity := Motion.gravity_for(config.jump_height, config.time_to_apex)
+	velocity.y = Motion.step_vertical(
+		velocity.y, gravity, config.fall_gravity_multiplier, config.max_fall_speed, delta
+	)
+	_buffer_timer = 0.0
+
+
+func _step_mercy(delta: float) -> void:
+	if _mercy <= 0.0:
+		return
+	_mercy = maxf(_mercy - delta, 0.0)
+	if _mercy > 0.0:
+		return
+	for node in get_tree().get_nodes_in_group("enemies"):
+		(node as Enemy).touch_again(self)
 
 
 ## Rooted after a dive lands. Gravity still presses the body to the floor, and
@@ -390,9 +426,33 @@ func _recall_swords() -> void:
 			sword.recall()
 
 
-## Killed. Called by anything in the "hazards" group that touches you, and by
-## nothing else: there is no damage, no health and no second chance, which is
-## SPEC.md keeping the original's lethality on purpose.
+## Hit by a beast or a boss, at `from`. The ward takes it if there is any left:
+## he is thrown clear and spared for a moment. On a ladder he holds on.
+func struck(cause: DeathMessages.Cause, from: Vector2) -> void:
+	if _dead:
+		return
+	match WardRules.struck(ward, _mercy):
+		WardRules.Outcome.SPARED:
+			return
+		WardRules.Outcome.DIES:
+			die(cause)
+			return
+	ward -= 1
+	hits_taken += 1
+	_mercy = death_config.mercy_seconds
+	if not climbing:
+		_knocked = death_config.knock_seconds
+		_recovery_timer = 0.0
+		_somersaulting = false
+		velocity = WardRules.knock_velocity(global_position.x, from.x, facing, death_config.knock)
+	Burst.emit(get_parent(), global_position, Burst.Kind.FLARE)
+	Sfx.play(self, AUDIO.zap)
+	HitStop.kick(self, sword_config.hit_stop_kill)
+	Shake.kick(self, sword_config.shake_kill, sword_config.shake_kill_seconds)
+
+
+## Killed, with no second chance: by lava, spikes, live metal or a fall, which
+## call this themselves, and by an enemy once the ward is gone (`struck`).
 ##
 ## Idempotent, because lava is one area and falling into it reports on more than
 ## one frame. A second call inside a death would otherwise restart the clock and
@@ -508,6 +568,9 @@ func _place_at_checkpoint(restore_swords: bool) -> void:
 	# Whatever was carrying you is not carrying you any more, and it is about to
 	# be put back at the start of its own clock a few lines below.
 	_lift_speed = 0.0
+	ward = death_config.ward_hits
+	_mercy = 0.0
+	_knocked = 0.0
 	if restore_swords:
 		swords_held = swords_at_spawn
 	# Loose swords were the failed attempt and go; a sword stuck in a wall or a
@@ -612,9 +675,10 @@ func swords_out() -> int:
 	return out
 
 
-## A brazier: swords you no longer own are made up, and a death at it gives
-## you as many back (`ActRoute.brazier_top_up`).
-func make_up_swords() -> void:
+## A brazier: the ward is whole again, swords you no longer own are made up,
+## and a death at it gives you as many back (`ActRoute.brazier_top_up`).
+func rekindle() -> void:
+	ward = death_config.ward_hits
 	swords_held = ActRoute.brazier_top_up(swords_held, swords_out(), _brazier_fill, sword_config.max_swords)
 	swords_at_spawn = maxi(swords_at_spawn, _brazier_fill)
 
@@ -700,6 +764,8 @@ func _update_sprite() -> void:
 	_sprite.scale = Vector2(facing, 1.0)
 	_sprite.position = Vector2(0.0, world.hero_height * 0.5)
 	_sprite.modulate = Palette.LAVA_CRUST if _dead else Color.WHITE
+	if _mercy > 0.0 and fmod(_mercy, MERCY_BLINK) < MERCY_BLINK * 0.5:
+		_sprite.modulate.a = 0.4
 
 
 ## Travels the sprite's `AnimationTree` state machine to whatever `Locomotion`

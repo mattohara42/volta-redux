@@ -41,6 +41,17 @@ extends Resource
 @export var message_scale_punch: float = 1.5
 @export var message_scale_exit: float = 3.0
 
+@export_group("The ward")
+## How many touches from an enemy the ward takes before one kills. Zero is the
+## 1984 rule, where any touch does.
+@export var ward_hits: int = 1
+## How long after a hit nothing can hit him again, seconds.
+@export var mercy_seconds: float = 1.0
+## How a hit throws him, px/s: away from what hit him, and up.
+@export var knock: Vector2 = Vector2(170.0, -150.0)
+## How long he has no say in where he goes after one, seconds.
+@export var knock_seconds: float = 0.18
+
 @export_group("What comes back")
 ## Whether a respawn restores the swords you had spent. SPEC.md says it does:
 ## arriving at a checkpoint empty is the punishment the modernisation removes.

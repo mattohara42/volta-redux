@@ -293,6 +293,8 @@ SCENARIOS: list[dict] = [
 		"checks": [
 			{"type": "contains_regex", "pattern": r"capture: [1-9][0-9]* death",
 				"message": "standing in the scorpion's patrol did not kill anybody"},
+			{"type": "contains_regex", "pattern": r"capture: ward took [1-9]",
+				"message": "the ward should have taken the first touch"},
 		],
 	},
 	{
@@ -395,7 +397,7 @@ SCENARIOS: list[dict] = [
 		"zoom": 1.0,
 		"centre": (200, 300),
 		"checks": [
-			{"type": "contains_regex", "pattern": r"capture: [1-9][0-9]* death",
+			{"type": "contains_regex", "pattern": r"capture: ward took [1-9]",
 				"message": "the scorpion should have left its range and caught a hero it could see"},
 		],
 	},
@@ -446,8 +448,8 @@ SCENARIOS: list[dict] = [
 		"zoom": 1.0,
 		"centre": (220, 280),
 		"checks": [
-			{"type": "contains_regex", "pattern": r"capture: [1-9][0-9]* death",
-				"message": "standing where the breath reaches did not kill anybody over a full period"},
+			{"type": "contains", "pattern": "capture: ward took 1 hit(s), 0 left",
+				"message": "standing where the breath reaches should have cost the ward over a full period"},
 		],
 	},
 	{

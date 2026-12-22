@@ -172,7 +172,7 @@ func _update() -> void:
 		for body in _breath.get_overlapping_bodies():
 			var player := body as Player
 			if player != null:
-				player.die(DeathMessages.Cause.FIRE)
+				player.struck(DeathMessages.Cause.FIRE, global_position)
 	_show_flame()
 
 

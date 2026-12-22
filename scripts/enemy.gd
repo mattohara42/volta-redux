@@ -165,9 +165,15 @@ func revive(frozen_for: float) -> void:
 ## merely still. A sword can still test it early: `_on_area_entered` above
 ## is untouched, so a suspicious player gets to be right about a statue.
 func _on_body_entered(body: Node2D) -> void:
-	if is_dormant:
-		return
-	super._on_body_entered(body)
+	var player := body as Player
+	if player != null and not is_dormant:
+		player.struck(cause, global_position)
+
+
+## Still on top of him when his mercy runs out: that is another touch.
+func touch_again(player: Player) -> void:
+	if not _fallen and overlaps_body(player):
+		_on_body_entered(player)
 
 
 ## True for every enemy but the scorpion. Takes the sword's node rather than

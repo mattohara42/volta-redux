@@ -68,8 +68,8 @@ func _on_body_entered(body: Node2D) -> void:
 	var player := body as Player
 	if player == null:
 		return
-	# Every time, lit or not: the fire makes up swords you no longer own.
-	player.make_up_swords()
+	# Every time, lit or not: fire is where you get back what you have lost.
+	player.rekindle()
 	if is_lit:
 		return
 	is_lit = true

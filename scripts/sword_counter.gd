@@ -17,12 +17,15 @@ extends Node2D
 const MARGIN := Vector2(8.0, 8.0)
 const ICON_SIZE := Vector2(5.0, 13.0)
 const SPACING: float = 7.0
+## The ward's flames, a row under the swords (`WardRules`).
+const WARD_SIZE := Vector2(5.0, 7.0)
 const GEM_SIZE := Vector2(6.0, 8.0)
 const GEM_SPACING: float = 9.0
 
 var _player: Player
 var _icons: Array[bool] = []
 var _gems := 0
+var _ward := 0
 ## The hand's count last frame, so a sword coming home can be seen arriving.
 var _held_before := -1
 ## Seconds left of the newest sword's jump (`SwordConfig.counter_pulse_px`).
@@ -57,9 +60,10 @@ func _process(delta: float) -> void:
 		if _pulse_left <= 0.0:
 			queue_redraw()
 	var icons := SwordTally.icons(_player.swords_held, _player.swords_out(), _player.sword_config.max_swords)
-	if icons != _icons or _player.gems_held != _gems:
+	if icons != _icons or _player.gems_held != _gems or _player.ward != _ward:
 		_icons = icons
 		_gems = _player.gems_held
+		_ward = _player.ward
 		queue_redraw()
 
 
@@ -73,10 +77,24 @@ func _draw() -> void:
 	for i in count:
 		var up := lift if i == newest else 0.0
 		_draw_icon(Vector2(left + SPACING * float(i), MARGIN.y - up), _icons[i])
-	# Act 4's gems, a row below the swords, only once there are any.
+	var flames := MARGIN.y + ICON_SIZE.y + 5.0
+	for i in _player.death_config.ward_hits if _player != null else 0:
+		_draw_flame(Vector2(width - MARGIN.x - WARD_SIZE.x - SPACING * float(i), flames), i < _ward)
+	# Act 4's gems, a row below the ward, only once there are any.
 	for i in _gems:
-		var centre := Vector2(width - MARGIN.x - 3.0 - GEM_SPACING * float(i), MARGIN.y + ICON_SIZE.y + 9.0)
+		var centre := Vector2(width - MARGIN.x - 3.0 - GEM_SPACING * float(i), flames + WARD_SIZE.y + 7.0)
 		Gem.draw_gem(self, centre, GEM_SIZE)
+
+
+## A small flame while the ward will take a hit, and its cold wick once spent.
+func _draw_flame(at: Vector2, burning: bool) -> void:
+	var parts: Array[Rect2] = [Rect2(2, 0, 1, 2), Rect2(1, 2, 3, 2), Rect2(0, 4, 5, 2), Rect2(1, 6, 3, 1)]
+	for part in parts:
+		draw_rect(Rect2(at + part.position - Vector2.ONE, part.size + Vector2(2, 2)), Palette.STONE_DEEP)
+	for part in parts:
+		draw_rect(Rect2(at + part.position, part.size), Palette.FIRE_CORE if burning else Palette.STONE_LIT)
+	if burning:
+		draw_rect(Rect2(at + Vector2(2, 3), Vector2(1, 3)), Palette.FIRE_HOT)
 
 
 ## Point up: a 1 px tip, a 2 px blade, a crossguard wider on one side (the

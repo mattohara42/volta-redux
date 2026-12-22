@@ -81,9 +81,10 @@ step*. After a playtest, `python3 tools/play_log.py` sums up the log.
   single throw mattered there.
 - **The sword returns to where you are now**, not to where you threw from. This
   is what makes moving during a throw a decision.
-- **Insta-death stays. The punishment for it goes.** Under one second from death
-  to moving again, swords restored, at the last brazier.
-- **No health bar, no difficulty modes, no mobile controls** in v1. See
+- **Lava, spikes and live metal kill outright. An enemy breaks your ward first**
+  (Matt, 2026-12-22, `SPEC.md` → *Difficulty*). Dying stays cheap: under one
+  second to moving again, swords and ward restored, at the last brazier.
+- **No health bar beyond the ward, no difficulty modes, no mobile controls** in v1. See
   `SPEC.md` → *Non-goals*.
 - **The two bosses cannot be beaten by throwing.** A game with one verb needs its
   bosses to ask what else that verb does.
