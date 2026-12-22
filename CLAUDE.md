@@ -16,6 +16,22 @@ the table that matters.
 is a different engine solving a different problem, and reading it will pull the
 design back toward the trace. `assets/reference/` is the part worth keeping.
 
+## Run and test
+
+A native Godot 4.7.2 app: it opens a window, there is no URL and no web build.
+
+```
+tools/dev.sh import        # after a clone or a pull
+tools/dev.sh play [scene]  # the game, from the save, or one scene
+tools/dev.sh test          # headless assertions
+tools/dev.sh route         # every exit, in order, to the ending
+tools/dev.sh walkback      # every room can be walked back
+tools/dev.sh scenarios     # the capture scenarios CI runs
+```
+
+Controls and the playthrough steps are in `README.md` → *A playthrough, step by
+step*. After a playtest, `python3 tools/play_log.py` sums up the log.
+
 ## Architecture rules
 
 - **Godot 4, GDScript.** Not C#, not GDExtension, not a plugin-heavy setup. If a
@@ -74,7 +90,8 @@ design back toward the trace. `assets/reference/` is the part worth keeping.
 
 - **Read `HANDOFF.md` first.** It is a state snapshot and a set of pointers:
   active milestone, its done-when, the next action, and what is blocked on a
-  human. Update it at the end of every session and **keep it cheap**: rewrite it,
+  human. **At the end of every session, update its Status block** (the table at
+  the top), then the rest where it moved, and **keep it cheap**: rewrite it,
   never append; a resolved thread becomes one line or disappears; never restate
   another doc, link it; no session narrative, which is what `git log` is for.
 - **State which milestone is active and its done-when at the start of every
@@ -82,7 +99,7 @@ design back toward the trace. `assets/reference/` is the part worth keeping.
 - Mid-build ideas go to `BACKLOG.md`, never into the current milestone.
 - **`git fetch` before branching**, and branch from `origin/main` rather than
   local `main`. Re-branch after every squash-merge.
-- **Build and test through `tools/dev.sh`** (`import`, `test`, `play`, `shot`).
+- **Build and test through `tools/dev.sh`** (*Run and test*, above).
   It finds Godot on macOS and Linux, and it is what CI runs, so a command that
   works there works here. `README.md` has the detail.
 - **`GEMINI_NOTES.md` is required reading before writing any art prompt.**
