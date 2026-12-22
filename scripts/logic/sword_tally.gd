@@ -1,7 +1,7 @@
 ## What the sword counter shows, as a pure function: one icon per sword you
 ## still own, in hand first, then the ones out in the world that can come back
-## (flying, embedded, lying on the floor). A sword that is destroyed or killed
-## something is gone and gets no icon. Never more than the cap.
+## (flying, embedded, lying on the floor). A sword burnt by current
+## is gone and gets no icon. Never more than the cap.
 class_name SwordTally
 
 

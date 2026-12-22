@@ -83,3 +83,12 @@ func test_an_act_card_says_how_often_lothar_fell() -> void:
 	check_eq(ActRoute.act_tally(1), "Lothar fell once.", "one death")
 	check_eq(ActRoute.act_tally(12), "Lothar fell 12 times.", "a usual act")
 	check(ActRoute.tally(12, 60.0).begins_with(ActRoute.act_tally(12).trim_suffix(".")), "in the same words as the end card")
+
+
+## A brazier makes up what is truly gone and counts what a recall can bring back.
+func test_a_brazier_never_leaves_you_without_a_sword() -> void:
+	check_eq(ActRoute.brazier_top_up(0, 0, 3, 5), 3, "none anywhere: three")
+	check_eq(ActRoute.brazier_top_up(0, 1, 3, 5), 2, "one stuck in a wall: two more")
+	check_eq(ActRoute.brazier_top_up(0, 3, 3, 5), 0, "all three out: recall them")
+	check_eq(ActRoute.brazier_top_up(4, 0, 3, 5), 4, "never takes one away")
+	check_eq(ActRoute.brazier_top_up(1, 4, 3, 5), 1, "nor when more are out than it fills to")

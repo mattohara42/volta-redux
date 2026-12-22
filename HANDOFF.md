@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| **State** | blocked on Matt |
+| **State** | active |
 | **Updated** | 2026-12-22 |
-| **Last change** | The guardroom as a look target: a taller hall, storm windows, dark interiors lit by fire, no rain indoors, the camera 40 px higher. The whole wall takes the new light. |
-| **Blocked on Matt** | Is the guardroom the look? If so the rest of the wall gets it. Also W1: is the wall a challenge, how the slash feels, and whether a slash should stagger scorpions. Then *Blocked on Matt* below. |
-| **Next** | His answer on the guardroom, then windows and set pieces through the wall; then N4. |
+| **Last change** | A sword is never lost to a kill: it drops, recall reaches it on the floor, and a brazier makes up any truly gone. Scenarios can run headless (no window, no picture). |
+| **Blocked on Matt** | W1: is the wall a challenge, how the slash feels, and whether a slash should stagger scorpions. Then *Blocked on Matt* below. |
+| **Next** | His notes of 2026-12-22: rooms dark until a brazier is lit, a ward that takes one enemy hit, hidden places opened by fire, a big centrepiece in the guardroom. Then N4. |
 | **Links** | [Design review](https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3), [look review](https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). No live site: it is a native app. |
 
 **Phase:** 3 rebuilt, depth before breadth. **G2 passed** on the rebuilt Act 1 (Matt, 2026-11-12). N3 and S1 are done:

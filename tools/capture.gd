@@ -205,6 +205,12 @@ class CaptureAgent:
 
 		_hold_exactly(PackedStringArray())
 		var error: int
+		if DisplayServer.get_name() == "headless":
+			# Nothing is drawn, so there is no frame to wait for: the report
+			# above is the whole answer, and no window opens to get it.
+			print("capture: headless, no picture")
+			get_tree().quit(0)
+			return
 		if _filmstrip_count > 0:
 			error = _save_filmstrip(frames)
 		else:

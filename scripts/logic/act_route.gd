@@ -43,6 +43,14 @@ static func chest_top_up(held: int, fill: int, max_swords: int) -> int:
 	return maxi(held, mini(fill, max_swords))
 
 
+## What you hold after a brazier. It makes up swords you no longer own (burnt
+## by current, or left behind in the last level) to `fill`, and unlike a chest
+## it counts the `out` ones, which a recall brings back: so nobody is ever
+## stranded without a sword, and nobody farms spare ledges off a brazier.
+static func brazier_top_up(held: int, out: int, fill: int, max_swords: int) -> int:
+	return maxi(held, mini(fill, max_swords) - out)
+
+
 ## What the end card says about the run: how many times Lothar died and how
 ## long it took, in the register the death lines keep. A string a player reads.
 static func tally(deaths: int, seconds: float) -> String:

@@ -14,7 +14,7 @@ extends Area2D
 ## pick up"), and the hero's own catch pose is specifically about the first
 ## one. Nothing brace for a sword that was just lying there.
 signal recovered(caught_in_flight: bool)
-## Hit something solid mid-flight. That sword is gone.
+## Crossed live current. That sword is gone.
 signal destroyed
 
 @export var config: SwordConfig
@@ -149,10 +149,11 @@ func yank(toward_x: float, speed: float) -> void:
 	_yank_speed = signf(toward_x - global_position.x) * speed
 
 
-## Bring it home. Only an embedded sword answers; the rest ignore it, so the
-## player can shout at every sword on screen and let the machine sort it out.
+## Bring it home. A sword stuck, falling or lying answers and one already in
+## the air ignores it, so the player can shout at every sword in the level and
+## let the machine sort it out. One nobody has found yet is not his to call.
 func recall() -> void:
-	_recalled = true
+	_recalled = not placed
 
 
 ## Laid on the floor at `at` for `finder` to walk over and pick up, as a
@@ -166,8 +167,8 @@ func lie(finder: Node2D, at: Vector2) -> void:
 	_set_humming(false)
 
 
-## It killed something (`Enemy`). Gone at its next step, unless it was being
-## recalled (`SwordFlight.Contact.KILL`).
+## It killed something (`Enemy`). Knocked down at its next step, unless it was
+## on its way home (`SwordFlight.Contact.KILL`).
 func killed() -> void:
 	_killed = true
 
@@ -222,6 +223,10 @@ func _physics_process(delta: float) -> void:
 	_recalled = false
 	_burnt = _fried
 	_fried = false
+	if _killed and next == SwordFlight.State.FALLING and state == SwordFlight.State.FLYING:
+		# Drops where it struck, a little back toward the hero, rather than
+		# sliding on past what it killed.
+		_velocity.x = -signf(_velocity.x) * config.clang_speed
 	_killed = false
 	if next == SwordFlight.State.FALLING and state == SwordFlight.State.EMBEDDED:
 		# Torn out: falling has gravity, this gives it the throw.

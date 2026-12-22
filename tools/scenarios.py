@@ -118,7 +118,7 @@ def _run_scenario(godot: str, scenario: dict) -> list[str]:
 		message = _run_check(check, log)
 		if message is not None:
 			failures.append(message)
-	if not out_path.exists():
+	if "capture: headless, no picture" not in log and not out_path.exists():
 		failures.append("no output file was written at %s" % out_path)
 	return failures
 

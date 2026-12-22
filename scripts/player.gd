@@ -80,6 +80,9 @@ var swords_held := 0
 ## lower it: M2's switch room needs you to hold exactly one, or recall is not
 ## the only way to get your sword back and the puzzle has a second solution.
 var swords_at_spawn := 0
+## What a brazier makes your swords up to (`make_up_swords`): the chest's fill,
+## or the count of a room that hands out its own.
+@onready var _brazier_fill: int = sword_config.chest_fill
 ## Act 4's gems in hand (`Gem`, `GemHolder`). Carried between rooms like swords
 ## and never lost to a death.
 var gems_held := 0
@@ -358,7 +361,7 @@ func _step_throw_button(delta: float) -> void:
 	_throw_held += delta
 	if SwordFlight.recall_triggered(_throw_held, sword_config.recall_hold_time, _recall_fired):
 		_recall_fired = true
-		_recall_embedded()
+		_recall_swords()
 
 
 ## The slash, on its own button so the throw and its hold-to-recall are
@@ -378,9 +381,9 @@ func _step_slash() -> void:
 		_sound.play()
 
 
-## Shouts at every sword on screen. Only the embedded ones answer, which keeps
-## the decision about which sword comes back inside the machine that owns it.
-func _recall_embedded() -> void:
+## Shouts at every sword in the level. Which ones answer is decided inside the
+## machine that owns them.
+func _recall_swords() -> void:
 	for node in get_tree().get_nodes_in_group("swords"):
 		var sword := node as Sword
 		if sword != null:
@@ -579,7 +582,9 @@ func light_checkpoint(base: Vector2) -> void:
 	var act_state := get_node_or_null("/root/ActState")
 	var scene := get_tree().current_scene
 	if act_state != null and scene != null and scene.is_ancestor_of(self):
-		act_state.checkpoint_lit(scene.scene_file_path, base, swords_held, gems_held)
+		# Swords still out are yours, and a resumed level has none lying in it.
+		var owned := mini(swords_held + swords_out(), sword_config.max_swords)
+		act_state.checkpoint_lit(scene.scene_file_path, base, owned, gems_held)
 
 
 ## Set by a room that hands out a different number. Also resets what you are
@@ -587,12 +592,31 @@ func light_checkpoint(base: Vector2) -> void:
 func set_swords_at_spawn(count: int) -> void:
 	swords_at_spawn = count
 	swords_held = count
+	_brazier_fill = count
 
 
 ## A sword chest: the swords in your hand come up to `fill`, whatever is still
 ## out in the room. Never fewer than you hold now.
 func top_up_swords(fill: int) -> void:
 	swords_held = ActRoute.chest_top_up(swords_held, fill, sword_config.max_swords)
+
+
+## Swords of yours out in the level: in the air, stuck or lying. One lying
+## where the level put it is not yours until you find it.
+func swords_out() -> int:
+	var out := 0
+	for node in get_tree().get_nodes_in_group("swords"):
+		var sword := node as Sword
+		if sword != null and not sword.placed and sword.state != SwordFlight.State.CAUGHT and sword.state != SwordFlight.State.DESTROYED:
+			out += 1
+	return out
+
+
+## A brazier: swords you no longer own are made up, and a death at it gives
+## you as many back (`ActRoute.brazier_top_up`).
+func make_up_swords() -> void:
+	swords_held = ActRoute.brazier_top_up(swords_held, swords_out(), _brazier_fill, sword_config.max_swords)
+	swords_at_spawn = maxi(swords_at_spawn, _brazier_fill)
 
 
 ## Spends a sword. The count drops now, not when the throw resolves, because

@@ -58,10 +58,10 @@ change anything below, but do not treat "ten swords" as a settled number.
 ## The sword is the game
 
 The boomerang sword is the whole reason to build this. **A throwable that
-returns to you, that you can catch to reuse, and that is spent when it kills
-on the way out, is a risk and reward economy sitting inside a single button.**
-Every throw is a decision: spend the sword to kill the thing, or place the throw
-so it comes home through it.
+returns to you, that you can catch to reuse, and that drops where it strikes
+when it kills on the way out, is a risk and reward economy sitting inside a
+single button.** Every throw is a decision: put the sword on the floor over
+there to kill the thing, or place the throw so it comes home through it.
 
 The reimagination makes that the core verb and builds the puzzles, the enemies
 and the level geometry to serve it. Concretely, the sword does five things:
@@ -71,10 +71,13 @@ and the level geometry to serve it. Concretely, the sword does five things:
    in its path and it is back in your hand. Miss the catch and it lands on the
    floor, retrievable, but you have lost your position and your tempo. A
    running jump can throw (S1, Matt, 2026-12-16).
-2. **Kill.** On the way out, it hits an enemy and both die. The sword is gone.
-   **On the way home it cuts**: a returning or recalled sword kills what it
-   passes through and keeps coming (S1, Matt, 2026-12-16). Lava takes a sword
-   that falls into it (Matt, 2026-10-25).
+2. **Kill.** On the way out, it hits an enemy, the enemy dies and the sword
+   drops where it struck. **A sword is never lost to a kill** (Matt,
+   2026-12-22, after reaching the wall's last door with none and nothing to
+   recall: "there should always be a way to get more swords or to not lose
+   them"). **On the way home it cuts**: a returning or recalled sword kills what it
+   passes through and keeps coming (S1, Matt, 2026-12-16). A sword
+   that falls into lava is out of reach but not gone: recall it.
    **Stone and armour knock a sword down** rather than break it: it clangs off,
    falls back the way it came, and is picked up off the floor. Lost tempo, not a
    lost sword (S1, Matt, 2026-12-16).
@@ -84,8 +87,8 @@ and the level geometry to serve it. Concretely, the sword does five things:
    **bitten into** the wood rather than resting against it by the tip, because
    a blade that looks balanced on a surface does not look like one that would
    hold your weight.
-4. **Recall.** Hold the throw button and an embedded sword flies back to you,
-   taking its ledge with it. Standing on the ledge you are recalling is a
+4. **Recall.** Hold the throw button and every sword of yours flies back to
+   you, off the floor or out of the wood, taking its ledge with it. Standing on the ledge you are recalling is a
    legitimate and bad idea.
 5. **Conduct.** A sword embedded in a conductive surface carries current. This
    is the Act 3 vocabulary and it is not invented: the original's boss hazard was
@@ -137,7 +140,9 @@ refilling while you stand in it (Matt, 2026-10-06: the old rule counted swords
 left in a wall as owned, and to a player that read as a broken chest). Chests
 are placed where a fight or a puzzle needs them, not one per room; later levels
 also hide swords off the main route or offer a mechanism that gives more.
-Recall still caps you at five.
+Recall still caps you at five. **A brazier makes up swords you no longer own**
+to three, burnt by current or left in the last level, and counts the ones
+still out, so it is never a way round a puzzle (Matt, 2026-12-22).
 
 **A level is one large scene, and you can always walk back to its start**
 (Matt, 2026-10-06). Five to ten floors tall and many screens wide, with braziers
