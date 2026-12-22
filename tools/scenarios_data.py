@@ -368,7 +368,7 @@ SCENARIOS: list[dict] = [
 		],
 	},
 	{
-		# Meet it head on and cut its face from 18 px, inside the 22 px reach:
+		# Meet it head on and cut its face from 18 px, inside the 36 px reach:
 		# the armour turns the slash as it bounces a throw.
 		"name": "A slash at a scorpion's face is turned",
 		"scene": "res://scenes/rooms/room_m4_enemies.tscn",

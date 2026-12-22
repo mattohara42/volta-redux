@@ -8,9 +8,9 @@
 |---|---|
 | **State** | active |
 | **Updated** | 2026-12-22 |
-| **Last change** | W1 started: every bat flies its own path, and sleeping bats hover instead of hanging frozen. |
+| **Last change** | W1: every bat flies its own path; the slash reaches 36 px (was 22), recovers in 0.12 s (was 0.3), and draws an arc as far as it cuts. |
 | **Blocked on Matt** | Nothing for W1 until he plays it. Then *Blocked on Matt* below. |
-| **Next** | W1: a longer, quicker slash, then the wall (raise the 48 px tunnel from gatehouse to dragon, fill the empty stretches with fights). |
+| **Next** | W1: the wall itself. Raise the 48 px tunnel from gatehouse to dragon, fill the empty stretches with fights the slash wins, ants first. |
 | **Links** | [Design review](https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3), [look review](https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). No live site: it is a native app. |
 
 **Phase:** 3 rebuilt, depth before breadth. **G2 passed** on the rebuilt Act 1 (Matt, 2026-11-12). N3 and S1 are done:

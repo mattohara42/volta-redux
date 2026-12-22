@@ -63,16 +63,16 @@ extends Resource
 
 @export_group("Slash")
 ## The sword that never leaves his hand (`SPEC.md`). How far past the hero's
-## front the strike reaches, px. Shorter than a scorpion's body is wide, so
-## a slash is a step into danger and the throw stays the way to reach.
-@export var slash_reach: float = 22.0
+## front the strike reaches, px. As long as he is tall: Matt found 22 too
+## short to use (2026-12-22), and the slash is how you fight now.
+@export var slash_reach: float = 36.0
 ## How tall the strike is, px, centred on the hero's middle.
-@export var slash_height: float = 28.0
+@export var slash_height: float = 40.0
 ## How long the strike can cut, seconds, from the press.
-@export var slash_active: float = 0.12
-## The pause after the strike before the next can start, seconds. The price
-## of a free attack: a missed slash leaves you standing in front of it.
-@export var slash_recovery: float = 0.3
+@export var slash_active: float = 0.14
+## The pause after the strike before the next can start, seconds. Enough
+## that a miss costs something, short enough to cut twice at a passing bat.
+@export var slash_recovery: float = 0.12
 ## How far the blade swings, degrees, drawn through the strike. Look only.
 @export var slash_sweep_degrees: float = 150.0
 
