@@ -43,6 +43,20 @@ func test_the_blade_sweeps_from_raised_to_lowered() -> void:
 	check_near(SlashRules.blade_angle(ACTIVE, ACTIVE, sweep), sweep * 0.5, 0.001, "ends lowered")
 
 
+## Matt, 2026-12-22: "the sword is so short that it's hard to figure out
+## exactly how to use it". What is drawn is what cuts, no more and no less.
+func test_the_drawn_arc_fills_the_strikes_box_and_stays_in_it() -> void:
+	var c: SwordConfig = load("res://config/sword.tres")
+	var sweep := deg_to_rad(c.slash_sweep_degrees)
+	var arc := SlashRules.trail(sweep * 0.5, sweep, c.slash_reach, c.slash_height)
+	var furthest := 0.0
+	for p in arc:
+		furthest = maxf(furthest, p.x)
+		check(p.x >= 0.0 and p.x <= c.slash_reach + 0.01, "x %.1f is outside the reach" % p.x)
+		check(absf(p.y) <= c.slash_height * 0.5 + 0.01, "y %.1f is outside the height" % p.y)
+	check_near(furthest, c.slash_reach, 0.5, "it reaches as far as the strike does")
+
+
 ## SPEC.md: the bosses are anti-sword, and the slash does not change that
 ## (Matt, 2026-10-25). The dragon only answers to a sword coming home, so a
 ## cut from the hand is turned.

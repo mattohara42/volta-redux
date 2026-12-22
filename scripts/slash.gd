@@ -71,6 +71,7 @@ func strike(facing: float, hero_half_width: float) -> void:
 func cancel() -> void:
 	_elapsed = INF
 	_blade.visible = false
+	queue_redraw()
 
 
 func is_striking() -> bool:
@@ -85,6 +86,20 @@ func _physics_process(delta: float) -> void:
 		_cut()
 	else:
 		_blade.visible = false
+	queue_redraw()
+
+
+## The arc the strike has cut, as far out as it really cuts.
+func _draw() -> void:
+	if _config == null or not is_striking():
+		return
+	var sweep := deg_to_rad(_config.slash_sweep_degrees)
+	var angle := SlashRules.blade_angle(_elapsed, _config.slash_active, sweep)
+	# Nothing cut yet: an outline with no area cannot be filled.
+	if angle < -sweep * 0.5 + 0.1:
+		return
+	draw_set_transform(_blade.position, 0.0, Vector2(_facing, 1.0))
+	draw_colored_polygon(SlashRules.trail(angle, sweep, _config.slash_reach, _config.slash_height), Palette.STEAM_CORE)
 
 
 ## Every enemy in the box is cut once a slash. Asked every striking frame,
