@@ -378,7 +378,7 @@ sword. This is the design constraint that keeps a roster from being decoration.
 |---|---|---|
 | **Bat** | erratic flight, fast, no ground contact | Throwing at a moving target. Costs you the sword nine times in ten |
 | **Scorpion** | always walking; sees you and comes after you along its own floor; armoured front | Throwing from the front. Must be hit from behind or above |
-| **Giant ant** | walks walls and ceilings, ignores gravity | Assuming the floor is where danger is |
+| **Giant ant** | walks walls and ceilings, ignores gravity; also patrols open floors, unarmoured, for the slash (Matt, 2026-12-22) | Assuming the floor is where danger is |
 | **Floating eyeball** | tracks you slowly, at your height | Standing in your own catch line. It is the anti-catch enemy and it exists to eat returning swords |
 | **Fire-breathing dragon** | Act 2 mini-boss, telegraphed cone, immobile | Panic throwing. It has to be beaten with recall, not ammunition |
 | **The generator** | Act 3 boss, arena, cannot be hit by a sword at all | Believing every problem is a throw |
