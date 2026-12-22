@@ -3,7 +3,18 @@
 > **Rewrite this file, never append.** State snapshot and pointers only. No
 > session narrative, that is what `git log` is for. Keep it under 150 lines.
 
-**Updated:** 2026-12-16 · **Phase:** 3 rebuilt, depth before breadth.
+## Status
+
+| | |
+|---|---|
+| **State** | blocked on Matt |
+| **Updated** | 2026-12-22 |
+| **Last change** | Playtest prep: run and test steps in `CLAUDE.md`, this block added. No gameplay or art changed. |
+| **Blocked on Matt** | His playtest notes, which all feature work waits on. Then the forest beat sheet and the rest of *Blocked on Matt* below. |
+| **Next** | Turn the playtest notes into feature sessions; N4 once its beat sheet is approved. |
+| **Links** | [Design review](https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3), [look review](https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). No live site: it is a native app. |
+
+**Phase:** 3 rebuilt, depth before breadth.
 **G2 passed** on the rebuilt Act 1 (Matt, 2026-11-12). N3 and S1 are done:
 Matt picked the sharp rules (2026-12-16), now the only rules (`SPEC.md`).
 **Active milestone:** N4, the forest from its beat sheet (`BUILD_PLAN.md`).
