@@ -11,6 +11,7 @@ var _lead := 0.0
 func _ready() -> void:
 	position_smoothing_enabled = true
 	position_smoothing_speed = config.smoothing_speed
+	position.y = -config.raise
 
 
 func _physics_process(delta: float) -> void:

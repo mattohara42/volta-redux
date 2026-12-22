@@ -81,6 +81,8 @@ const BACK_SHADE := Color(0.30, 0.29, 0.38)
 # a little lighter than `BACK_SHADE`, since their stones are dressed and
 # stand proud of the brick, but still behind anything you can touch.
 const KIT_SHADE := Color(0.60, 0.58, 0.68)
+# The yard's wooden pieces: warm umber, as wood is, well under any creature.
+const YARD_WOOD := Color(0.98, 0.70, 0.52)
 # Weather on a level's stone (`shaders/weather.gdshader`), as multipliers on
 # the art. Damp is darker and pulled toward the moat's green; dry is a little
 # lifted and faded toward violet. Both keep a dark the coloured dark it was.

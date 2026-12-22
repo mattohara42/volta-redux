@@ -49,6 +49,14 @@ func setup(ambient: Color, ceiling_dim: float, room_height: float = Bench.ROOM_H
 	add_to_group("light_fields")
 
 
+## Rooms are darker than the open air: `inside` is one texel a cell over
+## `covers` art px, white under a roof, and `dim` multiplies the ambient there.
+func darken_indoors(inside: Texture2D, covers: Vector2, dim: Color) -> void:
+	_material.set_shader_parameter("inside", inside)
+	_material.set_shader_parameter("covers", covers)
+	_material.set_shader_parameter("indoor_light", dim)
+
+
 func _process(_delta: float) -> void:
 	_cover_the_view()
 	_gather()

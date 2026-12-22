@@ -73,3 +73,15 @@ extends Resource
 ## How far one crack may wander in pitch from the last, as a fraction, so the
 ## same recipe is not the same crack every time.
 @export_range(0.0, 0.3) var thunder_pitch_jitter: float = 0.12
+
+@export_group("Castle windows")
+## A window in a back wall (`StormWindow`), art px.
+@export var window_size: Vector2 = Vector2(26.0, 50.0)
+## Streaks of rain seen through one.
+@export var window_drops: int = 14
+## The cold light one throws into the room between strikes.
+@export var window_cold_radius: float = 95.0
+@export_range(0.0, 1.0) var window_cold_strength: float = 0.4
+## The shaft under it: how far down it reaches, and how solid it looks.
+@export var window_shaft_length: float = 44.0
+@export_range(0.0, 1.0) var window_shaft_alpha: float = 0.1

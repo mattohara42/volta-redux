@@ -53,6 +53,11 @@ extends Resource
 ## violet-blue in stone, umber in earth.
 @export var interior_dark: Color = Color("1c1830")
 
+## What a room under a roof does to the act's ambient, as a multiplier: the
+## dark its torches, braziers and windows push back. White leaves it as lit as
+## the open air.
+@export var indoor_light: Color = Color.WHITE
+
 @export_group("Decoration (N2)")
 ## What grows on the grass and hangs under the earth (`DecorRules`, forest).
 ## Empty leaves the decoration out.
