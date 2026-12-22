@@ -488,3 +488,43 @@ func test_the_gate_yard_combines_the_sill_and_the_switch() -> void:
 	check_eq(gate.end.y, PLINTH, "the gate stands on the plinth")
 	check(gate.position.x > _patrol(guard).y, "past the guard's patrol")
 	check(level.exit.position.x > gate.end.x, "and the exit is past the gate")
+
+
+## Matt, 2026-12-22. A floor ant has floor under every step and nothing in its
+## way, and none of them reaches a brazier.
+func test_every_floor_ant_has_a_clear_floor_and_leaves_the_braziers_alone() -> void:
+	var world: WorldConfig = load(WORLD)
+	var level := _level()
+	var ants := 0
+	for t in level.of_kind("ant"):
+		var range := t.number("range", 0.0)
+		if range <= 0.0:
+			continue
+		ants += 1
+		var home := GridRoom.ant_home(t, GridRoom.ANT_SIZE)
+		var walk := Rect2(home - GridRoom.ANT_SIZE * 0.5, GridRoom.ANT_SIZE + Vector2(range, 0.0))
+		var x := walk.position.x
+		while x < walk.end.x:
+			var held := level.solids().any(func(s: Rect2) -> bool:
+				return s.has_point(Vector2(x, walk.end.y + 1.0)))
+			check(held, "ant '%s' walks on air at x %.0f" % [t.anchor, x])
+			x += level.cell * 0.5
+		for s in level.solids():
+			check(not s.intersects(walk), "ant '%s' walks into stone at %s" % [t.anchor, s])
+		for base in level.braziers:
+			var hero := Vector2(world.hero_width, world.hero_height)
+			var body := Rect2(Checkpoints.stand_point(base, hero.y) - hero * 0.5, hero)
+			check(not walk.intersects(body), "ant '%s' reaches the brazier at %s" % [t.anchor, base])
+	check(ants > 0, "the wall has floor ants")
+
+
+## Matt, 2026-12-22: the way from the gatehouse to the dragon was too low to
+## jump in. A full jump clears its roof.
+func test_the_corridor_to_the_dragon_is_tall_enough_to_jump_in() -> void:
+	var world: WorldConfig = load(WORLD)
+	var move: MovementConfig = load(MOVE)
+	var need := world.hero_height + move.jump_height
+	for column in range(162, 239):
+		var over := Rect2(column * 16.0, FLOOR_2 - need, 16.0, need - 40.0)
+		for s in _level().solids():
+			check(not s.intersects(over), "stone at %s is in a jump's way" % s)

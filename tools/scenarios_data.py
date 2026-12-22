@@ -1862,6 +1862,24 @@ SCENARIOS: list[dict] = [
 		],
 	},
 	{
+		"name": "W1 wall: a slash cuts down the first ant in the corridor, face to face",
+		"scene": "res://scenes/rooms/act1_wall.tscn",
+		"out": "act1_wall_slash_ant.png",
+		# As it turns back toward him at the near end of its walk.
+		"input": "-:118;slash:2;-:20",
+		"zoom": 1.5,
+		"centre": (3200, 560),
+		"at": (3136, 608),
+		"checks": [
+			{"type": "not_contains_regex", "pattern": r"ant alive at \(3[12][0-9]{2}\.",
+				"message": "the ant should have died to the slash"},
+			{"type": "contains", "pattern": "3 sword(s) held",
+				"message": "and it should have cost no sword"},
+			{"type": "contains", "pattern": "capture: no deaths",
+				"message": "from outside the ant's reach"},
+		],
+	},
+	{
 		"name": "N3 wall: a sword in the yard's switch opens the gate on floor 2",
 		"scene": "res://scenes/rooms/act1_wall.tscn",
 		"out": "act1_wall_bailey_yard.png",

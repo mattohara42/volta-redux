@@ -146,3 +146,15 @@ can kill you: the scorpion
 #   Walk-back knows the hero's width now.
 # - 17: "the yard wall's step" is a step on a pillar in the yard, level with
 #   the plinth's top plus a sill.
+
+# W1 (Matt's playtest, 2026-12-22): more slashing, fewer empty walks
+# - The corridor from the gatehouse to the bailey (between 7a and 9) was 48 px
+#   tall and empty for two screens. It is 112 px now, a full jump, and it is a
+#   fight: three floor ants, a bat, a step to fight from and an eyeball. The
+#   way back to the tower has an ant.
+# - The roof west of the tower stair (over 4) was 1,300 px of nothing and went
+#   nowhere. An ant and a bat hold it, and a sword lies at its far end, where
+#   the drop is back to the culvert's mouth.
+# - One ant each past the dragon (9) and on the bailey wall (12); one bat over
+#   the barbican's roof (15).
+# - Floor ants have no armour: the slash takes them from either side.

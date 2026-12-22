@@ -51,6 +51,11 @@ static func ant_track(cells: Rect2, size: Vector2) -> Rect2:
 	return cells.grow(-size.y * 0.5)
 
 
+## Where a floor ant's centre starts: over its anchor, feet on its cells' floor.
+static func ant_home(t: LevelGrid.Thing, size: Vector2) -> Vector2:
+	return Vector2(t.rect.get_center().x, t.rect.end.y - size.y * 0.5)
+
+
 ## A lift's `travel=x,y` is in cells; the platform needs px.
 static func lift_travel(t: LevelGrid.Thing, cell: float) -> Vector2:
 	var parts := String(t.params.get("travel", "0,0")).split(",")
@@ -147,7 +152,10 @@ func _build_things() -> void:
 		_add_geyser(t.rect)
 	for t in level.of_kind("ant"):
 		var size := t.size("size", ANT_SIZE)
-		_add_ant(size, ant_track(t.rect, size))
+		if t.params.has("range"):
+			_add_floor_ant(size, ant_home(t, size), t.number("range", 0.0))
+		else:
+			_add_ant(size, ant_track(t.rect, size))
 	for t in level.of_kind("slab"):
 		var slab := _add_falling_platform(t.rect)
 		if slab != null:

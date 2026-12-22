@@ -14,6 +14,10 @@ extends Enemy
 const SPRITE_SCENE: PackedScene = preload("res://scenes/ant_sprite.tscn")
 
 var _track := Rect2()
+## How far it walks along an open floor, there and back, from `_home`. Zero for
+## one that crawls the inside of a hollow, which is `_track`'s.
+var _range := 0.0
+var _home := Vector2.ZERO
 var _elapsed: float = 0.0
 
 
@@ -23,6 +27,15 @@ func place(size: Vector2, track: Rect2, enemy_config: EnemyConfig) -> void:
 	_track = track
 	_config = enemy_config
 	add_to_group("mechanisms")
+
+
+## An ant on a floor rather than round a hollow: the wall's rank and file
+## (Matt, 2026-12-22, more slashing). No armour, so the slash takes it from
+## either side. `home` is its centre at the near end of its walk.
+func place_on_floor(size: Vector2, home: Vector2, range: float, enemy_config: EnemyConfig) -> void:
+	place(size, Rect2(), enemy_config)
+	_home = home
+	_range = range
 
 
 func _ready() -> void:
@@ -38,6 +51,10 @@ func _physics_process(delta: float) -> void:
 
 
 func _update() -> void:
+	if _range > 0.0:
+		position = _home + Vector2(ScorpionPatrol.offset_at(_elapsed, _range, _config.ant_speed), 0.0)
+		_face_sprite(ScorpionPatrol.facing_at(_elapsed, _range, _config.ant_speed))
+		return
 	var distance := _elapsed * _config.ant_speed
 	position = AntCrawl.position_at(distance, _track)
 	var normal := AntCrawl.surface_normal_at(distance, _track)

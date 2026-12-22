@@ -323,6 +323,18 @@ func _add_ant(size: Vector2, track: Rect2) -> GiantAnt:
 	return ant
 
 
+## A giant ant walking an open floor, `range` px out to the right of `home`
+## and back.
+func _add_floor_ant(size: Vector2, home: Vector2, range: float) -> GiantAnt:
+	if enemies == null:
+		push_error("bench: an ant needs config/enemies.tres wired into the scene")
+		return null
+	var ant := GiantAnt.new()
+	ant.place_on_floor(size, home, range, enemies)
+	add_child(ant)
+	return ant
+
+
 ## A floating eyeball, starting at `rect`'s centre and drifting to stay level
 ## with the hero for as long as it is inside `roam`. `rect`'s size is its
 ## killing box.

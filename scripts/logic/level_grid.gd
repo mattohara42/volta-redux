@@ -42,7 +42,8 @@
 ##                              cells and back on its own clock
 ##     geyser                   a shaft: the jet comes out of its floor and
 ##                              throws as high as its top
-##     ant                      walks the inside faces of the hollow it fills
+##     ant                      walks the inside faces of the hollow it fills,
+##                              or with `range=96` a floor, there and back
 ##     eyeball                  roams the rect it fills, starting in the middle
 ##     slab holds=1             a falling slab that holds this many landings
 ##                              and goes on the next
