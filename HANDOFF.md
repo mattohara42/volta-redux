@@ -8,9 +8,9 @@
 |---|---|
 | **State** | blocked on Matt |
 | **Updated** | 2026-12-22 |
-| **Last change** | Playtest prep: run and test steps in `CLAUDE.md`, this block added. No gameplay or art changed. |
-| **Blocked on Matt** | His playtest notes, which all feature work waits on. Then the forest beat sheet and the rest of *Blocked on Matt* below. |
-| **Next** | Turn the playtest notes into feature sessions; N4 once its beat sheet is approved. |
+| **Last change** | Fixed: a bat reached the brazier past the ditch and killed the hero at every respawn. A test now holds this for every act level. |
+| **Blocked on Matt** | Whether the slash becomes the main way to fight (his playtest asks for more slashing; `SPEC.md` keeps it weak), and whether the outer wall goes ahead of N4. Then *Blocked on Matt* below. |
+| **Next** | His 2026-12-22 notes on the wall: bats in unison and too predictable, the two sleeping bats read as frozen, the 48 px tunnel from gatehouse to dragon is cramped and empty, more fights and less sword puzzle. |
 | **Links** | [Design review](https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3), [look review](https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). No live site: it is a native app. |
 
 **Phase:** 3 rebuilt, depth before breadth. **G2 passed** on the rebuilt Act 1 (Matt, 2026-11-12). N3 and S1 are done:

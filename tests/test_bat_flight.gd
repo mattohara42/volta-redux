@@ -76,3 +76,28 @@ func test_a_box_narrower_than_the_bat_holds_it_still_on_that_axis() -> void:
 	var fitted := BatFlight.fitted_box(Rect2(0.0, 0.0, 24.0, 80.0), BODY, sides)
 	check(is_zero_approx(fitted.size.x), "width %.1f" % fitted.size.x)
 	check(is_equal_approx(fitted.get_center().x, 12.0), "centre x %.1f" % fitted.get_center().x)
+
+
+## Matt, 2026-12-22: a bat's swing covered the brazier past the ditch, so
+## every respawn there died again within a second until he moved. No bat, as
+## drawn, may reach a hero standing at a brazier or a start in an act's level.
+func test_no_bat_reaches_where_a_hero_respawns() -> void:
+	var world: WorldConfig = load("res://config/world.tres")
+	var hero := Vector2(world.hero_width, world.hero_height)
+	for file in DirAccess.get_files_at("res://levels"):
+		# The acts' levels, not the benches or the retired wall.
+		if not file.begins_with("act") or not file.ends_with(".level") or file.ends_with("_old.level"):
+			continue
+		var level := GridRoom.read("res://levels/" + file)
+		var stands: Array[Vector2] = level.braziers.duplicate()
+		if level.has_start:
+			stands.append(level.start)
+		for t in level.of_kind("bat"):
+			var reach := BatFlight.fitted_box(t.rect, GridRoom.BAT_DRAWN_HALF, level.solids())
+			reach = reach.grow_individual(
+				GridRoom.BAT_DRAWN_HALF.x, GridRoom.BAT_DRAWN_HALF.y,
+				GridRoom.BAT_DRAWN_HALF.x, GridRoom.BAT_DRAWN_HALF.y
+			)
+			for base in stands:
+				var body := Rect2(Checkpoints.stand_point(base, hero.y) - hero * 0.5, hero)
+				check(not reach.intersects(body), "%s: bat '%s' reaches the respawn at %s" % [file, t.anchor, base])
