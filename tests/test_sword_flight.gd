@@ -177,17 +177,26 @@ func test_a_live_barrier_destroys_a_sword_in_any_state() -> void:
 	check_eq(_step(S.CAUGHT, {"contact": SwordFlight.Contact.LIVE}), S.CAUGHT, "one already in hand is not")
 
 
-## A sword that kills on the way out is lost (Matt, 2026-10-07). On its way
-## home it cuts through and keeps coming, from a recall or a plain return
-## (S1, Matt, 2026-12-16).
-func test_a_sword_that_kills_is_lost_unless_it_was_coming_home() -> void:
+## A kill never costs the sword (Matt, 2026-12-22): thrown or stuck, it drops
+## to the floor, and on its way home it cuts through and keeps coming.
+func test_a_sword_that_kills_is_never_lost() -> void:
 	var kill := SwordFlight.Contact.KILL
-	for state in [S.FLYING, S.EMBEDDED, S.FALLING, S.GROUNDED]:
-		check_eq(_step(state, {"contact": kill}), S.DESTROYED, "%s is lost" % SwordFlight.state_name(state))
+	check_eq(_step(S.FLYING, {"contact": kill}), S.FALLING, "a thrown one drops")
+	check_eq(_step(S.EMBEDDED, {"contact": kill}), S.FALLING, "a stuck one is knocked out")
+	check_eq(_step(S.FALLING, {"contact": kill}), S.FALLING, "a falling one keeps falling")
+	check_eq(_step(S.GROUNDED, {"contact": kill}), S.GROUNDED, "a lying one stays where it lies")
 	check_eq(_step(S.RETURNING, {"contact": kill}), S.RETURNING, "a returning one keeps coming home")
 	check_eq(_step(S.RETURNING, {"contact": kill, "caught": true}), S.CAUGHT, "and can be caught the same step")
 	check_eq(_step(S.RECALLING, {"contact": kill}), S.RECALLING, "a recalled one comes home")
 	check_eq(_step(S.CAUGHT, {"contact": kill}), S.CAUGHT, "one in hand is not")
+
+
+## Holding the throw calls every sword home, wherever it lies.
+func test_a_recall_reaches_a_sword_on_the_floor() -> void:
+	check_eq(_step(S.GROUNDED, {"recalled": true}), S.RECALLING, "off the floor")
+	check_eq(_step(S.FALLING, {"recalled": true}), S.RECALLING, "out of a fall, even one with no floor under it")
+	check_eq(_step(S.FLYING, {"recalled": true}), S.FLYING, "one in the air is already on its way")
+	check_eq(_step(S.GROUNDED, {"recalled": true, "picked_up": true}), S.CAUGHT, "and one underfoot is just picked up")
 
 
 ## An embedded sword answers nothing except the recall, because a ledge that

@@ -417,8 +417,9 @@ N0 to N3).
    way of building on the outer wall before anything else grows. R4 waits.
 2. **Matt sketches each level's beat sheet; Claude builds it in text** and
    tests it.
-3. **A sword that kills is lost**, wherever it was: flying, embedded or lying.
-   `SPEC.md`'s "both die" holds for a planted sword too.
+3. **A sword that kills drops to the floor**, flying or embedded, and a lying
+   one stays put. (Changed 2026-12-22 from "is lost": it left Matt at the
+   wall's last door with none.)
 4. **Levels gain a back-wall section** (text, drawn behind the hero, not
    solid), and **decoration placed by rules is allowed**, written into the
    level file so it can be reviewed. An authoring tool, not the procedural

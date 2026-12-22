@@ -56,13 +56,7 @@ func _process(delta: float) -> void:
 		_pulse_left = maxf(_pulse_left - real, 0.0)
 		if _pulse_left <= 0.0:
 			queue_redraw()
-	var out := 0
-	for node in get_tree().get_nodes_in_group("swords"):
-		var sword := node as Sword
-		# One lying where the level put it is not yours until you find it.
-		if sword != null and not sword.placed and sword.state != SwordFlight.State.CAUGHT and sword.state != SwordFlight.State.DESTROYED:
-			out += 1
-	var icons := SwordTally.icons(_player.swords_held, out, _player.sword_config.max_swords)
+	var icons := SwordTally.icons(_player.swords_held, _player.swords_out(), _player.sword_config.max_swords)
 	if icons != _icons or _player.gems_held != _gems:
 		_icons = icons
 		_gems = _player.gems_held

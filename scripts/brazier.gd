@@ -65,10 +65,12 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if is_lit:
-		return
 	var player := body as Player
 	if player == null:
+		return
+	# Every time, lit or not: the fire makes up swords you no longer own.
+	player.make_up_swords()
+	if is_lit:
 		return
 	is_lit = true
 	_add_light()

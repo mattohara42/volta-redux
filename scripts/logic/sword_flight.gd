@@ -26,7 +26,7 @@ enum State {
 	GROUNDED,
 	## Terminal: back in the player's hand.
 	CAUGHT,
-	## Terminal: hit something solid mid-flight and is gone.
+	## Terminal: burnt up by live current, the one thing that takes a sword.
 	DESTROYED,
 }
 
@@ -43,9 +43,8 @@ enum Contact {
 	## Current: a live barrier (`SPEC.md` → *Conduct*). Whatever the sword was
 	## doing, thrown, returning or recalled, that is the end of it.
 	LIVE,
-	## It killed something. Lost wherever it was, in the air, stuck or lying
-	## (Matt, 2026-10-07), except on its way home from a recall: a recall
-	## cannot fail, and current is that rule's only exception.
+	## It killed something. A thrown or a stuck one drops to the floor; one
+	## on its way home keeps coming. Never lost (Matt, 2026-12-22).
 	KILL,
 }
 
@@ -68,9 +67,10 @@ enum Contact {
 ## exception is current: a sword that crosses a live barrier is destroyed
 ## whatever it was doing (Matt, 2026-10-04).
 ##
-## The return cuts: a returning sword survives a kill as a recalled one does,
-## and comes on home. Stone and armour knock a sword down rather than break it.
-## Only the way out spends a sword on a kill (S1, Matt, 2026-12-16).
+## The return cuts: a returning sword goes through a kill as a recalled one
+## does, and comes on home. Stone, armour and a kill on the way out knock a
+## sword down rather than break it, and a recall calls it home from wherever it
+## lies, so nobody is left without a sword (Matt, 2026-12-22).
 static func next_state(
 	state: State,
 	at_max_range: bool,
@@ -85,14 +85,11 @@ static func next_state(
 ) -> State:
 	if contact == Contact.LIVE and state != State.CAUGHT and state != State.DESTROYED:
 		return State.DESTROYED
-	var survives_a_kill := state == State.RECALLING or state == State.RETURNING
-	if contact == Contact.KILL and not survives_a_kill and state != State.CAUGHT and state != State.DESTROYED:
-		return State.DESTROYED
 	match state:
 		State.FLYING:
 			if contact == Contact.WOOD:
 				return State.EMBEDDED
-			if contact == Contact.SOLID:
+			if contact == Contact.SOLID or contact == Contact.KILL:
 				return State.FALLING
 			if at_max_range:
 				return State.RETURNING
@@ -114,18 +111,22 @@ static func next_state(
 		State.EMBEDDED:
 			if recalled:
 				return State.RECALLING
-			# Torn out by something stronger than the wall (Volta, Act 4): it
-			# falls rather than flies home, wherever it was thrown.
-			if yanked:
+			# Torn out by something stronger than the wall (Volta, Act 4), or
+			# by whatever flew into it and died: it falls rather than flies home.
+			if yanked or contact == Contact.KILL:
 				return State.FALLING
 			return State.EMBEDDED
 		State.FALLING:
+			if recalled:
+				return State.RECALLING
 			if on_floor:
 				return State.GROUNDED
 			return State.FALLING
 		State.GROUNDED:
 			if picked_up:
 				return State.CAUGHT
+			if recalled:
+				return State.RECALLING
 			return State.GROUNDED
 	return state
 
