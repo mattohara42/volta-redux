@@ -146,8 +146,12 @@ button, so a hold is still a pure recall. A sword still in the air cannot be
 called, so if all three are flying the throw waits. A sword burnt by current
 comes back to the hand. You walk into the next level with the whole set; a
 sword left behind is waiting in your hand. A room may hand out fewer for its
-puzzle. **Chests give nothing for now**, and a sword found lying in a level
-adds nothing to a full set: what each should hold instead is Matt's to pick.
+puzzle. **Chests give no swords.** In Act 1 four of them stand beside a live
+coal, at the spots that reward a detour (the forest canopy, the hill before
+the nest, the wall's guardroom and the hoarding over the spikes), and the
+rest are gone, with the two found swords (Matt, 2026-12-27). A sword found
+lying in a level would add nothing to a full set. Acts 2 to 4 keep chests
+that give nothing until those rooms are rebuilt.
 The puzzles still work, because a switch, a ledge or a foothold still needs a
 sword left in place, and that sword is one of your three.
 

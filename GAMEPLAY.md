@@ -35,7 +35,7 @@ recovering at the brazier with controls dead (0.15 s), then yours again.
   can be thrown, and one out can come back. At most three are out in the
   world: throw with an empty hand and the oldest one out flies home as the
   new one goes. A sword burnt by current comes back to the hand. Chests
-  give nothing for now.
+  give no swords: in Act 1 four stand beside a live coal.
 - **You win** when Volta falls: current frees the dragon's chains, the
   dragon finishes him, and you ride it out. Then the end card shows the
   run's deaths and time.

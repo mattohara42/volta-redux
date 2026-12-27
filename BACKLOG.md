@@ -45,9 +45,12 @@ needed rather than optional, because the content is about to exist.
 - **Spikes where lava cannot go**: teeth on top of the ledge you land on. The
   56 px jump cannot clear a bed on a 32 px step, so it wants a moving platform
   or a sword ledge to arrive on. Revisit when building a level.
-- **Every room has a chest**, so swords carrying between rooms never bites.
-  Now that chests fill your hand (`SPEC.md`), they are placed for fights rather than given per room,
-  and later levels hide swords or offer a mechanism, as `SPEC.md` says.
+- **Redraw the chest.** Its art still shows gold sword hilts standing out of
+  it, but since 2026-12-27 a chest gives no swords: in Act 1 it stands beside
+  a live coal (`SPEC.md`, *The set*). The new art should say "coal", or the
+  chest should go and the coal stand alone.
+- **Acts 2 to 4 still have 17 chests** that give nothing (Matt, 2026-12-27:
+  leave them; those rooms are rebuilt after the wall).
 - **Act 2's first two rooms never ask for the sword.** One beat each: a switch
   across a moat hit from a moving ferry, or a vent opened by a sword in a
   valve.
