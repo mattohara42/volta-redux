@@ -301,3 +301,17 @@ func _step(state: SwordFlight.State, facts: Dictionary = {}) -> SwordFlight.Stat
 		facts.get("recalled", false),
 		facts.get("yanked", false)
 	)
+
+
+## An empty-handed throw sends home the oldest sword a recall would move
+## (`SwordTally.oldest_to_call`). This keeps that list and the machine's own
+## table from drifting apart.
+func test_answers_recall_matches_the_machine() -> void:
+	for state: SwordFlight.State in SwordFlight.State.values():
+		var next := SwordFlight.next_state(
+			state, false, false, false, false, SwordFlight.Contact.NONE, false, false, true
+		)
+		check_eq(
+			SwordFlight.answers_recall(state), next == SwordFlight.State.RECALLING,
+			"%s answers a recall" % SwordFlight.state_name(state)
+		)

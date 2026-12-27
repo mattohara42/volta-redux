@@ -46,3 +46,14 @@ func test_gems_sit_centred_above_the_row() -> void:
 	var first := HudLayout.gem_centre(0, 1, width)
 	check(absf(first.x - width * 0.5) <= 1.0, "one gem, over the middle")
 	check(first.y + HudLayout.GEM_SIZE.y * 0.5 <= 0.0, "above the row, not over it")
+
+
+## The counter shows on a change, stays a moment, then fades away (Matt,
+## 2026-12-27: always on was too distracting).
+func test_the_counter_shows_on_a_change_then_fades() -> void:
+	check_eq(HudLayout.shown(0.0, 1.0, 0.5), 1.0, "whole the moment the tally changes")
+	check_eq(HudLayout.shown(1.0, 1.0, 0.5), 1.0, "still whole at the end of its moment")
+	check(is_equal_approx(HudLayout.shown(1.25, 1.0, 0.5), 0.5), "half gone halfway through the fade")
+	check_eq(HudLayout.shown(1.5, 1.0, 0.5), 0.0, "gone once the fade is over")
+	check_eq(HudLayout.shown(60.0, 1.0, 0.5), 0.0, "and stays gone until the next change")
+	check_eq(HudLayout.shown(2.0, 1.0, 0.0), 0.0, "no fade: it simply goes")

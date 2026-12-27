@@ -28,27 +28,11 @@ static func is_ending(index: int, count: int) -> bool:
 	return index == count - 1
 
 
-## What you arrive in the next room holding. Only what is in your hand comes
-## with you: a sword left embedded or lying in the last room stays there.
+## What the save and the play log record you leaving a room holding. It no
+## longer decides what you arrive with: the set is never lost, so every room
+## starts you with all of it (`Player`, `SwordTally`).
 static func carried(held: int, max_swords: int) -> int:
 	return clampi(held, 0, max_swords)
-
-
-## What you hold after a chest. It fills your hand to `fill` and never takes
-## any away, so a chest is never a reason not to open it. Swords of yours still
-## out in the room do not count against it (Matt, 2026-10-06: counting them
-## made a chest give nothing, which read as broken). Recall still caps at
-## `max_swords`.
-static func chest_top_up(held: int, fill: int, max_swords: int) -> int:
-	return maxi(held, mini(fill, max_swords))
-
-
-## What you hold after a brazier. It makes up swords you no longer own (burnt
-## by current, or left behind in the last level) to `fill`, and unlike a chest
-## it counts the `out` ones, which a recall brings back: so nobody is ever
-## stranded without a sword, and nobody farms spare ledges off a brazier.
-static func brazier_top_up(held: int, out: int, fill: int, max_swords: int) -> int:
-	return maxi(held, mini(fill, max_swords) - out)
 
 
 ## What the end card says about the run: how many times Lothar died and how

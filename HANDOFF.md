@@ -8,8 +8,8 @@
 |---|---|
 | **State** | blocked on Matt |
 | **Updated** | 2026-12-27 |
-| **Last change** | A baseline run of the seven numbers-only audits on the build before #232 (`audits/2026-12-27-baseline.md`). Docs only. Before it: the sword counter and the ward's flames moved onto the hero, one row over his head (`GAMEPLAY.md` rule 9, `HudLayout`). |
-| **Blocked on Matt** | Play the sword counter on the hero: readable mid-fight, too busy over his head? Play the wall again: is it a challenge, is the dark right, is one touch enough mercy, how the slash feels, and whether a slash should stagger scorpions. Then *Blocked on Matt* below. Also fill `BRIEF.md`'s pillars, USP and session length. |
+| **Last change** | Swords are never lost: a set of three, at most three out, and an empty-handed throw sends the oldest home (`SPEC.md`, *The set*; `SwordTally`). The counter over his head shows on a change, then fades. Chests give nothing for now. Draft PR, not merged. |
+| **Blocked on Matt** | Play the new sword rules on the wall (try four throws into the hoarding's beams, then the inner gate) and say if the fading counter reads. Pick what each chest holds, and what the two found swords become (list in the PR). Merge the PR. Then the wall notes below, and `BRIEF.md`'s pillars, USP and session length. |
 | **Next** | His notes, then the guardroom's windows and set pieces through the rest of the wall; then N4. |
 | **Links** | [Design review](https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3), [look review](https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). No live site: it is a native app. |
 

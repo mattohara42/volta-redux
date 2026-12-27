@@ -402,8 +402,10 @@ Matt and the kids played the whole game. It was fun, and short and linear.
    can be reviewed in a PR and checked by a test.
 4. **Act 1 is rebuilt first and played (G2)** before Acts 2 to 4 grow.
 5. **Chests fill your hand to three**, ignoring swords left out in the level.
+   Superseded 2026-12-27: chests give nothing for now (`SPEC.md`, *The set*).
 6. **Three swords, cap five, unchanged.** Bigger fights are paid for by
    placement: chests where fights are, hidden swords, fights built on catching.
+   Superseded 2026-12-27: three swords, never lost, at most three out.
 7. **The caged dragon is seen whole in Act 1**, behind bars in a quiet stretch
    of its own, away from any puzzle. A shape and two eyes in the dark read to
    every player as a block, which answers *Left to work out at M10*.

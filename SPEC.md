@@ -75,7 +75,8 @@ and the level geometry to serve it. Concretely, the sword does five things:
    drops where it struck. **A sword is never lost to a kill** (Matt,
    2026-12-22, after reaching the wall's last door with none and nothing to
    recall: "there should always be a way to get more swords or to not lose
-   them"). **On the way home it cuts**: a returning or recalled sword kills what it
+   them"), and since 2026-12-27 no sword is ever lost at all (*The set*,
+   below). **On the way home it cuts**: a returning or recalled sword kills what it
    passes through and keeps coming (S1, Matt, 2026-12-16). A sword
    that falls into lava is out of reach but not gone: recall it.
    **Stone and armour knock a sword down** rather than break it: it clangs off,
@@ -108,10 +109,12 @@ and the level geometry to serve it. Concretely, the sword does five things:
    **A sword carrying current is live metal** too: a rung thrown into live
    copper kills whoever steps on it. **A barrier** (Matt, 2026-10-04) is a live
    field fed from a source. It kills the hero, and any sword whose path crosses
-   it while it is live is destroyed, recalled ones included: the one exception
-   to "a recall cannot fail". Recall calls every sword at once, so a barrier
-   held open by a sword would always cost that sword; barriers are therefore
-   always on, and the decision is where you stand when you recall.
+   it while it is live burns up there, recalled ones included: the one exception
+   to "a recall cannot fail". The burnt sword comes back to your hand, since
+   none is ever lost (2026-12-27), so what a barrier costs is the sword's
+   place in the world, not the sword. Recall calls every sword at once;
+   barriers are therefore always on, and the decision is where you stand
+   when you recall.
 
 **The slash is how you fight; the throw is for what the slash cannot do**
 (Matt, 2026-12-22, after playing the wall: "more slashing going on and less
@@ -121,7 +124,7 @@ met with the slash. The throw opens gates, makes ledges, and reaches what the
 slash cannot: armour from behind, a bat over a gap, an enemy on another floor.
 
 **The slash** (Matt, 2026-10-25, built after G2). The hero carries
-the throwing swords (three, cap five) and one more that never leaves his
+the throwing swords (three, never lost) and one more that never leaves his
 hand. He slashes with that one, so the slash is always there, even with
 every throwing sword spent, and it costs nothing. It is its own button (K,
 gamepad B), so the throw and its hold-to-recall are untouched. **It cannot
@@ -129,20 +132,28 @@ hurt the bosses** (Matt, 2026-10-25), and **armour turns it** as it bounces
 a throw: a scorpion is cut only from behind or above. Its reach
 and recovery are dials in `config/sword.tres`, Matt's to judge by playing.
 
-**The sword count is the difficulty dial and it is small.** Start with three,
-cap at five. Ten was too many to make any single throw matter.
+**The sword count is the difficulty dial and it is small.** Three. Ten was too
+many to make any single throw matter.
 
-**Swords carry between levels, and levels resupply** (Matt, 2026-10-03,
-reworded 2026-10-06). You walk into the next level with what is in your hand; a
-sword left embedded behind you stays there. **A chest tops up what is in your
-hand to three**, ignoring any swords of yours still out in the level, and keeps
-refilling while you stand in it (Matt, 2026-10-06: the old rule counted swords
-left in a wall as owned, and to a player that read as a broken chest). Chests
-are placed where a fight or a puzzle needs them, not one per room; later levels
-also hide swords off the main route or offer a mechanism that gives more.
-Recall still caps you at five. **A brazier makes up swords you no longer own**
-to three, burnt by current or left in the last level, and counts the ones
-still out, so it is never a way round a puzzle (Matt, 2026-12-22).
+**The set: three swords, never lost** (Matt, 2026-12-27, after a chest gave
+nothing while the counter showed four slots: "maybe we just get rid of
+'losing' swords completely"). A sword is in your hand or out in the world:
+flying, stuck, lying, or out of reach in lava. Your hand is always the set
+less the ones out, so there is nothing to keep count of. **At most three are
+out at once**: throw with an empty hand and the oldest sword out flies home
+as the new one goes. The empty-handed throw goes on the release of the
+button, so a hold is still a pure recall. A sword still in the air cannot be
+called, so if all three are flying the throw waits. A sword burnt by current
+comes back to the hand. You walk into the next level with the whole set; a
+sword left behind is waiting in your hand. A room may hand out fewer for its
+puzzle. **Chests give nothing for now**, and a sword found lying in a level
+adds nothing to a full set: what each should hold instead is Matt's to pick.
+The puzzles still work, because a switch, a ledge or a foothold still needs a
+sword left in place, and that sword is one of your three.
+
+This replaced *Swords carry between levels, and levels resupply* (2026-10-03
+to 2026-12-22): a chest topped your hand up to three, a brazier made up lost
+swords, recall capped you at five, and found swords raised the count.
 
 **A level is one large scene, and you can always walk back to its start**
 (Matt, 2026-10-06). Five to ten floors tall and many screens wide, with braziers
@@ -158,7 +169,7 @@ this for every level. Only a level's exit is one way.
 | Committed, unsteerable jumps | Coyote time, jump buffering, variable height, real air control | The single most-cited complaint, and it is a solved problem |
 | Insta-death everywhere, few lives | **The room kills outright, an enemy breaks your ward first; instant respawn** | The lethality is the good part. The punishment was the bad part. One touch from anything made fights stilted (Matt, 2026-12-22) |
 | Puzzles are fixed sequences to memorise | Puzzles are **uses of the sword** | A puzzle you solve by understanding a verb replays well. A sequence you memorise does not |
-| Ten swords | Three, cap five | Scarcity is what makes the catch matter |
+| Ten swords | Three, never lost (2026-12-27) | Scarcity is what makes the catch matter |
 | Somersault as decoration | Somersault as **a state with different physics** | See `ANIMATION.md`. A move that looks different should behave differently |
 | Avian ally appears in the last scene | A **caged dragon**, in view from Act 1 and freed with current | The ending lands if you have been walking past it for an hour, and freeing it uses the verb Volta's domain is built on |
 

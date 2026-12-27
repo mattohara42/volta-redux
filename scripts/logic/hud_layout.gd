@@ -78,3 +78,14 @@ static func gem_centre(i: int, gems: int, width: float) -> Vector2:
 	var span := GEM_SIZE.x + GEM_SPACING * float(maxi(gems - 1, 0))
 	var left := roundf((width - span) * 0.5)
 	return Vector2(left + GEM_SIZE.x * 0.5 + GEM_SPACING * float(i), -GEM_GAP - GEM_SIZE.y * 0.5)
+
+
+## How visible the counter is, 0 to 1, `since` real seconds after its tally
+## last changed: whole for `hold` seconds, then fading to nothing over
+## `fade` (Matt, 2026-12-27: always on was too distracting).
+static func shown(since: float, hold: float, fade: float) -> float:
+	if since <= hold:
+		return 1.0
+	if fade <= 0.0:
+		return 0.0
+	return clampf(1.0 - (since - hold) / fade, 0.0, 1.0)

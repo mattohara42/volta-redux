@@ -42,6 +42,10 @@ var state: SwordFlight.State = SwordFlight.State.FLYING
 ## (`GridRoom`), since a found sword does not survive a death (Matt,
 ## 2026-10-08).
 var placed := false
+## Sent home by a throw made with an empty hand (`Player._throw`): the new
+## sword took its place in the set, so this one only flies back to him and is
+## not counted as out on the way.
+var replaced := false
 
 var _thrower: Node2D
 var _velocity := Vector2.ZERO
@@ -154,6 +158,13 @@ func yank(toward_x: float, speed: float) -> void:
 ## let the machine sort it out. One nobody has found yet is not his to call.
 func recall() -> void:
 	_recalled = not placed
+
+
+## Called home to make room for a new throw (`SwordTally.oldest_to_call`):
+## a recall of this one sword, which no longer counts as out.
+func replace() -> void:
+	replaced = true
+	recall()
 
 
 ## Laid on the floor at `at` for `finder` to walk over and pick up, as a

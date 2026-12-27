@@ -84,8 +84,10 @@ step*. After a playtest, `python3 tools/play_log.py` sums up the log.
 
 ## Design decisions already made (don't relitigate)
 
-- **Three swords, cap five.** Ten was the original's number and it is why no
-  single throw mattered there.
+- **Three swords, never lost** (Matt, 2026-12-27; it was "three, cap five").
+  At most three are out in the world: an empty-handed throw sends the oldest
+  home. Ten was the original's number and it is why no single throw mattered
+  there.
 - **The sword returns to where you are now**, not to where you threw from. This
   is what makes moving during a throw a decision.
 - **Lava, spikes and live metal kill outright. An enemy breaks your ward first**

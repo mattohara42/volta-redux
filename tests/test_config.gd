@@ -129,19 +129,18 @@ func test_the_sword_numbers_hold_together() -> void:
 	check(sword.throw_cooldown > 0.0, "a held button is not an automatic weapon")
 
 
-## SPEC.md: three swords, cap five. Ten was the original's number and it is why
-## no single throw mattered there.
+## SPEC.md: three swords, never lost (Matt, 2026-12-27). Ten was the
+## original's number and it is why no single throw mattered there.
 func test_the_sword_count_is_the_difficulty_dial_and_it_is_small() -> void:
 	var sword: SwordConfig = load(SWORD)
-	check(sword.starting_swords >= 1, "you start with something to throw")
+	check_eq(sword.starting_swords, 3, "the set is three")
 	check(
 		sword.starting_swords <= sword.max_swords,
-		"you do not start over the cap"
+		"the save can record the whole set"
 	)
-	check(sword.max_swords <= 5, "cap five, per SPEC.md")
 	check(
-		sword.chest_fill >= 1 and sword.chest_fill <= sword.max_swords,
-		"a chest gives something and never past the cap"
+		sword.counter_show_seconds > 0.0 and sword.counter_fade_seconds > 0.0,
+		"the counter shows on a change and then fades"
 	)
 
 
