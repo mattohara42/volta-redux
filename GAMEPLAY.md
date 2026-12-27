@@ -1,8 +1,9 @@
-# GAMEPLAY.md: how the game should feel to play
+# GAMEPLAY.md: the rules of play
 
-Nine rules for how Volta Redux treats the player. Matt agreed them on
-2026-12-27. They are checks for a playtest and a review, so most carry a
-number. Any number here is a target that belongs in `config/`, never in a
+The small rulebook: how the hero moves between states, how you lose and
+win, how the screens connect, and nine rules for how the game treats the
+player. Matt agreed the nine on 2026-12-27. They are checks for a playtest
+and a review, so most carry a number. Any number here is a target that belongs in `config/`, never in a
 script (`CLAUDE.md`, *Architecture rules*).
 
 `SPEC.md` is still the source of truth. Where a rule here and the spec
@@ -11,6 +12,40 @@ disagree, the spec wins until Matt rules, and the disagreement goes under
 build in line with a rule is its own piece of work, on a milestone or in
 `BACKLOG.md`.
 
+## States of the hero
+
+The hero is always in one of these (`Locomotion.State` in
+`scripts/logic/locomotion.gd`): idle, run, jump, fall, land, throw, catch,
+climb, climb still, somersault, dive, dive land, and die. Dying beats every
+other state. Catch beats throw, and both beat being in the air. A jump that
+starts moving is a somersault, and a long fall is a dive.
+
+Around a death there are three phases (`DeathClock`): dying (0.25 s),
+recovering at the brazier with controls dead (0.15 s), then yours again.
+
+## Losing and winning
+
+- **No lives and no game over.** A death puts you at the last lit brazier
+  with your swords restored, in under a second (`config/death.tres`).
+  Enemies killed since that brazier come back.
+- **Lava, spikes and live metal kill outright.** An enemy breaks the ward
+  first: one touch by default (`ward_hits`), up to three with live coals
+  (`ward_most`). After a hit, nothing can hit you for 1 s.
+- **Swords:** three to start, five at most. One in hand can be thrown.
+  One out can come back.
+- **You win** when Volta falls: current frees the dragon's chains, the
+  dragon finishes him, and you ride it out. Then the end card shows the
+  run's deaths and time.
+
+## How the screens connect
+
+Launch, then the save's room (or the forest for a new game) with the
+opening card over it, live from the first frame. Then room to room through
+exits, an act card between acts, and the ending flight, end card and a new
+game after Act 4. Escape or Start opens the pause menu over any room: go
+on, restart the room, volume, lightning brightness, new game (asks twice),
+and quit. There is no title screen and no level select.
+
 ## The rules
 
 1. **Teach through the level.** No text tutorials. The first 60 seconds
@@ -18,10 +53,11 @@ build in line with a rule is its own piece of work, on a milestone or in
    seconds, not lives.
 2. **Forgiving jumps.** 100 ms of coyote time and a 120 ms jump buffer,
    both as dials.
-3. **Heavy hits.** A 40 ms freeze on heavy hits, plus a decaying screen
-   shake scaled to damage, with an off switch.
-4. **Fair enemies.** Every attack gets a 0.4 to 0.6 s warning, with a
-   wind-up, a colour flash and a sound.
+3. **Heavy hits.** A 40 ms freeze on heavy hits and 60 ms on a kill, plus
+   a decaying screen shake scaled to damage, with an off switch.
+4. **Fair enemies.** Every regular enemy attack gets a 0.4 to 0.6 s
+   warning, with a wind-up, a colour flash and a sound. Bosses may warn
+   longer.
 5. **Readable rooms.** Backgrounds sit darker and quieter than anything you
    can touch, and lines in the scenery lead toward the exit. This folds
    into N5 (`BUILD_PLAN.md`).
@@ -45,16 +81,17 @@ build in line with a rule is its own piece of work, on a milestone or in
 2. **Forgiving jumps: met.** `config/movement.tres` already has
    `coyote_time = 0.1` and `jump_buffer_time = 0.12`, and so does
    `movement_strong.tres`.
-3. **Heavy hits: partly met.** Hitstop exists (`HitStop`), but a kill holds
-   for 60 ms (`hit_stop_kill = 0.06` in `config/sword.tres`), not 40.
-   Shake exists (`Shake`) and decays, but its size is fixed per event
+3. **Heavy hits: partly met.** Hitstop exists (`HitStop`), and a kill
+   holds for 60 ms (`hit_stop_kill = 0.06` in `config/sword.tres`). Every
+   sword hit on an enemy is a kill today, so the 40 ms freeze has no user
+   yet. Shake exists (`Shake`) and decays, but its size is fixed per event
    (2 px on a kill, 1 px on an embed), because nothing takes damage in
    amounts. There is no off switch for shake yet. The pause menu has one
    for the storm's flashes, which is the natural home for it.
-4. **Fair enemies: needs an audit.** Enemies have tells, but two boss
-   warnings sit above the band: the generator at 0.8 s and Volta at 0.7 s
-   (`config/enemies.tres`). Whether every attack has all three of wind-up,
-   flash and sound is not yet checked.
+4. **Fair enemies: needs an audit.** Enemies have tells. The two bosses
+   warn longer, as the rule allows: the generator at 0.8 s and Volta at
+   0.7 s (`config/enemies.tres`). Whether every attack has all three of
+   wind-up, flash and sound is not yet checked.
 5. **Readable rooms: with N5.** N5's proposed rules already say soft means
    far and the route is the brightest band on every screen. This rule
    adds leading lines toward the exit. N5 still waits on Matt's
@@ -74,9 +111,8 @@ build in line with a rule is its own piece of work, on a milestone or in
 
 ## Open for Matt
 
-- **Rule 3's freeze:** keep the current 60 ms kill hitstop, or move it to
-  40 ms? And what counts as a heavy hit when every hit is a kill?
-- **Rule 4's band:** should the generator (0.8 s) and Volta (0.7 s) come
-  down into 0.4 to 0.6 s, or are bosses an exception?
+- **Rule 3 and rule 4 were written to match the build** (2026-12-27, on
+  Matt's "widen"): 60 ms on a kill, and bosses allowed a longer warning.
+  Either can still change.
 - **Rule 9:** keep the sword counter top right, move it onto the hero, or
   do both (on the hero while swords are out, top right always)?

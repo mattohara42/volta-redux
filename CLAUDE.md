@@ -6,9 +6,13 @@ decision, and its section *The sword is the game* is the one thing the whole
 project hangs off. `BUILD_PLAN.md` defines milestone order, M0 to M16 in four
 phases. `HANDOFF.md` is the state snapshot and is the first thing to read at the
 start of a session.
-`GAMEPLAY.md` holds Matt's nine rules for how the game treats the player
-(jump forgiveness, hit feel, warnings, nudges); read it before changing
-anything a player feels.
+**The rest of the docs**, each short enough to read in five minutes:
+`BRIEF.md` (the one page: premise, core loop, non-goals), `GAMEPLAY.md`
+(states, win and loss, screen flow, and Matt's nine rules of play; read it
+before changing anything a player feels), `ART_DIRECTION.md` (the look and
+UI motion), `TONE.md` (how the words sound), `LORE.md` (the story, Matt's
+lines only), `ASSETS.md` (what exists, by folder), `BACKLOG.md` (ideas not
+now) and `AUDITS.md` (numbers-only checks of the build).
 
 This is a second attempt, in the same repo as the first. **The first was a
 faithful Phaser 3 remake and it stalled one board into seven**, because the 1984

@@ -8,8 +8,8 @@
 |---|---|
 | **State** | blocked on Matt |
 | **Updated** | 2026-12-27 |
-| **Last change** | `GAMEPLAY.md`: Matt's nine gameplay rules, with where the build stands on each. Doc only, no code. Before it: fire on the wall. |
-| **Blocked on Matt** | Play the wall again: is it a challenge, is the dark right, is one touch enough mercy, how the slash feels, and whether a slash should stagger scorpions. Then *Blocked on Matt* below. Also merge the `GAMEPLAY.md` PR and rule on its three open calls (hitstop 60 vs 40 ms, boss warnings over 0.6 s, sword counter on the hero). |
+| **Last change** | A small docs set: `BRIEF.md`, `GAMEPLAY.md` (rules of play), `TONE.md`, `LORE.md`, `ASSETS.md`, `AUDITS.md`, UI motion in `ART_DIRECTION.md`. Docs only, no code. Before it: fire on the wall. |
+| **Blocked on Matt** | Play the wall again: is it a challenge, is the dark right, is one touch enough mercy, how the slash feels, and whether a slash should stagger scorpions. Then *Blocked on Matt* below. Also fill `BRIEF.md`'s pillars, USP and session length, and say where the sword counter goes (`GAMEPLAY.md`, rule 9). |
 | **Next** | His notes, then the guardroom's windows and set pieces through the rest of the wall; then N4. |
 | **Links** | [Design review](https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3), [look review](https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). No live site: it is a native app. |
 
