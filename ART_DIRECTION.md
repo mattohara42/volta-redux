@@ -183,6 +183,25 @@ player reads (a tally) is set as a sentence. Under the letters is a shadow one
 font pixel down and right in a coloured dark. The debug panel keeps Godot's
 font, because it is an instrument.
 
+## UI motion
+
+As built on 2026-12-27, not yet a rule. `AUDITS.md` 5 measures it.
+
+- **The opening card** fades in place over the live room. It holds 4 s if
+  nobody moves, goes over 1.2 s, and goes at once on the first input
+  (`scripts/opening_card.gd`).
+- **The act card** pauses the room, fades its words in over
+  0.45 s (`card_cover_seconds`, `config/atmosphere.tres`), and holds 2.5 s
+  (`complete_card_seconds`). After the last act the end card waits for a
+  press.
+- **A death line** flies in over 0.2 s, settles over 0.15 s, stays 2.2 s,
+  and grows as it fades over its last 0.45 s, while you are already
+  running (`config/death.tres`).
+- **The pause menu** appears and goes at once, with no motion.
+
+`GAMEPLAY.md` rule 5 (readable rooms) belongs with *Contrast is a gameplay
+system* above and with N5 in `BUILD_PLAN.md`.
+
 ## What this direction forbids
 
 - Pure black and pure white, anywhere, including UI text and particle cores.

@@ -168,3 +168,6 @@ needed rather than optional, because the content is about to exist.
 - **A speedrun timer and ghost.** Post-ship (`LEVELS.md` decision 10).
 - **Volta's dialogue.** Very good or very bad, no middle.
 - **Desktop builds signed and on itch.io**, beyond M16's web export.
+- **A pity timer for random rewards** (`GAMEPLAY.md`, rule 8). Nothing in
+  the game pays out at random yet, so the rule waits for the first thing
+  that does.
