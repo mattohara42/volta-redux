@@ -1,0 +1,2378 @@
+[
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_120_782.png",
+  "class": "SwordChest",
+  "name": "@Area2D@179",
+  "pixels": 2252,
+  "centre": [
+   272,
+   528
+  ],
+  "L_thing": 28.2,
+  "L_behind": 5.3,
+  "dL": 22.9,
+  "rgb_thing": [
+   115,
+   44,
+   0
+  ],
+  "rgb_behind": [
+   16,
+   17,
+   25
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_120_782.png",
+  "class": "Brazier",
+  "name": "@Area2D@170",
+  "pixels": 1378,
+  "centre": [
+   80,
+   528
+  ],
+  "L_thing": 40.0,
+  "L_behind": 1.3,
+  "dL": 38.7,
+  "rgb_thing": [
+   122,
+   88,
+   35
+  ],
+  "rgb_behind": [
+   5,
+   4,
+   12
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_120_782.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 2018,
+  "centre": [
+   240,
+   492
+  ],
+  "L_thing": 9.0,
+  "L_behind": 33.5,
+  "dL": 24.4,
+  "rgb_thing": [
+   41,
+   19,
+   29
+  ],
+  "rgb_behind": [
+   75,
+   78,
+   94
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_728_782.png",
+  "class": "Brazier",
+  "name": "@Area2D@172",
+  "pixels": 1374,
+  "centre": [
+   1056,
+   528
+  ],
+  "L_thing": 40.0,
+  "L_behind": 4.4,
+  "dL": 35.5,
+  "rgb_thing": [
+   122,
+   88,
+   35
+  ],
+  "rgb_behind": [
+   13,
+   15,
+   23
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_728_782.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 2182,
+  "centre": [
+   640,
+   492
+  ],
+  "L_thing": 15.3,
+  "L_behind": 27.4,
+  "dL": 12.1,
+  "rgb_thing": [
+   65,
+   29,
+   34
+  ],
+  "rgb_behind": [
+   27,
+   62,
+   91
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_728_782.png",
+  "class": "Scorpion",
+  "name": "@Area2D@186",
+  "pixels": 2215,
+  "centre": [
+   736,
+   494
+  ],
+  "L_thing": 12.9,
+  "L_behind": 19.8,
+  "dL": 6.9,
+  "rgb_thing": [
+   63,
+   22,
+   22
+  ],
+  "rgb_behind": [
+   41,
+   48,
+   76
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_1080_544.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 1650,
+  "centre": [
+   640,
+   440
+  ],
+  "L_thing": 27.0,
+  "L_behind": 1.6,
+  "dL": 25.4,
+  "rgb_thing": [
+   86,
+   51,
+   50
+  ],
+  "rgb_behind": [
+   7,
+   5,
+   12
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_1080_544.png",
+  "class": "FallingPlatform",
+  "name": "@AnimatableBody2D@140",
+  "pixels": 2974,
+  "centre": [
+   848,
+   492
+  ],
+  "L_thing": 24.9,
+  "L_behind": 16.1,
+  "dL": 8.8,
+  "rgb_thing": [
+   78,
+   55,
+   43
+  ],
+  "rgb_behind": [
+   33,
+   39,
+   61
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_1080_544.png",
+  "class": "Bat",
+  "name": "@Area2D@210",
+  "pixels": 2428,
+  "centre": [
+   1042,
+   318
+  ],
+  "L_thing": 17.2,
+  "L_behind": 2.1,
+  "dL": 15.1,
+  "rgb_thing": [
+   73,
+   28,
+   22
+  ],
+  "rgb_behind": [
+   7,
+   7,
+   16
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_1592_672.png",
+  "class": "Brazier",
+  "name": "@Area2D@166",
+  "pixels": 33954,
+  "centre": [
+   640,
+   476
+  ],
+  "L_thing": 26.0,
+  "L_behind": 14.5,
+  "dL": 11.5,
+  "rgb_thing": [
+   81,
+   53,
+   58
+  ],
+  "rgb_behind": [
+   49,
+   27,
+   54
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_1592_672.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 3980,
+  "centre": [
+   640,
+   440
+  ],
+  "L_thing": 39.0,
+  "L_behind": 49.2,
+  "dL": 10.1,
+  "rgb_thing": [
+   128,
+   77,
+   63
+  ],
+  "rgb_behind": [
+   124,
+   113,
+   55
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_1592_672.png",
+  "class": "FallingPlatform",
+  "name": "@AnimatableBody2D@152",
+  "pixels": 3705,
+  "centre": [
+   1088,
+   396
+  ],
+  "L_thing": 24.9,
+  "L_behind": 14.1,
+  "dL": 10.8,
+  "rgb_thing": [
+   78,
+   55,
+   43
+  ],
+  "rgb_behind": [
+   29,
+   35,
+   55
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_1592_672.png",
+  "class": "Bat",
+  "name": "@Area2D@210",
+  "pixels": 2220,
+  "centre": [
+   160,
+   38
+  ],
+  "L_thing": 17.2,
+  "L_behind": 3.4,
+  "dL": 13.8,
+  "rgb_thing": [
+   73,
+   28,
+   22
+  ],
+  "rgb_behind": [
+   10,
+   12,
+   20
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_1820_624.png",
+  "class": "Brazier",
+  "name": "@Area2D@166",
+  "pixels": 33100,
+  "centre": [
+   184,
+   285
+  ],
+  "L_thing": 24.0,
+  "L_behind": 13.0,
+  "dL": 11.1,
+  "rgb_thing": [
+   75,
+   49,
+   57
+  ],
+  "rgb_behind": [
+   43,
+   25,
+   52
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_1820_624.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 2052,
+  "centre": [
+   640,
+   249
+  ],
+  "L_thing": 1.5,
+  "L_behind": 23.3,
+  "dL": 21.7,
+  "rgb_thing": [
+   17,
+   2,
+   2
+  ],
+  "rgb_behind": [
+   48,
+   56,
+   68
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_1820_624.png",
+  "class": "FallingPlatform",
+  "name": "@AnimatableBody2D@148",
+  "pixels": 2992,
+  "centre": [
+   1160,
+   141
+  ],
+  "L_thing": 24.9,
+  "L_behind": 4.8,
+  "dL": 20.1,
+  "rgb_thing": [
+   78,
+   55,
+   43
+  ],
+  "rgb_behind": [
+   13,
+   16,
+   25
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_1820_624.png",
+  "class": "FallingPlatform",
+  "name": "@AnimatableBody2D@152",
+  "pixels": 4052,
+  "centre": [
+   632,
+   205
+  ],
+  "L_thing": 28.8,
+  "L_behind": 19.0,
+  "dL": 9.8,
+  "rgb_thing": [
+   91,
+   64,
+   45
+  ],
+  "rgb_behind": [
+   40,
+   44,
+   61
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_2650_192.png",
+  "class": "SwordChest",
+  "name": "@Area2D@175",
+  "pixels": 2802,
+  "centre": [
+   348,
+   384
+  ],
+  "L_thing": 19.9,
+  "L_behind": 16.0,
+  "dL": 3.9,
+  "rgb_thing": [
+   87,
+   31,
+   0
+  ],
+  "rgb_behind": [
+   33,
+   39,
+   59
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_2650_192.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 1726,
+  "centre": [
+   640,
+   348
+  ],
+  "L_thing": 15.3,
+  "L_behind": 22.8,
+  "dL": 7.5,
+  "rgb_thing": [
+   64,
+   28,
+   32
+  ],
+  "rgb_behind": [
+   76,
+   44,
+   67
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_2650_192.png",
+  "class": "FallingPlatform",
+  "name": "@AnimatableBody2D@116",
+  "pixels": 1763,
+  "centre": [
+   28,
+   400
+  ],
+  "L_thing": 24.9,
+  "L_behind": 1.3,
+  "dL": 23.6,
+  "rgb_thing": [
+   78,
+   55,
+   43
+  ],
+  "rgb_behind": [
+   5,
+   4,
+   12
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_3300_640.png",
+  "class": "SwordChest",
+  "name": "@Area2D@177",
+  "pixels": 2633,
+  "centre": [
+   1256,
+   304
+  ],
+  "L_thing": 19.9,
+  "L_behind": 3.4,
+  "dL": 16.4,
+  "rgb_thing": [
+   87,
+   30,
+   0
+  ],
+  "rgb_behind": [
+   10,
+   12,
+   21
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_3300_640.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 2130,
+  "centre": [
+   640,
+   492
+  ],
+  "L_thing": 17.3,
+  "L_behind": 4.4,
+  "dL": 12.9,
+  "rgb_thing": [
+   66,
+   29,
+   42
+  ],
+  "rgb_behind": [
+   13,
+   15,
+   22
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_3300_640.png",
+  "class": "Scorpion",
+  "name": "@Area2D@189",
+  "pixels": 2137,
+  "centre": [
+   178,
+   494
+  ],
+  "L_thing": 11.5,
+  "L_behind": 3.4,
+  "dL": 8.1,
+  "rgb_thing": [
+   57,
+   17,
+   22
+  ],
+  "rgb_behind": [
+   10,
+   12,
+   20
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_3300_640.png",
+  "class": "Bat",
+  "name": "@Area2D@222",
+  "pixels": 2084,
+  "centre": [
+   1002,
+   171
+  ],
+  "L_thing": 18.4,
+  "L_behind": 1.3,
+  "dL": 17.1,
+  "rgb_thing": [
+   77,
+   30,
+   30
+  ],
+  "rgb_behind": [
+   5,
+   4,
+   12
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_4230_672.png",
+  "class": "Brazier",
+  "name": "@Area2D@168",
+  "pixels": 33810,
+  "centre": [
+   676,
+   476
+  ],
+  "L_thing": 29.7,
+  "L_behind": 15.6,
+  "dL": 14.1,
+  "rgb_thing": [
+   88,
+   62,
+   61
+  ],
+  "rgb_behind": [
+   47,
+   35,
+   51
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_4230_672.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 16399,
+  "centre": [
+   640,
+   440
+  ],
+  "L_thing": 39.7,
+  "L_behind": 35.8,
+  "dL": 3.9,
+  "rgb_thing": [
+   116,
+   84,
+   71
+  ],
+  "rgb_behind": [
+   100,
+   76,
+   71
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_4230_672.png",
+  "class": "Scorpion",
+  "name": "@Area2D@198",
+  "pixels": 5271,
+  "centre": [
+   490,
+   442
+  ],
+  "L_thing": 17.2,
+  "L_behind": 5.9,
+  "dL": 11.4,
+  "rgb_thing": [
+   59,
+   35,
+   38
+  ],
+  "rgb_behind": [
+   16,
+   16,
+   25
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_4704_768.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 2163,
+  "centre": [
+   640,
+   492
+  ],
+  "L_thing": 17.2,
+  "L_behind": 34.6,
+  "dL": 17.4,
+  "rgb_thing": [
+   66,
+   33,
+   42
+  ],
+  "rgb_behind": [
+   80,
+   79,
+   48
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_4704_768.png",
+  "class": "Scorpion",
+  "name": "@Area2D@201",
+  "pixels": 2164,
+  "centre": [
+   1182,
+   494
+  ],
+  "L_thing": 10.7,
+  "L_behind": 3.9,
+  "dL": 6.8,
+  "rgb_thing": [
+   54,
+   16,
+   22
+  ],
+  "rgb_behind": [
+   19,
+   9,
+   26
+  ]
+ },
+ {
+  "room": "act1_forest.tscn",
+  "file": "act1_forest_4704_768.png",
+  "class": "Bat",
+  "name": "@Area2D@228",
+  "pixels": 2122,
+  "centre": [
+   782,
+   300
+  ],
+  "L_thing": 17.2,
+  "L_behind": 2.1,
+  "dL": 15.1,
+  "rgb_thing": [
+   73,
+   28,
+   22
+  ],
+  "rgb_behind": [
+   7,
+   7,
+   16
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_300_686.png",
+  "class": "Brazier",
+  "name": "@Area2D@495",
+  "pixels": 1378,
+  "centre": [
+   272,
+   476
+  ],
+  "L_thing": 40.0,
+  "L_behind": 16.2,
+  "dL": 23.7,
+  "rgb_thing": [
+   122,
+   88,
+   35
+  ],
+  "rgb_behind": [
+   33,
+   37,
+   72
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_300_686.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 2027,
+  "centre": [
+   600,
+   440
+  ],
+  "L_thing": 9.0,
+  "L_behind": 20.1,
+  "dL": 11.1,
+  "rgb_thing": [
+   41,
+   19,
+   29
+  ],
+  "rgb_behind": [
+   44,
+   46,
+   76
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_300_686.png",
+  "class": "Bat",
+  "name": "@Area2D@806",
+  "pixels": 1372,
+  "centre": [
+   1007,
+   330
+  ],
+  "L_thing": 17.2,
+  "L_behind": 21.2,
+  "dL": 4.0,
+  "rgb_thing": [
+   73,
+   28,
+   30
+  ],
+  "rgb_behind": [
+   43,
+   49,
+   81
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_736_596.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 2194,
+  "centre": [
+   640,
+   440
+  ],
+  "L_thing": 15.3,
+  "L_behind": 27.1,
+  "dL": 11.7,
+  "rgb_thing": [
+   62,
+   28,
+   32
+  ],
+  "rgb_behind": [
+   57,
+   63,
+   87
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_736_596.png",
+  "class": "Scorpion",
+  "name": "@Area2D@610",
+  "pixels": 576,
+  "centre": [
+   832,
+   466
+  ],
+  "L_thing": 3.7,
+  "L_behind": 1.0,
+  "dL": 2.7,
+  "rgb_thing": [
+   17,
+   12,
+   19
+  ],
+  "rgb_behind": [
+   3,
+   3,
+   12
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_736_596.png",
+  "class": "Bat",
+  "name": "@Area2D@806",
+  "pixels": 1988,
+  "centre": [
+   13,
+   631
+  ],
+  "L_thing": 17.2,
+  "L_behind": 9.9,
+  "dL": 7.3,
+  "rgb_thing": [
+   73,
+   28,
+   22
+  ],
+  "rgb_behind": [
+   22,
+   26,
+   47
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_1660_596.png",
+  "class": "Brazier",
+  "name": "@Area2D@493",
+  "pixels": 1040,
+  "centre": [
+   760,
+   500
+  ],
+  "L_thing": 4.6,
+  "L_behind": 0.9,
+  "dL": 3.6,
+  "rgb_thing": [
+   20,
+   15,
+   8
+  ],
+  "rgb_behind": [
+   3,
+   3,
+   9
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_1660_596.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 1570,
+  "centre": [
+   640,
+   440
+  ],
+  "L_thing": 7.4,
+  "L_behind": 3.1,
+  "dL": 4.3,
+  "rgb_thing": [
+   32,
+   17,
+   14
+  ],
+  "rgb_behind": [
+   13,
+   10,
+   17
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_1660_596.png",
+  "class": "Scorpion",
+  "name": "@Area2D@616",
+  "pixels": 532,
+  "centre": [
+   302,
+   466
+  ],
+  "L_thing": 3.7,
+  "L_behind": 1.1,
+  "dL": 2.7,
+  "rgb_thing": [
+   17,
+   12,
+   22
+  ],
+  "rgb_behind": [
+   3,
+   3,
+   13
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_1660_596.png",
+  "class": "Bat",
+  "name": "@Area2D@809",
+  "pixels": 328,
+  "centre": [
+   1118,
+   433
+  ],
+  "L_thing": 3.7,
+  "L_behind": 1.2,
+  "dL": 2.5,
+  "rgb_thing": [
+   20,
+   11,
+   7
+  ],
+  "rgb_behind": [
+   4,
+   4,
+   14
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_1660_596.png",
+  "class": "Bat",
+  "name": "@Area2D@812",
+  "pixels": 218,
+  "centre": [
+   1266,
+   243
+  ],
+  "L_thing": 2.4,
+  "L_behind": 1.5,
+  "dL": 0.9,
+  "rgb_thing": [
+   16,
+   6,
+   5
+  ],
+  "rgb_behind": [
+   5,
+   4,
+   16
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_2124_608.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 1636,
+  "centre": [
+   640,
+   440
+  ],
+  "L_thing": 5.6,
+  "L_behind": 3.6,
+  "dL": 1.9,
+  "rgb_thing": [
+   29,
+   12,
+   12
+  ],
+  "rgb_behind": [
+   16,
+   11,
+   21
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_2124_608.png",
+  "class": "Gate",
+  "name": "@StaticBody2D@505",
+  "pixels": 816,
+  "centre": [
+   760,
+   428
+  ],
+  "L_thing": 6.4,
+  "L_behind": 0.5,
+  "dL": 5.9,
+  "rgb_thing": [
+   22,
+   15,
+   9
+  ],
+  "rgb_behind": [
+   2,
+   1,
+   10
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_2124_608.png",
+  "class": "SwordSwitch",
+  "name": "@Area2D@519",
+  "pixels": 974,
+  "centre": [
+   920,
+   444
+  ],
+  "L_thing": 10.8,
+  "L_behind": 1.2,
+  "dL": 9.6,
+  "rgb_thing": [
+   41,
+   26,
+   9
+  ],
+  "rgb_behind": [
+   6,
+   3,
+   12
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_2124_608.png",
+  "class": "Bat",
+  "name": "@Area2D@809",
+  "pixels": 286,
+  "centre": [
+   375,
+   404
+  ],
+  "L_thing": 3.6,
+  "L_behind": 1.3,
+  "dL": 2.4,
+  "rgb_thing": [
+   20,
+   11,
+   7
+  ],
+  "rgb_behind": [
+   4,
+   4,
+   15
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_2124_608.png",
+  "class": "Bat",
+  "name": "@Area2D@812",
+  "pixels": 631,
+  "centre": [
+   451,
+   165
+  ],
+  "L_thing": 3.5,
+  "L_behind": 1.3,
+  "dL": 2.1,
+  "rgb_thing": [
+   22,
+   9,
+   7
+  ],
+  "rgb_behind": [
+   4,
+   4,
+   13
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_2124_608.png",
+  "class": "Bat",
+  "name": "@Area2D@815",
+  "pixels": 371,
+  "centre": [
+   293,
+   31
+  ],
+  "L_thing": 3.6,
+  "L_behind": 1.3,
+  "dL": 2.3,
+  "rgb_thing": [
+   20,
+   11,
+   7
+  ],
+  "rgb_behind": [
+   4,
+   4,
+   14
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_2326_320.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 2269,
+  "centre": [
+   640,
+   440
+  ],
+  "L_thing": 15.4,
+  "L_behind": 12.7,
+  "dL": 2.7,
+  "rgb_thing": [
+   66,
+   29,
+   32
+  ],
+  "rgb_behind": [
+   28,
+   32,
+   76
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_2326_320.png",
+  "class": "FallingPlatform",
+  "name": "@AnimatableBody2D@576",
+  "pixels": 3590,
+  "centre": [
+   884,
+   300
+  ],
+  "L_thing": 26.9,
+  "L_behind": 18.3,
+  "dL": 8.6,
+  "rgb_thing": [
+   65,
+   57,
+   105
+  ],
+  "rgb_behind": [
+   41,
+   40,
+   80
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_2700_320.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 2244,
+  "centre": [
+   640,
+   440
+  ],
+  "L_thing": 17.0,
+  "L_behind": 15.8,
+  "dL": 1.2,
+  "rgb_thing": [
+   66,
+   29,
+   42
+  ],
+  "rgb_behind": [
+   38,
+   36,
+   69
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_2700_320.png",
+  "class": "Gate",
+  "name": "@StaticBody2D@507",
+  "pixels": 1660,
+  "centre": [
+   1064,
+   620
+  ],
+  "L_thing": 4.8,
+  "L_behind": 0.5,
+  "dL": 4.4,
+  "rgb_thing": [
+   18,
+   11,
+   10
+  ],
+  "rgb_behind": [
+   2,
+   1,
+   7
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_2700_320.png",
+  "class": "SwordSwitch",
+  "name": "@Area2D@523",
+  "pixels": 1788,
+  "centre": [
+   920,
+   444
+  ],
+  "L_thing": 21.9,
+  "L_behind": 11.8,
+  "dL": 10.1,
+  "rgb_thing": [
+   71,
+   47,
+   36
+  ],
+  "rgb_behind": [
+   27,
+   30,
+   49
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_2700_320.png",
+  "class": "FallingPlatform",
+  "name": "@AnimatableBody2D@576",
+  "pixels": 3593,
+  "centre": [
+   136,
+   300
+  ],
+  "L_thing": 26.9,
+  "L_behind": 18.3,
+  "dL": 8.6,
+  "rgb_thing": [
+   65,
+   57,
+   105
+  ],
+  "rgb_behind": [
+   41,
+   40,
+   80
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_3232_416.png",
+  "class": "SwordChest",
+  "name": "@Area2D@498",
+  "pixels": 2806,
+  "centre": [
+   1008,
+   476
+  ],
+  "L_thing": 19.7,
+  "L_behind": 19.4,
+  "dL": 0.3,
+  "rgb_thing": [
+   87,
+   30,
+   0
+  ],
+  "rgb_behind": [
+   43,
+   42,
+   81
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_3232_416.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 2002,
+  "centre": [
+   640,
+   440
+  ],
+  "L_thing": 13.7,
+  "L_behind": 16.3,
+  "dL": 2.6,
+  "rgb_thing": [
+   57,
+   19,
+   27
+  ],
+  "rgb_behind": [
+   38,
+   37,
+   69
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_3232_416.png",
+  "class": "FallingPlatform",
+  "name": "@AnimatableBody2D@580",
+  "pixels": 4815,
+  "centre": [
+   832,
+   492
+  ],
+  "L_thing": 28.1,
+  "L_behind": 22.7,
+  "dL": 5.3,
+  "rgb_thing": [
+   68,
+   60,
+   105
+  ],
+  "rgb_behind": [
+   54,
+   50,
+   86
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_3232_416.png",
+  "class": "FallingPlatform",
+  "name": "@AnimatableBody2D@584",
+  "pixels": 3237,
+  "centre": [
+   832,
+   108
+  ],
+  "L_thing": 26.9,
+  "L_behind": 18.3,
+  "dL": 8.6,
+  "rgb_thing": [
+   65,
+   57,
+   105
+  ],
+  "rgb_behind": [
+   41,
+   40,
+   80
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_3232_416.png",
+  "class": "Sword",
+  "name": "Sword",
+  "pixels": 706,
+  "centre": [
+   1008,
+   84
+  ],
+  "L_thing": 35.1,
+  "L_behind": 21.4,
+  "dL": 13.7,
+  "rgb_thing": [
+   93,
+   80,
+   83
+  ],
+  "rgb_behind": [
+   45,
+   47,
+   83
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_3232_416.png",
+  "class": "Bat",
+  "name": "@Area2D@845",
+  "pixels": 390,
+  "centre": [
+   825,
+   672
+  ],
+  "L_thing": 3.6,
+  "L_behind": 1.3,
+  "dL": 2.3,
+  "rgb_thing": [
+   20,
+   11,
+   7
+  ],
+  "rgb_behind": [
+   4,
+   4,
+   16
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_3136_608.png",
+  "class": "SwordChest",
+  "name": "@Area2D@498",
+  "pixels": 2812,
+  "centre": [
+   1200,
+   92
+  ],
+  "L_thing": 19.7,
+  "L_behind": 19.4,
+  "dL": 0.3,
+  "rgb_thing": [
+   87,
+   29,
+   0
+  ],
+  "rgb_behind": [
+   43,
+   42,
+   81
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_3136_608.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 1416,
+  "centre": [
+   640,
+   440
+  ],
+  "L_thing": 7.5,
+  "L_behind": 2.9,
+  "dL": 4.6,
+  "rgb_thing": [
+   33,
+   19,
+   19
+  ],
+  "rgb_behind": [
+   12,
+   9,
+   15
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_3136_608.png",
+  "class": "Gate",
+  "name": "@StaticBody2D@507",
+  "pixels": 1628,
+  "centre": [
+   192,
+   44
+  ],
+  "L_thing": 4.8,
+  "L_behind": 0.5,
+  "dL": 4.4,
+  "rgb_thing": [
+   18,
+   11,
+   10
+  ],
+  "rgb_behind": [
+   2,
+   1,
+   7
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_3136_608.png",
+  "class": "GiantAnt",
+  "name": "@Area2D@553",
+  "pixels": 1596,
+  "centre": [
+   744,
+   460
+  ],
+  "L_thing": 1.9,
+  "L_behind": 4.8,
+  "dL": 2.8,
+  "rgb_thing": [
+   17,
+   3,
+   3
+  ],
+  "rgb_behind": [
+   17,
+   15,
+   27
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_3136_608.png",
+  "class": "GiantAnt",
+  "name": "@Area2D@556",
+  "pixels": 304,
+  "centre": [
+   1192,
+   460
+  ],
+  "L_thing": 2.9,
+  "L_behind": 1.2,
+  "dL": 1.8,
+  "rgb_thing": [
+   21,
+   7,
+   5
+  ],
+  "rgb_behind": [
+   4,
+   3,
+   14
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_3136_608.png",
+  "class": "FallingPlatform",
+  "name": "@AnimatableBody2D@580",
+  "pixels": 4707,
+  "centre": [
+   1024,
+   108
+  ],
+  "L_thing": 28.1,
+  "L_behind": 22.7,
+  "dL": 5.3,
+  "rgb_thing": [
+   68,
+   60,
+   105
+  ],
+  "rgb_behind": [
+   54,
+   50,
+   86
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_3136_608.png",
+  "class": "Bat",
+  "name": "@Area2D@845",
+  "pixels": 588,
+  "centre": [
+   888,
+   379
+  ],
+  "L_thing": 4.7,
+  "L_behind": 2.1,
+  "dL": 2.6,
+  "rgb_thing": [
+   27,
+   10,
+   9
+  ],
+  "rgb_behind": [
+   8,
+   7,
+   14
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_4700_704.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 2190,
+  "centre": [
+   640,
+   440
+  ],
+  "L_thing": 15.3,
+  "L_behind": 23.4,
+  "dL": 8.0,
+  "rgb_thing": [
+   63,
+   28,
+   32
+  ],
+  "rgb_behind": [
+   55,
+   52,
+   84
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_4700_704.png",
+  "class": "Gate",
+  "name": "@StaticBody2D@509",
+  "pixels": 2928,
+  "centre": [
+   1064,
+   188
+  ],
+  "L_thing": 4.0,
+  "L_behind": 0.4,
+  "dL": 3.6,
+  "rgb_thing": [
+   17,
+   10,
+   33
+  ],
+  "rgb_behind": [
+   1,
+   1,
+   9
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_4700_704.png",
+  "class": "SwordSwitch",
+  "name": "@Area2D@527",
+  "pixels": 1984,
+  "centre": [
+   856,
+   444
+  ],
+  "L_thing": 21.4,
+  "L_behind": 24.9,
+  "dL": 3.5,
+  "rgb_thing": [
+   71,
+   45,
+   36
+  ],
+  "rgb_behind": [
+   52,
+   58,
+   83
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_4700_704.png",
+  "class": "GiantAnt",
+  "name": "@Area2D@565",
+  "pixels": 1870,
+  "centre": [
+   88,
+   460
+  ],
+  "L_thing": 14.1,
+  "L_behind": 16.2,
+  "dL": 2.1,
+  "rgb_thing": [
+   73,
+   14,
+   9
+  ],
+  "rgb_behind": [
+   45,
+   35,
+   41
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_5640_704.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 2135,
+  "centre": [
+   640,
+   440
+  ],
+  "L_thing": 15.1,
+  "L_behind": 11.9,
+  "dL": 3.1,
+  "rgb_thing": [
+   62,
+   27,
+   32
+  ],
+  "rgb_behind": [
+   28,
+   30,
+   76
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_5640_704.png",
+  "class": "Bat",
+  "name": "@Area2D@830",
+  "pixels": 2556,
+  "centre": [
+   584,
+   285
+  ],
+  "L_thing": 17.2,
+  "L_behind": 21.2,
+  "dL": 4.0,
+  "rgb_thing": [
+   73,
+   28,
+   22
+  ],
+  "rgb_behind": [
+   43,
+   49,
+   80
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_5640_704.png",
+  "class": "Bat",
+  "name": "@Area2D@833",
+  "pixels": 2556,
+  "centre": [
+   570,
+   95
+  ],
+  "L_thing": 17.2,
+  "L_behind": 21.3,
+  "dL": 4.2,
+  "rgb_thing": [
+   73,
+   28,
+   22
+  ],
+  "rgb_behind": [
+   43,
+   49,
+   83
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_5880_416.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 2166,
+  "centre": [
+   640,
+   440
+  ],
+  "L_thing": 15.6,
+  "L_behind": 29.2,
+  "dL": 13.6,
+  "rgb_thing": [
+   66,
+   28,
+   34
+  ],
+  "rgb_behind": [
+   68,
+   65,
+   99
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_5880_416.png",
+  "class": "GiantAnt",
+  "name": "@Area2D@571",
+  "pixels": 1788,
+  "centre": [
+   594,
+   460
+  ],
+  "L_thing": 27.1,
+  "L_behind": 30.6,
+  "dL": 3.5,
+  "rgb_thing": [
+   105,
+   30,
+   17
+  ],
+  "rgb_behind": [
+   68,
+   65,
+   122
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_5880_416.png",
+  "class": "FallingPlatform",
+  "name": "@AnimatableBody2D@588",
+  "pixels": 4519,
+  "centre": [
+   912,
+   492
+  ],
+  "L_thing": 28.1,
+  "L_behind": 16.3,
+  "dL": 11.7,
+  "rgb_thing": [
+   68,
+   60,
+   105
+  ],
+  "rgb_behind": [
+   36,
+   37,
+   69
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_5880_416.png",
+  "class": "Bat",
+  "name": "@Area2D@833",
+  "pixels": 2228,
+  "centre": [
+   100,
+   644
+  ],
+  "L_thing": 17.2,
+  "L_behind": 21.2,
+  "dL": 3.9,
+  "rgb_thing": [
+   73,
+   28,
+   22
+  ],
+  "rgb_behind": [
+   43,
+   49,
+   80
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_6176_640.png",
+  "class": "Brazier",
+  "name": "@Area2D@491",
+  "pixels": 1337,
+  "centre": [
+   976,
+   348
+  ],
+  "L_thing": 45.2,
+  "L_behind": 23.5,
+  "dL": 21.7,
+  "rgb_thing": [
+   143,
+   98,
+   35
+  ],
+  "rgb_behind": [
+   50,
+   52,
+   83
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_6176_640.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 2221,
+  "centre": [
+   640,
+   440
+  ],
+  "L_thing": 15.3,
+  "L_behind": 19.5,
+  "dL": 4.1,
+  "rgb_thing": [
+   66,
+   28,
+   32
+  ],
+  "rgb_behind": [
+   44,
+   44,
+   76
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_6176_640.png",
+  "class": "FallingPlatform",
+  "name": "@AnimatableBody2D@588",
+  "pixels": 4552,
+  "centre": [
+   320,
+   44
+  ],
+  "L_thing": 28.1,
+  "L_behind": 16.2,
+  "dL": 11.8,
+  "rgb_thing": [
+   68,
+   60,
+   105
+  ],
+  "rgb_behind": [
+   35,
+   37,
+   66
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_6176_640.png",
+  "class": "Bat",
+  "name": "@Area2D@836",
+  "pixels": 2549,
+  "centre": [
+   870,
+   255
+  ],
+  "L_thing": 17.2,
+  "L_behind": 25.4,
+  "dL": 8.2,
+  "rgb_thing": [
+   73,
+   28,
+   22
+  ],
+  "rgb_behind": [
+   54,
+   57,
+   96
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_6500_404.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 1568,
+  "centre": [
+   640,
+   440
+  ],
+  "L_thing": 6.9,
+  "L_behind": 3.3,
+  "dL": 3.6,
+  "rgb_thing": [
+   32,
+   16,
+   13
+  ],
+  "rgb_behind": [
+   13,
+   10,
+   18
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_6500_404.png",
+  "class": "Eyeball",
+  "name": "@Area2D@601",
+  "pixels": 1842,
+  "centre": [
+   728,
+   455
+  ],
+  "L_thing": 5.7,
+  "L_behind": 2.0,
+  "dL": 3.6,
+  "rgb_thing": [
+   40,
+   6,
+   9
+  ],
+  "rgb_behind": [
+   8,
+   6,
+   16
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_6500_404.png",
+  "class": "Scorpion",
+  "name": "@Area2D@619",
+  "pixels": 744,
+  "centre": [
+   1048,
+   466
+  ],
+  "L_thing": 3.2,
+  "L_behind": 1.5,
+  "dL": 1.7,
+  "rgb_thing": [
+   14,
+   9,
+   2
+  ],
+  "rgb_behind": [
+   5,
+   4,
+   16
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_6500_404.png",
+  "class": "Bat",
+  "name": "@Area2D@836",
+  "pixels": 1376,
+  "centre": [
+   79,
+   678
+  ],
+  "L_thing": 17.2,
+  "L_behind": 21.3,
+  "dL": 4.2,
+  "rgb_thing": [
+   73,
+   28,
+   30
+  ],
+  "rgb_behind": [
+   43,
+   49,
+   83
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_7048_416.png",
+  "class": "Brazier",
+  "name": "@Area2D@489",
+  "pixels": 972,
+  "centre": [
+   1248,
+   476
+  ],
+  "L_thing": 4.9,
+  "L_behind": 1.3,
+  "dL": 3.6,
+  "rgb_thing": [
+   20,
+   15,
+   8
+  ],
+  "rgb_behind": [
+   5,
+   4,
+   14
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_7048_416.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 10349,
+  "centre": [
+   640,
+   440
+  ],
+  "L_thing": 24.3,
+  "L_behind": 18.6,
+  "dL": 5.7,
+  "rgb_thing": [
+   78,
+   49,
+   56
+  ],
+  "rgb_behind": [
+   60,
+   40,
+   53
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_7048_416.png",
+  "class": "Gate",
+  "name": "@StaticBody2D@511",
+  "pixels": 2145,
+  "centre": [
+   1152,
+   236
+  ],
+  "L_thing": 4.3,
+  "L_behind": 0.5,
+  "dL": 3.8,
+  "rgb_thing": [
+   18,
+   10,
+   17
+  ],
+  "rgb_behind": [
+   2,
+   1,
+   7
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_7048_416.png",
+  "class": "SwordSwitch",
+  "name": "@Area2D@531",
+  "pixels": 5453,
+  "centre": [
+   784,
+   444
+  ],
+  "L_thing": 20.1,
+  "L_behind": 11.6,
+  "dL": 8.5,
+  "rgb_thing": [
+   71,
+   41,
+   33
+  ],
+  "rgb_behind": [
+   35,
+   27,
+   49
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_7048_416.png",
+  "class": "SwordSwitch",
+  "name": "@Area2D@535",
+  "pixels": 1776,
+  "centre": [
+   960,
+   380
+  ],
+  "L_thing": 26.6,
+  "L_behind": 18.3,
+  "dL": 8.4,
+  "rgb_thing": [
+   95,
+   52,
+   26
+  ],
+  "rgb_behind": [
+   62,
+   38,
+   39
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_7700_416.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 8056,
+  "centre": [
+   640,
+   440
+  ],
+  "L_thing": 26.7,
+  "L_behind": 28.6,
+  "dL": 1.9,
+  "rgb_thing": [
+   85,
+   54,
+   60
+  ],
+  "rgb_behind": [
+   90,
+   59,
+   64
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_7700_416.png",
+  "class": "FallingPlatform",
+  "name": "@AnimatableBody2D@592",
+  "pixels": 5118,
+  "centre": [
+   888,
+   492
+  ],
+  "L_thing": 26.9,
+  "L_behind": 22.7,
+  "dL": 4.2,
+  "rgb_thing": [
+   65,
+   57,
+   105
+  ],
+  "rgb_behind": [
+   51,
+   50,
+   90
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_7700_416.png",
+  "class": "Eyeball",
+  "name": "@Area2D@604",
+  "pixels": 2364,
+  "centre": [
+   310,
+   385
+  ],
+  "L_thing": 7.4,
+  "L_behind": 3.0,
+  "dL": 4.4,
+  "rgb_thing": [
+   48,
+   6,
+   10
+  ],
+  "rgb_behind": [
+   11,
+   9,
+   23
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_7700_416.png",
+  "class": "Bat",
+  "name": "@Area2D@839",
+  "pixels": 1494,
+  "centre": [
+   122,
+   381
+  ],
+  "L_thing": 4.4,
+  "L_behind": 2.3,
+  "dL": 2.1,
+  "rgb_thing": [
+   28,
+   10,
+   8
+  ],
+  "rgb_behind": [
+   9,
+   7,
+   16
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_7700_416.png",
+  "class": "Bat",
+  "name": "@Area2D@842",
+  "pixels": 1627,
+  "centre": [
+   527,
+   120
+  ],
+  "L_thing": 4.1,
+  "L_behind": 2.2,
+  "dL": 1.9,
+  "rgb_thing": [
+   25,
+   10,
+   10
+  ],
+  "rgb_behind": [
+   7,
+   7,
+   19
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_7935_704.png",
+  "class": "Player",
+  "name": "Player",
+  "pixels": 1585,
+  "centre": [
+   625,
+   442
+  ],
+  "L_thing": 20.1,
+  "L_behind": 26.1,
+  "dL": 6.1,
+  "rgb_thing": [
+   59,
+   46,
+   64
+  ],
+  "rgb_behind": [
+   57,
+   60,
+   87
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_7935_704.png",
+  "class": "SwordSwitch",
+  "name": "@Area2D@539",
+  "pixels": 2017,
+  "centre": [
+   931,
+   450
+  ],
+  "L_thing": 21.4,
+  "L_behind": 21.5,
+  "dL": 0.1,
+  "rgb_thing": [
+   71,
+   45,
+   36
+  ],
+  "rgb_behind": [
+   50,
+   47,
+   83
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_7935_704.png",
+  "class": "Scorpion",
+  "name": "@Area2D@622",
+  "pixels": 2116,
+  "centre": [
+   604,
+   448
+  ],
+  "L_thing": 30.9,
+  "L_behind": 19.5,
+  "dL": 11.5,
+  "rgb_thing": [
+   104,
+   60,
+   40
+  ],
+  "rgb_behind": [
+   44,
+   44,
+   76
+  ]
+ },
+ {
+  "room": "act1_wall.tscn",
+  "file": "act1_wall_7935_704.png",
+  "class": "Scorpion",
+  "name": "@Area2D@625",
+  "pixels": 2124,
+  "centre": [
+   1039,
+   384
+  ],
+  "L_thing": 10.7,
+  "L_behind": 21.3,
+  "dL": 10.7,
+  "rgb_thing": [
+   54,
+   16,
+   21
+  ],
+  "rgb_behind": [
+   43,
+   49,
+   83
+  ]
+ }
+]

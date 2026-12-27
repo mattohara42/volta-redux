@@ -8,7 +8,7 @@
 |---|---|
 | **State** | blocked on Matt |
 | **Updated** | 2026-12-27 |
-| **Last change** | The sword counter and the ward's flames moved off the top right and onto the hero, one row over his head (`GAMEPLAY.md` rule 9, `HudLayout`). Before it: the small docs set. |
+| **Last change** | A baseline run of the seven numbers-only audits on the build before #232 (`audits/2026-12-27-baseline.md`). Docs only. Before it: the sword counter and the ward's flames moved onto the hero, one row over his head (`GAMEPLAY.md` rule 9, `HudLayout`). |
 | **Blocked on Matt** | Play the sword counter on the hero: readable mid-fight, too busy over his head? Play the wall again: is it a challenge, is the dark right, is one touch enough mercy, how the slash feels, and whether a slash should stagger scorpions. Then *Blocked on Matt* below. Also fill `BRIEF.md`'s pillars, USP and session length. |
 | **Next** | His notes, then the guardroom's windows and set pieces through the rest of the wall; then N4. |
 | **Links** | [Design review](https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3), [look review](https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). No live site: it is a native app. |
@@ -145,6 +145,6 @@ good enough to go on with (2026-10-24); Matt reopened the trees on
 `SPEC.md` what the game is · `BUILD_PLAN.md` what to build next ·
 `ART_DIRECTION.md` how it looks · `ANIMATION.md` what moves ·
 `ART.md`/`GEMINI_NOTES.md` before any art · `assets/audio/README.md` sound ·
-`CLAUDE.md` how to work here · `README.md` running it · `BACKLOG.md` raised
+`CLAUDE.md` how to work here · `audits/` numbers-only audit results · `README.md` running it · `BACKLOG.md` raised
 and not judged · `LEVELS.md` Matt's level vision, decided. Open issue: #209
 (scenarios by goal, not frame count).
