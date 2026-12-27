@@ -201,14 +201,13 @@ func test_the_gatehouse_switch_is_thrown_at_from_the_walk() -> void:
 	check(gate.position.x > switch.rect.position.x, "past the switch, so it is dropped to")
 
 
-## Beat 7a. Two bats over the high hoarding's throw line, planks that hold
-## once, and a fourth sword at the far end.
-func test_the_high_hoarding_holds_a_fourth_sword() -> void:
+## Beat 7a. Two bats over the high hoarding's throw line and planks that
+## hold once. Its fourth sword went with the sword set (Matt, 2026-12-27).
+func test_the_high_hoarding_has_bats_over_planks_that_hold_once() -> void:
 	var level := _level()
 	var planks := level.thing("V")
 	check_eq(planks.number("holds", 0.0), 1.0, "planks that hold once")
 	check_eq(planks.rect.position.y, FLOOR_5, "on floor 5")
-	check(level.thing("X").rect.position.x > planks.rect.end.x, "the sword past them")
 	var line := _throw_y(FLOOR_5)
 	for anchor in ["Z", "N"]:
 		var box := _bat_box(anchor)
