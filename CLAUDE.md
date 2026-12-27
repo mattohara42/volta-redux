@@ -6,6 +6,9 @@ decision, and its section *The sword is the game* is the one thing the whole
 project hangs off. `BUILD_PLAN.md` defines milestone order, M0 to M16 in four
 phases. `HANDOFF.md` is the state snapshot and is the first thing to read at the
 start of a session.
+`GAMEPLAY.md` holds Matt's nine rules for how the game treats the player
+(jump forgiveness, hit feel, warnings, nudges); read it before changing
+anything a player feels.
 
 This is a second attempt, in the same repo as the first. **The first was a
 faithful Phaser 3 remake and it stalled one board into seven**, because the 1984

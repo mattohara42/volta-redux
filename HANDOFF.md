@@ -7,9 +7,9 @@
 | | |
 |---|---|
 | **State** | blocked on Matt |
-| **Updated** | 2026-12-22 |
-| **Last change** | Fire on the wall: rooms dark until a brazier or torch is lit, a beacon that opens a hidden vault, live coals that let the ward take more, fire baskets in the guardroom. Before it: the ward, and swords never lost to a kill. |
-| **Blocked on Matt** | Play the wall again: is it a challenge, is the dark right, is one touch enough mercy, how the slash feels, and whether a slash should stagger scorpions. Then *Blocked on Matt* below. |
+| **Updated** | 2026-12-27 |
+| **Last change** | `GAMEPLAY.md`: Matt's nine gameplay rules, with where the build stands on each. Doc only, no code. Before it: fire on the wall. |
+| **Blocked on Matt** | Play the wall again: is it a challenge, is the dark right, is one touch enough mercy, how the slash feels, and whether a slash should stagger scorpions. Then *Blocked on Matt* below. Also merge the `GAMEPLAY.md` PR and rule on its three open calls (hitstop 60 vs 40 ms, boss warnings over 0.6 s, sword counter on the hero). |
 | **Next** | His notes, then the guardroom's windows and set pieces through the rest of the wall; then N4. |
 | **Links** | [Design review](https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3), [look review](https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). No live site: it is a native app. |
 
