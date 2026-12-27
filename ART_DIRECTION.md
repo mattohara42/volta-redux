@@ -198,6 +198,10 @@ As built on 2026-12-27, not yet a rule. `AUDITS.md` 5 measures it.
   and grows as it fades over its last 0.45 s, while you are already
   running (`config/death.tres`).
 - **The pause menu** appears and goes at once, with no motion.
+- **The sword counter** rides over the hero's head, a row of swords then
+  the ward's flames, 3 px above his frame and on whole pixels
+  (`GAMEPLAY.md` rule 9, `scripts/logic/hud_layout.gd`). The newest sword
+  still jumps when one comes home.
 
 `GAMEPLAY.md` rule 5 (readable rooms) belongs with *Contrast is a gameplay
 system* above and with N5 in `BUILD_PLAN.md`.

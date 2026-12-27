@@ -1,26 +1,23 @@
-## The sword counter: the one piece of HUD the game has, and Act 4's gems
-## under it. `SPEC.md` makes the
-## count the difficulty dial, and a dial you cannot see is not one.
+## The sword counter: the one piece of HUD the game has, with the ward's flames
+## beside it and Act 4's gems above. `SPEC.md` makes the count the difficulty
+## dial, and a dial you cannot see is not one.
 ##
-## A small upright sword per sword you own, top right, drawn pixel by pixel in
-## the sword's own gold so it reads as the thing it counts. A sword in hand is
+## It stands over the hero's head, not in a corner (`GAMEPLAY.md` rule 9, Matt,
+## 2026-12-27): your eyes are on him already, so the count is read without
+## looking away. `HudLayout` says where each piece sits.
+##
+## A small upright sword per sword you own, drawn pixel by pixel in the
+## sword's own gold so it reads as the thing it counts. A sword in hand is
 ## solid; one that is out (flying, embedded, on the floor) is a dim silhouette,
 ## because it can still come back and the player needs to know that without
-## looking for it. Top right rather than top left so the debug overlay never
-## sits on it.
+## looking for it.
 ##
-## Reads the player it belongs to and the "swords" group each frame, and only
-## redraws when the tally changes. Sizes are design pixels, not tuning.
+## It stays on the HUD's own canvas layer and follows him there, so the room's
+## darkness and a storm never cover it. Reads the player it belongs to and the
+## "swords" group each frame, and only redraws when the tally changes; moving
+## with him needs no redraw. Sizes are design pixels, not tuning.
 class_name SwordCounter
 extends Node2D
-
-const MARGIN := Vector2(8.0, 8.0)
-const ICON_SIZE := Vector2(5.0, 13.0)
-const SPACING: float = 7.0
-## The ward's flames, a row under the swords (`WardRules`).
-const WARD_SIZE := Vector2(5.0, 7.0)
-const GEM_SIZE := Vector2(6.0, 8.0)
-const GEM_SPACING: float = 9.0
 
 var _player: Player
 var _icons: Array[bool] = []
@@ -67,25 +64,25 @@ func _process(delta: float) -> void:
 		_ward = _player.ward
 		_ward_full = _player.ward_full()
 		queue_redraw()
+	var head := _player.get_canvas_transform() * _player.head_top()
+	position = HudLayout.row_origin(head, _icons.size(), _ward_full, _gems, get_viewport_rect().size)
 
 
 func _draw() -> void:
-	var width := get_viewport_rect().size.x
 	var count := _icons.size()
-	var left := width - MARGIN.x - ICON_SIZE.x - SPACING * float(maxi(count - 1, 0))
 	# The newest sword in hand jumps when one comes home, in whole pixels.
 	var newest := _player.swords_held - 1 if _player != null else -1
 	var lift := roundf(_player.sword_config.counter_pulse_px) if _pulse_left > 0.0 and _player != null else 0.0
 	for i in count:
 		var up := lift if i == newest else 0.0
-		_draw_icon(Vector2(left + SPACING * float(i), MARGIN.y - up), _icons[i])
-	var flames := MARGIN.y + ICON_SIZE.y + 5.0
+		_draw_icon(HudLayout.sword_at(i) - Vector2(0.0, up), _icons[i])
+	# The ward's flames, after the swords (`WardRules`).
 	for i in _ward_full:
-		_draw_flame(Vector2(width - MARGIN.x - WARD_SIZE.x - SPACING * float(i), flames), i < _ward)
-	# Act 4's gems, a row below the ward, only once there are any.
+		_draw_flame(HudLayout.flame_at(i, count), i < _ward)
+	# Act 4's gems, above the row, only once there are any.
+	var width := HudLayout.row_width(count, _ward_full)
 	for i in _gems:
-		var centre := Vector2(width - MARGIN.x - 3.0 - GEM_SPACING * float(i), flames + WARD_SIZE.y + 7.0)
-		Gem.draw_gem(self, centre, GEM_SIZE)
+		Gem.draw_gem(self, HudLayout.gem_centre(i, _gems, width), HudLayout.GEM_SIZE)
 
 
 ## A small flame while the ward will take a hit, and its cold wick once spent.
