@@ -26,7 +26,7 @@ func _ready() -> void:
 	shape.shape = box
 	shape.position = Vector2(0.0, -SIZE.y * 0.5)
 	add_child(shape)
-	# The player alone, layer 3, as `SwordChest` watches.
+	# The player alone, layer 3, as `Brazier` watches.
 	collision_layer = 0
 	collision_mask = 4
 	monitorable = false

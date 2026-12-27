@@ -31,8 +31,11 @@ recovering at the brazier with controls dead (0.15 s), then yours again.
 - **Lava, spikes and live metal kill outright.** An enemy breaks the ward
   first: one touch by default (`ward_hits`), up to three with live coals
   (`ward_most`). After a hit, nothing can hit you for 1 s.
-- **Swords:** three to start, five at most. One in hand can be thrown.
-  One out can come back.
+- **Swords:** a set of three, never lost (Matt, 2026-12-27). One in hand
+  can be thrown, and one out can come back. At most three are out in the
+  world: throw with an empty hand and the oldest one out flies home as the
+  new one goes. A sword burnt by current comes back to the hand. Chests
+  give no swords: in Act 1 four stand beside a live coal.
 - **You win** when Volta falls: current frees the dragon's chains, the
   dragon finishes him, and you ride it out. Then the end card shows the
   run's deaths and time.
@@ -69,7 +72,9 @@ and quit. There is no title screen and no level select.
    long dry streaks. *Applies later.*
 9. **HUD on the hero.** Counters and bars live on the character, not
    floating on screen. The sword counter moves onto the hero (Matt,
-   2026-12-27).
+   2026-12-27), and shows only when it changes: a throw, a catch, a
+   recall, the ward or a gem. Then it fades. Always on was too
+   distracting (Matt, 2026-12-27).
 
 ## Where the build stands (checked 2026-12-27)
 
@@ -104,12 +109,16 @@ and quit. There is no title screen and no level select.
    bat flight phases, storm timing, sound pitch, and which death line you
    get. No drops, no crits, no ammo pickups and no stamina. The rule waits
    for the first random reward, if one ever arrives.
-9. **HUD on the hero: built, not yet played.** The game has no ammo or
-   stamina bars, but it has a counter. `SwordCounter` now draws your swords
-   and the ward's flames in one row over the hero's head, with Act 4's gems
-   above (`HudLayout`). It stays on the HUD layer, so darkness never covers
-   it, and it is pushed back in at the screen's edge, so `SPEC.md`'s visible
-   count still holds.
+9. **HUD on the hero: built, fading version not yet played.** The game has
+   no ammo or stamina bars, but it has a counter. `SwordCounter` draws your
+   swords and the ward's flames in one row over the hero's head, with Act
+   4's gems above (`HudLayout`). Matt played it always on and found it too
+   distracting, so it now shows for 1 s after any change and fades over
+   0.5 s (`counter_show_seconds`, `counter_fade_seconds` in
+   `config/sword.tres`). The ward's flames fade with it while the ward is
+   whole. A broken ward's cold wick stays lit, because the next touch
+   kills. With swords never lost there is nothing to keep count of between
+   changes.
 
 ## Open for Matt
 

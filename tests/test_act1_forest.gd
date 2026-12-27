@@ -175,3 +175,17 @@ func test_the_forest_borrows_no_lights_from_the_castle_painting() -> void:
 func test_no_moss_lintel_under_the_forest_trunks() -> void:
 	check(not (load("res://assets/art/forest/forest_tiles.tres") as ActTiles).lintel, "forest: none")
 	check(TileArt.ACT1.lintel, "the castle's cut stone keeps its lintel")
+
+
+## The sword set (Matt, 2026-12-27): chests give no swords. The two that
+## reward a detour (the canopy and the hill before the nest) each stand
+## beside a live coal; the clearing's and the hill foot's are gone.
+func test_the_forest_chests_stand_beside_live_coals() -> void:
+	var level := GridRoom.read(LEVEL)
+	check_eq(level.chests.size(), 2, "two chests left")
+	for base in level.chests:
+		var beside := false
+		for t in level.of_kind("coal"):
+			var at := Vector2(t.rect.get_center().x, t.rect.end.y)
+			beside = beside or (is_equal_approx(at.y, base.y) and absf(at.x - base.x) <= float(level.cell))
+		check(beside, "a live coal beside the chest at %s" % base)

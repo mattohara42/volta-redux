@@ -3,9 +3,9 @@
 ##
 ## A sword stuck in a wall or a switch stays where it is, so a gate it holds
 ## three floors down stays open; a sword lying loose or still in the air was
-## the failed attempt, and goes. Your hand refills as it always has. So that
-## dying is never a way to farm extra ledges, swords in hand plus swords
-## stuck in the level never pass the cap: the oldest stuck ones go first.
+## the failed attempt, and goes back to your hand. Your hand is the rest of
+## the set (`SwordTally`), and stuck swords never pass the set: the oldest
+## stuck ones go first.
 ##
 ## Only the timed mechanisms near the brazier you come back at go back to the
 ## start of their clocks. Further away, the level keeps running.

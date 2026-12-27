@@ -45,21 +45,6 @@ func test_only_the_swords_in_hand_carry() -> void:
 	check_eq(ActRoute.carried(7, 5), 5, "never past the cap")
 
 
-func test_a_chest_tops_you_up_and_never_takes_away() -> void:
-	check_eq(ActRoute.chest_top_up(0, 3, 5), 3, "empty: up to three")
-	check_eq(ActRoute.chest_top_up(1, 3, 5), 3, "one in hand: up to three")
-	check_eq(ActRoute.chest_top_up(4, 3, 5), 4, "already over: keeps four")
-	check_eq(ActRoute.chest_top_up(0, 9, 5), 5, "a fill past the cap stops at the cap")
-
-
-## The playtest's empty chest (2026-10-06): two swords left in a wall and one in
-## hand used to get nothing, because the old rule counted swords out in the
-## room as owned. A chest fills the hand and ignores what is out.
-func test_swords_left_in_the_room_do_not_shrink_a_chest() -> void:
-	check_eq(ActRoute.chest_top_up(1, 3, 5), 3, "two left in a wall, one in hand: three in hand")
-	check_eq(ActRoute.chest_top_up(0, 3, 5), 3, "all three left out: three in hand")
-
-
 func test_act_one_lists_rooms_that_exist() -> void:
 	var act: ActConfig = load(ACT1)
 	check(act is ActConfig, "config/act1.tres is an ActConfig")
@@ -83,12 +68,3 @@ func test_an_act_card_says_how_often_lothar_fell() -> void:
 	check_eq(ActRoute.act_tally(1), "Lothar fell once.", "one death")
 	check_eq(ActRoute.act_tally(12), "Lothar fell 12 times.", "a usual act")
 	check(ActRoute.tally(12, 60.0).begins_with(ActRoute.act_tally(12).trim_suffix(".")), "in the same words as the end card")
-
-
-## A brazier makes up what is truly gone and counts what a recall can bring back.
-func test_a_brazier_never_leaves_you_without_a_sword() -> void:
-	check_eq(ActRoute.brazier_top_up(0, 0, 3, 5), 3, "none anywhere: three")
-	check_eq(ActRoute.brazier_top_up(0, 1, 3, 5), 2, "one stuck in a wall: two more")
-	check_eq(ActRoute.brazier_top_up(0, 3, 3, 5), 0, "all three out: recall them")
-	check_eq(ActRoute.brazier_top_up(4, 0, 3, 5), 4, "never takes one away")
-	check_eq(ActRoute.brazier_top_up(1, 4, 3, 5), 1, "nor when more are out than it fills to")

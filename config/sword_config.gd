@@ -49,14 +49,14 @@ extends Resource
 @export var clang_speed: float = 90.0
 
 @export_group("Ammunition")
-## SPEC.md: three swords, cap five. Ten was the original's number and it is why
-## no single throw mattered there.
+## The set you own (Matt, 2026-12-27): three swords, never lost. A sword is in
+## your hand or out in the world, and no more than the set is ever out: throw
+## with an empty hand and the oldest one out flies home (`SwordTally`). A room
+## may hand out fewer for its puzzle (`Bench._hand_out_swords`).
 @export var starting_swords: int = 3
+## The most the save and the play log will record. Nothing in play reaches it
+## now that the set is fixed at `starting_swords`.
 @export var max_swords: int = 5
-## What a sword chest tops you up to: the swords you own (in hand and out in the
-## room) are brought up to this, never past it. Matt, 2026-10-03: early rooms
-## resupply from a chest of three, later rooms from hidden swords or a mechanism.
-@export var chest_fill: int = 3
 ## How far past its blade an embedded sword reaches for metal, px. This is what
 ## lets a sword thrown into an insulating seam touch the conductors either side.
 @export var conduct_reach: float = 3.0
@@ -96,6 +96,13 @@ extends Resource
 ## the art's pixel size.
 @export var counter_pulse_px: float = 2.0
 @export var counter_pulse_seconds: float = 0.15
+## The counter over his head shows only when something changes (Matt,
+## 2026-12-27: always on was too distracting): a throw, a catch, a recall, the
+## ward or a gem. It stays this long, seconds, then fades out over the next.
+## A broken ward's cold wick stays lit, so a touch that would kill is never a
+## surprise.
+@export var counter_show_seconds: float = 1.0
+@export var counter_fade_seconds: float = 0.5
 
 @export_group("Sound")
 ## BUILD_PLAN.md M15: "The throw, the catch, the embed and the recall need

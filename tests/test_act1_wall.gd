@@ -201,14 +201,13 @@ func test_the_gatehouse_switch_is_thrown_at_from_the_walk() -> void:
 	check(gate.position.x > switch.rect.position.x, "past the switch, so it is dropped to")
 
 
-## Beat 7a. Two bats over the high hoarding's throw line, planks that hold
-## once, and a fourth sword at the far end.
-func test_the_high_hoarding_holds_a_fourth_sword() -> void:
+## Beat 7a. Two bats over the high hoarding's throw line and planks that
+## hold once. Its fourth sword went with the sword set (Matt, 2026-12-27).
+func test_the_high_hoarding_has_bats_over_planks_that_hold_once() -> void:
 	var level := _level()
 	var planks := level.thing("V")
 	check_eq(planks.number("holds", 0.0), 1.0, "planks that hold once")
 	check_eq(planks.rect.position.y, FLOOR_5, "on floor 5")
-	check(level.thing("X").rect.position.x > planks.rect.end.x, "the sword past them")
 	var line := _throw_y(FLOOR_5)
 	for anchor in ["Z", "N"]:
 		var box := _bat_box(anchor)
@@ -563,3 +562,17 @@ func test_no_bat_flies_at_the_beacon() -> void:
 		var body := Rect2(Checkpoints.stand_point(base, hero.y) - hero * 0.5, hero)
 		for t in level.of_kind("bat"):
 			check(not t.rect.grow(GridRoom.BAT_SIZE.x).intersects(body), "bat '%s' reaches the beacon" % t.anchor)
+
+
+## The sword set (Matt, 2026-12-27): no sword lies in the wall to be found,
+## since a found sword would add nothing to a full set, and the two chests
+## that reward a detour each stand beside a live coal.
+func test_the_wall_has_coals_beside_its_chests_and_no_found_swords() -> void:
+	var level := _level()
+	check_eq(level.of_kind("sword").size(), 0, "no found swords")
+	for base in level.chests:
+		var beside := false
+		for t in level.of_kind("coal"):
+			var at := Vector2(t.rect.get_center().x, t.rect.end.y)
+			beside = beside or (is_equal_approx(at.y, base.y) and absf(at.x - base.x) <= float(level.cell))
+		check(beside, "a live coal beside the chest at %s" % base)

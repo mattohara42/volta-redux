@@ -248,3 +248,11 @@ static func state_name(state: State) -> String:
 ## the player sent it.
 static func is_airborne(state: State) -> bool:
 	return state == State.FLYING or state == State.RETURNING or state == State.RECALLING
+
+
+## Whether a recall moves a sword in this state: one stuck, falling or lying.
+## One in the air is already going somewhere (`next_state` ignores the call),
+## and one in hand or burnt is not out. The same table as `next_state`'s,
+## said once so an empty-handed throw (`SwordTally.oldest_to_call`) asks it.
+static func answers_recall(state: State) -> bool:
+	return state == State.EMBEDDED or state == State.FALLING or state == State.GROUNDED

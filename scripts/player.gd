@@ -76,17 +76,17 @@ var spawn_point := Vector2.ZERO
 ## take" is answerable by looking rather than by dying to find out.
 var checkpoints_lit := 0
 
-## Ammunition. SPEC.md: three swords, cap five, and the count is the difficulty
-## dial. A thrown sword is spent the moment it leaves your hand and only comes
-## back if you catch it or walk to it.
+## Ammunition. SPEC.md: a set of three swords that is never lost (Matt,
+## 2026-12-27). A thrown sword leaves your hand the moment you throw it and
+## comes back when you catch it, walk to it or recall it (`SwordTally`).
 var swords_held := 0
-## What a respawn restores you to. Normally the config's count, but a room may
-## lower it: M2's switch room needs you to hold exactly one, or recall is not
-## the only way to get your sword back and the puzzle has a second solution.
-var swords_at_spawn := 0
-## What a brazier makes your swords up to (`make_up_swords`): the chest's fill,
-## or the count of a room that hands out its own.
-@onready var _brazier_fill: int = sword_config.chest_fill
+## The set. Normally the config's three, but a room may hand out fewer: M2's
+## switch room needs you to hold exactly one, or recall is not the only way
+## to get your sword back and the puzzle has a second solution.
+var swords_owned := 0
+## Your swords out in the world, oldest first, so an empty-handed throw knows
+## which one to send home. Pruned as they come back.
+var _thrown: Array[Sword] = []
 ## Act 4's gems in hand (`Gem`, `GemHolder`). Carried between rooms like swords
 ## and never lost to a death.
 var gems_held := 0
@@ -100,6 +100,10 @@ var _throw_cooldown := 0.0
 ## same button, so this is what separates the two.
 var _throw_held := 0.0
 var _recall_fired := false
+## The throw button went down with an empty hand. The throw that sends the
+## oldest sword home waits for the release, so a hold is still a pure recall,
+## as it always was with nothing in hand (`_step_throw_button`).
+var _empty_press := false
 ## The sword that never leaves his hand (`Slash`), set up in `_ready`.
 var _slash := Slash.new()
 
@@ -180,12 +184,13 @@ func _ready() -> void:
 	add_to_group("player")
 	config = preset_climb
 	spawn_point = global_position
-	swords_at_spawn = sword_config.starting_swords
-	# Walking in from the room before, you keep what you held (`ActState`).
+	swords_owned = sword_config.starting_swords
+	# Walking in from the room before you bring the whole set, since none is
+	# ever lost (`SwordTally`). The call still closes the carry for the log.
 	var act_state := get_node_or_null("/root/ActState")
 	if act_state != null:
-		swords_at_spawn = act_state.arriving_swords(swords_at_spawn)
-	swords_held = swords_at_spawn
+		act_state.arriving_swords(swords_owned)
+	swords_held = swords_owned
 	ward = ward_full()
 	gems_held = starting_gems
 	if act_state != null:
@@ -386,19 +391,28 @@ func _step_airborne(input_dir: float, climb_dir: float, on_floor: bool, delta: f
 ## laggy, and the recall fires later in the same hold, once the button has been
 ## down longer than any tap. Holding therefore throws and then calls everything
 ## home, which is what you want when you are out of swords and standing on one.
+## With an empty hand the press throws nothing: a tap throws on the release,
+## sending the oldest sword out home to make room, and a hold recalls them all.
 func _step_throw_button(delta: float) -> void:
 	# A held button that runs into a dive's recovery never recalls: the count
 	# resets every frame the recovery lasts.
 	if not Locomotion.can_throw(_recovery_timer > 0.0):
 		_throw_held = 0.0
 		_recall_fired = false
+		_empty_press = false
 		return
 	if not Input.is_action_pressed("throw"):
+		if _empty_press and not _recall_fired:
+			_throw()
 		_throw_held = 0.0
 		_recall_fired = false
+		_empty_press = false
 		return
 	if Input.is_action_just_pressed("throw"):
-		_throw()
+		if swords_held > 0:
+			_throw()
+		else:
+			_empty_press = true
 	_throw_held += delta
 	if SwordFlight.recall_triggered(_throw_held, sword_config.recall_hold_time, _recall_fired):
 		_recall_fired = true
@@ -576,20 +590,21 @@ func _place_at_checkpoint(restore_swords: bool) -> void:
 	ward = ward_full()
 	_mercy = 0.0
 	_knocked = 0.0
-	if restore_swords:
-		swords_held = swords_at_spawn
-	# Loose swords were the failed attempt and go; a sword stuck in a wall or a
-	# switch stays, so a gate it holds far behind you stays open (Matt,
-	# 2026-10-07). `RespawnRules` keeps the total under the cap.
+	# Loose swords were the failed attempt and go back to your hand; a sword
+	# stuck in a wall or a switch stays, so a gate it holds far behind you
+	# stays open (Matt, 2026-10-07). The hand is the rest of the set.
 	var swords: Array[Sword] = []
 	var embedded: Array[bool] = []
 	for node in get_tree().get_nodes_in_group("swords"):
 		var sword := node as Sword
 		if sword != null and not sword.placed:
 			swords.append(sword)
-			embedded.append(sword.state == SwordFlight.State.EMBEDDED)
-	for i in RespawnRules.swords_to_clear(embedded, swords_held, sword_config.max_swords):
+			embedded.append(sword.state == SwordFlight.State.EMBEDDED and not sword.replaced)
+	var cleared := RespawnRules.swords_to_clear(embedded, 0, swords_owned)
+	for i in cleared:
 		swords[i].queue_free()
+	if restore_swords:
+		swords_held = SwordTally.in_hand(swords_owned, swords.size() - cleared.size())
 	# The room puts its own clocks back (`Bench`), only near here: a slab that
 	# let go back at home, a ferry back at the dock you respawn beside. M3's
 	# bargain is that a death costs you the jump you missed and nothing else.
@@ -659,22 +674,14 @@ func light_checkpoint(base: Vector2) -> void:
 	var scene := get_tree().current_scene
 	if act_state != null and scene != null and scene.is_ancestor_of(self):
 		# Swords still out are yours, and a resumed level has none lying in it.
-		var owned := mini(swords_held + swords_out(), sword_config.max_swords)
-		act_state.checkpoint_lit(scene.scene_file_path, base, owned, gems_held)
+		act_state.checkpoint_lit(scene.scene_file_path, base, swords_owned, gems_held)
 
 
 ## Set by a room that hands out a different number. Also resets what you are
 ## holding, since it is called before the room's puzzle has begun.
 func set_swords_at_spawn(count: int) -> void:
-	swords_at_spawn = count
+	swords_owned = count
 	swords_held = count
-	_brazier_fill = count
-
-
-## A sword chest: the swords in your hand come up to `fill`, whatever is still
-## out in the room. Never fewer than you hold now.
-func top_up_swords(fill: int) -> void:
-	swords_held = ActRoute.chest_top_up(swords_held, fill, sword_config.max_swords)
 
 
 ## Swords of yours out in the level: in the air, stuck or lying. One lying
@@ -683,17 +690,19 @@ func swords_out() -> int:
 	var out := 0
 	for node in get_tree().get_nodes_in_group("swords"):
 		var sword := node as Sword
-		if sword != null and not sword.placed and sword.state != SwordFlight.State.CAUGHT and sword.state != SwordFlight.State.DESTROYED:
+		if (
+			sword != null and not sword.placed and not sword.replaced
+			and sword.state != SwordFlight.State.CAUGHT and sword.state != SwordFlight.State.DESTROYED
+		):
 			out += 1
 	return out
 
 
-## A brazier: the ward is whole again, swords you no longer own are made up,
-## and a death at it gives you as many back (`ActRoute.brazier_top_up`).
+## A brazier: the ward is whole again. The swords need nothing from it, since
+## none is ever lost; the hand is squared with the set in case it drifted.
 func rekindle() -> void:
 	ward = ward_full()
-	swords_held = ActRoute.brazier_top_up(swords_held, swords_out(), _brazier_fill, sword_config.max_swords)
-	swords_at_spawn = maxi(swords_at_spawn, _brazier_fill)
+	swords_held = maxi(swords_held, SwordTally.in_hand(swords_owned, swords_out()))
 
 
 ## What the ward takes when it is whole (`WardRules.full`).
@@ -711,16 +720,26 @@ func take_coal(key: String) -> void:
 	ward = ward_full()
 
 
-## Spends a sword. The count drops now, not when the throw resolves, because
+## Throws a sword. The count drops now, not when the throw resolves, because
 ## the sword is out of your hands either way and the decision has been made.
+## With an empty hand the whole set is out: the oldest one out flies home and
+## the new throw takes its place, so no more than the set is ever out
+## (`SwordTally.oldest_to_call`). If every sword out is in the air, there is
+## nothing to call and the throw waits for one to land or come back.
 func _throw() -> void:
-	if swords_held <= 0 or _throw_cooldown > 0.0 or sword_scene == null:
+	if _throw_cooldown > 0.0 or sword_scene == null or swords_owned <= 0:
 		return
+	if swords_held <= 0:
+		var oldest := _oldest_to_call()
+		if oldest == null:
+			return
+		oldest.replace()
+	else:
+		swords_held -= 1
 	var sword := sword_scene.instantiate() as Sword
 	get_parent().add_child(sword)
 	sword.launch(self, facing)
-	sword.recovered.connect(_on_sword_recovered)
-	swords_held -= 1
+	_track(sword)
 	_throw_cooldown = sword_config.throw_cooldown
 	_throw_timer = _throw_pose_duration
 	if sword_config.throw_sound != null:
@@ -728,21 +747,50 @@ func _throw() -> void:
 		_sound.play()
 
 
-## A sword lying in the level to be found (`Sword.lie`): picking it up adds
-## to the hand like any other.
+## A sword lying in the level to be found (`Sword.lie`): picking it up goes
+## to the hand like any other, but never past the set (`SwordTally`).
 func adopt(sword: Sword) -> void:
 	sword.recovered.connect(_on_sword_recovered)
+
+
+## Watches a sword of yours out in the world: when it comes home, and when
+## current burns it, which puts it back in your hand (never lost).
+func _track(sword: Sword) -> void:
+	_thrown.append(sword)
+	sword.recovered.connect(_on_sword_recovered)
+	sword.destroyed.connect(_on_sword_destroyed)
+
+
+## The oldest sword out that a recall can call, or null.
+func _oldest_to_call() -> Sword:
+	var live: Array[Sword] = []
+	for sword in _thrown:
+		if is_instance_valid(sword) and not sword.replaced and sword.state != SwordFlight.State.CAUGHT and sword.state != SwordFlight.State.DESTROYED:
+			live.append(sword)
+	_thrown = live
+	var states: Array[int] = []
+	for sword in live:
+		states.append(sword.state)
+	var index := SwordTally.oldest_to_call(states)
+	return live[index] if index >= 0 else null
 
 
 ## A picked-up sword refills the count exactly the same as a caught one; the
 ## sprite only cares about the difference. `caught_in_flight` is false for a
 ## sword walked over off the floor, and that never sets the catch pose: there
-## is nothing to brace for, you just walked into it.
+## is nothing to brace for, you just walked into it. A sword that adds nothing
+## (the one an empty-handed throw sent home) sets no pose either.
 func _on_sword_recovered(caught_in_flight: bool) -> void:
-	swords_held = mini(swords_held + 1, sword_config.max_swords)
-	if caught_in_flight:
+	var before := swords_held
+	swords_held = SwordTally.after_return(swords_held, swords_owned, swords_out())
+	if caught_in_flight and swords_held > before:
 		_catch_timer = _catch_pose_duration
 		HitStop.kick(self, sword_config.hit_stop_catch)
+
+
+## Burnt by current (`Barrier`): gone from the world, back in the hand.
+func _on_sword_destroyed() -> void:
+	swords_held = SwordTally.after_return(swords_held, swords_owned, swords_out())
 
 
 func _jump(delta: float) -> void:
