@@ -1,0 +1,476 @@
+{
+ "prompt_count": [
+  {
+   "minute": 1,
+   "max_text_at_once": 3,
+   "texts_seen": [
+    "A LESSON IN HUMILITY",
+    "ACT 1: THE MOAT AND THE OUTER WALL",
+    "GRAVITY, UNDEFEATED",
+    "LOTHAR OF THE HILL PEOPLE",
+    "VOLTA REDUX",
+    "YOU SUCCUMB TO MOMENTUM"
+   ],
+   "rooms": [
+    "",
+    "act1_forest.tscn",
+    "act1_wall.tscn"
+   ]
+  },
+  {
+   "minute": 2,
+   "max_text_at_once": 1,
+   "texts_seen": [
+    "THE BEAST BOWS TO NO ONE"
+   ],
+   "rooms": [
+    "act1_wall.tscn"
+   ]
+  },
+  {
+   "minute": 3,
+   "max_text_at_once": 0,
+   "texts_seen": [],
+   "rooms": [
+    "act1_wall.tscn"
+   ]
+  },
+  {
+   "minute": 4,
+   "max_text_at_once": 1,
+   "texts_seen": [
+    "A BRIEF AND BRILLIANT CAREER"
+   ],
+   "rooms": [
+    "act1_wall.tscn"
+   ]
+  },
+  {
+   "minute": 5,
+   "max_text_at_once": 1,
+   "texts_seen": [
+    "THE FLOOR OBJECTED"
+   ],
+   "rooms": [
+    "act1_wall.tscn"
+   ]
+  },
+  {
+   "minute": 6,
+   "max_text_at_once": 1,
+   "texts_seen": [
+    "GRAVITY, UNDEFEATED"
+   ],
+   "rooms": [
+    "act1_wall.tscn"
+   ]
+  },
+  {
+   "minute": 7,
+   "max_text_at_once": 1,
+   "texts_seen": [
+    "OUTWITTED BY A CARAPACE"
+   ],
+   "rooms": [
+    "act1_wall.tscn"
+   ]
+  },
+  {
+   "minute": 8,
+   "max_text_at_once": 0,
+   "texts_seen": [],
+   "rooms": [
+    "act1_wall.tscn"
+   ]
+  },
+  {
+   "minute": 9,
+   "max_text_at_once": 0,
+   "texts_seen": [],
+   "rooms": [
+    "act1_wall.tscn"
+   ]
+  },
+  {
+   "minute": 10,
+   "max_text_at_once": 0,
+   "texts_seen": [],
+   "rooms": [
+    "act1_wall.tscn"
+   ]
+  }
+ ],
+ "reading": {
+  "1": {
+   "appearances": 6,
+   "words": 25,
+   "avg_words_per_line": 4.2,
+   "longest_line": 8,
+   "longest_before_act": 4,
+   "distinct_lines": 6
+  },
+  "5": {
+   "appearances": 9,
+   "words": 39,
+   "avg_words_per_line": 4.3,
+   "longest_line": 8,
+   "longest_before_act": 6,
+   "distinct_lines": 9
+  },
+  "10": {
+   "appearances": 11,
+   "words": 45,
+   "avg_words_per_line": 4.1,
+   "longest_line": 8,
+   "longest_before_act": 6,
+   "distinct_lines": 10
+  }
+ },
+ "density": {
+  "play_frames": 36000,
+  "frames_with_text": 1195,
+  "pct_frames_with_text": 3.3,
+  "max_items": 3,
+  "max_area_pct": 12.48,
+  "mean_area_pct_when_text": 4.18
+ },
+ "motion": [
+  {
+   "t": 0.03,
+   "text": "VOLTA REDUX",
+   "size": 40,
+   "layer": 90,
+   "in_s": 0.0,
+   "out_s": 1.17,
+   "on_s": 2.17,
+   "blocked_s": 0.0
+  },
+  {
+   "t": 0.03,
+   "text": "LOTHAR OF THE HILL PEOPLE",
+   "size": 20,
+   "layer": 90,
+   "in_s": 0.0,
+   "out_s": 1.17,
+   "on_s": 2.17,
+   "blocked_s": 0.0
+  },
+  {
+   "t": 0.03,
+   "text": "ACT 1: THE MOAT AND THE OUTER WALL",
+   "size": 20,
+   "layer": 90,
+   "in_s": 0.0,
+   "out_s": 1.17,
+   "on_s": 2.17,
+   "blocked_s": 0.0
+  },
+  {
+   "t": 17.42,
+   "text": "YOU SUCCUMB TO MOMENTUM",
+   "size": 20,
+   "layer": 1,
+   "in_s": 0.18,
+   "out_s": 0.45,
+   "on_s": 2.18,
+   "blocked_s": 0.4
+  },
+  {
+   "t": 28.02,
+   "text": "GRAVITY, UNDEFEATED",
+   "size": 20,
+   "layer": 1,
+   "in_s": 0.18,
+   "out_s": 0.45,
+   "on_s": 2.18,
+   "blocked_s": 0.4
+  },
+  {
+   "t": 43.55,
+   "text": "A LESSON IN HUMILITY",
+   "size": 20,
+   "layer": 1,
+   "in_s": 0.18,
+   "out_s": 0.45,
+   "on_s": 2.23,
+   "blocked_s": 0.4
+  },
+  {
+   "t": 94.18,
+   "text": "THE BEAST BOWS TO NO ONE",
+   "size": 20,
+   "layer": 1,
+   "in_s": 0.18,
+   "out_s": 0.45,
+   "on_s": 2.2,
+   "blocked_s": 0.4
+  },
+  {
+   "t": 205.17,
+   "text": "A BRIEF AND BRILLIANT CAREER",
+   "size": 20,
+   "layer": 1,
+   "in_s": 0.18,
+   "out_s": 0.45,
+   "on_s": 2.25,
+   "blocked_s": 0.4
+  },
+  {
+   "t": 272.97,
+   "text": "THE FLOOR OBJECTED",
+   "size": 20,
+   "layer": 1,
+   "in_s": 0.18,
+   "out_s": 0.47,
+   "on_s": 2.2,
+   "blocked_s": 0.4
+  },
+  {
+   "t": 356.97,
+   "text": "GRAVITY, UNDEFEATED",
+   "size": 20,
+   "layer": 1,
+   "in_s": 0.18,
+   "out_s": 0.45,
+   "on_s": 2.25,
+   "blocked_s": 0.4
+  },
+  {
+   "t": 383.45,
+   "text": "OUTWITTED BY A CARAPACE",
+   "size": 20,
+   "layer": 1,
+   "in_s": 0.18,
+   "out_s": 0.45,
+   "on_s": 2.25,
+   "blocked_s": 0.4
+  }
+ ],
+ "arrivals": [
+  {
+   "t": 0.03,
+   "room": "act1_forest.tscn",
+   "first_move_s": 1.0
+  },
+  {
+   "t": 59.37,
+   "room": "act1_wall.tscn",
+   "first_move_s": 0.03
+  }
+ ],
+ "dead_air": {
+  "blocked": [
+   {
+    "from": 17.42,
+    "to": 17.82,
+    "s": 0.4,
+    "why": "death"
+   },
+   {
+    "from": 28.02,
+    "to": 28.42,
+    "s": 0.4,
+    "why": "death"
+   },
+   {
+    "from": 43.55,
+    "to": 43.95,
+    "s": 0.4,
+    "why": "death"
+   },
+   {
+    "from": 94.18,
+    "to": 94.58,
+    "s": 0.4,
+    "why": "death"
+   },
+   {
+    "from": 205.17,
+    "to": 205.57,
+    "s": 0.4,
+    "why": "death"
+   },
+   {
+    "from": 272.97,
+    "to": 273.37,
+    "s": 0.4,
+    "why": "death"
+   }
+  ],
+  "blocked_total_s": 2.4,
+  "gaps_over_10s_without_press_or_new_text": []
+ },
+ "run": {
+  "seconds": 600.0,
+  "deaths": 5,
+  "skips": [
+   {
+    "frame": 5379,
+    "from": [
+     657.816589355469,
+     589.935424804688
+    ],
+    "room": "act1_wall.tscn",
+    "t": 89.65,
+    "to": [
+     736.0,
+     596.0
+    ],
+    "why": "stuck 25 s"
+   },
+   {
+    "frame": 7148,
+    "from": [
+     678.998596191406,
+     589.998229980469
+    ],
+    "room": "act1_wall.tscn",
+    "t": 119.133333333333,
+    "to": [
+     1660.0,
+     596.0
+    ],
+    "why": "stuck 25 s"
+   },
+   {
+    "frame": 8829,
+    "from": [
+     2166.99926757812,
+     589.925231933594
+    ],
+    "room": "act1_wall.tscn",
+    "t": 147.15,
+    "to": [
+     2326.0,
+     320.0
+    ],
+    "why": "stuck 25 s"
+   },
+   {
+    "frame": 10545,
+    "from": [
+     2791.22387695312,
+     397.933654785156
+    ],
+    "room": "act1_wall.tscn",
+    "t": 175.75,
+    "to": [
+     3232.0,
+     416.0
+    ],
+    "why": "stuck 25 s"
+   },
+   {
+    "frame": 12100,
+    "from": [
+     3146.5576171875,
+     397.933654785156
+    ],
+    "room": "act1_wall.tscn",
+    "t": 201.666666666667,
+    "to": [
+     3136.0,
+     608.0
+    ],
+    "why": "stuck 25 s"
+   },
+   {
+    "frame": 13807,
+    "from": [
+     2166.99926757812,
+     589.998474121094
+    ],
+    "room": "act1_wall.tscn",
+    "t": 230.116666666667,
+    "to": [
+     4700.0,
+     704.0
+    ],
+    "why": "stuck 25 s"
+   },
+   {
+    "frame": 15351,
+    "from": [
+     4790.99951171875,
+     685.998352050781
+    ],
+    "room": "act1_wall.tscn",
+    "t": 255.85,
+    "to": [
+     5640.0,
+     704.0
+    ],
+    "why": "stuck 25 s"
+   },
+   {
+    "frame": 16899,
+    "from": [
+     2166.99926757812,
+     589.998352050781
+    ],
+    "room": "act1_wall.tscn",
+    "t": 281.65,
+    "to": [
+     5880.0,
+     416.0
+    ],
+    "why": "stuck 25 s"
+   },
+   {
+    "frame": 19070,
+    "from": [
+     6246.99951171875,
+     669.925231933594
+    ],
+    "room": "act1_wall.tscn",
+    "t": 317.833333333333,
+    "to": [
+     6500.0,
+     404.0
+    ],
+    "why": "stuck 25 s"
+   },
+   {
+    "frame": 20809,
+    "from": [
+     7190.99951171875,
+     397.998382568359
+    ],
+    "room": "act1_wall.tscn",
+    "t": 346.816666666667,
+    "to": [
+     7700.0,
+     416.0
+    ],
+    "why": "stuck 25 s"
+   },
+   {
+    "frame": 22915,
+    "from": [
+     2166.99926757812,
+     589.998352050781
+    ],
+    "room": "act1_wall.tscn",
+    "t": 381.916666666667,
+    "to": [
+     7935.0,
+     704.0
+    ],
+    "why": "stuck 25 s"
+   }
+  ],
+  "rooms": [
+   "act1_forest.tscn",
+   "act1_wall.tscn"
+  ],
+  "deaths_by_room": {
+   "act1_forest.tscn": 3,
+   "act1_wall.tscn": 5
+  },
+  "seconds_by_room": {
+   "": 0.0,
+   "act1_forest.tscn": 59.3,
+   "act1_wall.tscn": 540.6
+  }
+ }
+}

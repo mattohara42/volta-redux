@@ -1,0 +1,8205 @@
+{
+ "rows": [
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    120.0,
+    782.0
+   ],
+   "file": "act1_forest_120_782.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    528,
+    640,
+    720
+   ],
+   "L_thing": 10.9,
+   "L_behind": 2.4,
+   "dL": 8.6,
+   "rgb_thing": [
+    40,
+    22,
+    47
+   ],
+   "rgb_behind": [
+    8,
+    8,
+    16
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    120.0,
+    782.0
+   ],
+   "file": "act1_forest_120_782.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    640,
+    464,
+    704,
+    720
+   ],
+   "L_thing": 10.5,
+   "L_behind": 21.9,
+   "dL": 11.4,
+   "rgb_thing": [
+    39,
+    21,
+    47
+   ],
+   "rgb_behind": [
+    45,
+    52,
+    73
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    120.0,
+    782.0
+   ],
+   "file": "act1_forest_120_782.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    704,
+    528,
+    1280,
+    720
+   ],
+   "L_thing": 10.6,
+   "L_behind": 3.7,
+   "dL": 7.0,
+   "rgb_thing": [
+    39,
+    21,
+    47
+   ],
+   "rgb_behind": [
+    10,
+    13,
+    21
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    120.0,
+    782.0
+   ],
+   "file": "act1_forest_120_782.png",
+   "kind": "brazier",
+   "name": "brazier",
+   "rect": [
+    64,
+    480,
+    96,
+    528
+   ],
+   "L_thing": 40.0,
+   "L_behind": 2.2,
+   "dL": 37.8,
+   "rgb_thing": [
+    122,
+    88,
+    33
+   ],
+   "rgb_behind": [
+    8,
+    7,
+    16
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    120.0,
+    782.0
+   ],
+   "file": "act1_forest_120_782.png",
+   "kind": "chest",
+   "name": "chest",
+   "rect": [
+    248,
+    496,
+    296,
+    528
+   ],
+   "L_thing": 25.2,
+   "L_behind": 11.5,
+   "dL": 13.7,
+   "rgb_thing": [
+    108,
+    34,
+    0
+   ],
+   "rgb_behind": [
+    60,
+    18,
+    21
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    120.0,
+    782.0
+   ],
+   "file": "act1_forest_120_782.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    220,
+    456,
+    260,
+    528
+   ],
+   "L_thing": 18.0,
+   "L_behind": 30.9,
+   "dL": 12.9,
+   "rgb_thing": [
+    67,
+    33,
+    29
+   ],
+   "rgb_behind": [
+    69,
+    73,
+    88
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    728.0,
+    782.0
+   ],
+   "file": "act1_forest_728_782.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    528,
+    1264,
+    720
+   ],
+   "L_thing": 10.7,
+   "L_behind": 2.4,
+   "dL": 8.3,
+   "rgb_thing": [
+    39,
+    22,
+    47
+   ],
+   "rgb_behind": [
+    9,
+    8,
+    16
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    728.0,
+    782.0
+   ],
+   "file": "act1_forest_728_782.png",
+   "kind": "wood",
+   "name": "wood",
+   "rect": [
+    1136,
+    16,
+    1280,
+    48
+   ],
+   "L_thing": 23.8,
+   "L_behind": 22.1,
+   "dL": 1.7,
+   "rgb_thing": [
+    63,
+    53,
+    41
+   ],
+   "rgb_behind": [
+    45,
+    52,
+    76
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    728.0,
+    782.0
+   ],
+   "file": "act1_forest_728_782.png",
+   "kind": "wood",
+   "name": "wood",
+   "rect": [
+    1136,
+    48,
+    1200,
+    528
+   ],
+   "L_thing": 23.9,
+   "L_behind": 19.4,
+   "dL": 4.5,
+   "rgb_thing": [
+    67,
+    55,
+    41
+   ],
+   "rgb_behind": [
+    42,
+    44,
+    76
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    728.0,
+    782.0
+   ],
+   "file": "act1_forest_728_782.png",
+   "kind": "spikes",
+   "name": "spikes",
+   "rect": [
+    1264,
+    592,
+    1280,
+    624
+   ],
+   "L_thing": 17.5,
+   "L_behind": 2.1,
+   "dL": 15.4,
+   "rgb_thing": [
+    90,
+    10,
+    0
+   ],
+   "rgb_behind": [
+    7,
+    7,
+    16
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    728.0,
+    782.0
+   ],
+   "file": "act1_forest_728_782.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    624,
+    0,
+    656,
+    528
+   ],
+   "L_thing": 18.6,
+   "L_behind": 21.3,
+   "dL": 2.7,
+   "rgb_thing": [
+    14,
+    41,
+    74
+   ],
+   "rgb_behind": [
+    45,
+    47,
+    86
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    728.0,
+    782.0
+   ],
+   "file": "act1_forest_728_782.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    1104,
+    16,
+    1136,
+    528
+   ],
+   "L_thing": 22.4,
+   "L_behind": 23.5,
+   "dL": 1.1,
+   "rgb_thing": [
+    11,
+    55,
+    76
+   ],
+   "rgb_behind": [
+    48,
+    55,
+    80
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    728.0,
+    782.0
+   ],
+   "file": "act1_forest_728_782.png",
+   "kind": "brazier",
+   "name": "brazier",
+   "rect": [
+    1040,
+    480,
+    1072,
+    528
+   ],
+   "L_thing": 40.0,
+   "L_behind": 12.5,
+   "dL": 27.4,
+   "rgb_thing": [
+    122,
+    88,
+    35
+   ],
+   "rgb_behind": [
+    27,
+    32,
+    35
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    728.0,
+    782.0
+   ],
+   "file": "act1_forest_728_782.png",
+   "kind": "enemy",
+   "name": "@area2d@186",
+   "rect": [
+    708,
+    466,
+    764,
+    522
+   ],
+   "L_thing": 15.0,
+   "L_behind": 13.4,
+   "dL": 1.6,
+   "rgb_thing": [
+    36,
+    32,
+    38
+   ],
+   "rgb_behind": [
+    32,
+    32,
+    49
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    728.0,
+    782.0
+   ],
+   "file": "act1_forest_728_782.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    456,
+    660,
+    528
+   ],
+   "L_thing": 16.6,
+   "L_behind": 28.1,
+   "dL": 11.5,
+   "rgb_thing": [
+    43,
+    33,
+    46
+   ],
+   "rgb_behind": [
+    65,
+    62,
+    100
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1080.0,
+    544.0
+   ],
+   "file": "act1_forest_1080_544.png",
+   "kind": "wood",
+   "name": "wood",
+   "rect": [
+    432,
+    476,
+    688,
+    508
+   ],
+   "L_thing": 26.0,
+   "L_behind": 12.6,
+   "dL": 13.4,
+   "rgb_thing": [
+    77,
+    58,
+    41
+   ],
+   "rgb_behind": [
+    27,
+    30,
+    59
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1080.0,
+    544.0
+   ],
+   "file": "act1_forest_1080_544.png",
+   "kind": "wood",
+   "name": "wood",
+   "rect": [
+    1008,
+    476,
+    1232,
+    508
+   ],
+   "L_thing": 23.9,
+   "L_behind": 5.4,
+   "dL": 18.5,
+   "rgb_thing": [
+    67,
+    55,
+    41
+   ],
+   "rgb_behind": [
+    15,
+    17,
+    30
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1080.0,
+    544.0
+   ],
+   "file": "act1_forest_1080_544.png",
+   "kind": "wood",
+   "name": "wood",
+   "rect": [
+    432,
+    508,
+    496,
+    720
+   ],
+   "L_thing": 23.9,
+   "L_behind": 19.4,
+   "dL": 4.5,
+   "rgb_thing": [
+    67,
+    55,
+    41
+   ],
+   "rgb_behind": [
+    42,
+    44,
+    74
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1080.0,
+    544.0
+   ],
+   "file": "act1_forest_1080_544.png",
+   "kind": "falling",
+   "name": "falling",
+   "rect": [
+    784,
+    476,
+    912,
+    508
+   ],
+   "L_thing": 23.5,
+   "L_behind": 8.9,
+   "dL": 14.6,
+   "rgb_thing": [
+    66,
+    53,
+    49
+   ],
+   "rgb_behind": [
+    22,
+    25,
+    35
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1080.0,
+    544.0
+   ],
+   "file": "act1_forest_1080_544.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    400,
+    476,
+    432,
+    720
+   ],
+   "L_thing": 22.1,
+   "L_behind": 19.4,
+   "dL": 2.7,
+   "rgb_thing": [
+    11,
+    52,
+    76
+   ],
+   "rgb_behind": [
+    40,
+    46,
+    70
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1080.0,
+    544.0
+   ],
+   "file": "act1_forest_1080_544.png",
+   "kind": "enemy",
+   "name": "@area2d@210",
+   "rect": [
+    1014,
+    290,
+    1070,
+    346
+   ],
+   "L_thing": 10.1,
+   "L_behind": 2.1,
+   "dL": 7.9,
+   "rgb_thing": [
+    50,
+    17,
+    20
+   ],
+   "rgb_behind": [
+    7,
+    7,
+    16
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1080.0,
+    544.0
+   ],
+   "file": "act1_forest_1080_544.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    404,
+    660,
+    476
+   ],
+   "L_thing": 8.3,
+   "L_behind": 2.5,
+   "dL": 5.9,
+   "rgb_thing": [
+    40,
+    9,
+    20
+   ],
+   "rgb_behind": [
+    9,
+    8,
+    16
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1592.0,
+    672.0
+   ],
+   "file": "act1_forest_1592_672.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    528,
+    476,
+    944,
+    720
+   ],
+   "L_thing": 11.5,
+   "L_behind": 2.1,
+   "dL": 9.3,
+   "rgb_thing": [
+    41,
+    22,
+    48
+   ],
+   "rgb_behind": [
+    7,
+    7,
+    16
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1592.0,
+    672.0
+   ],
+   "file": "act1_forest_1592_672.png",
+   "kind": "wood",
+   "name": "wood",
+   "rect": [
+    0,
+    220,
+    208,
+    252
+   ],
+   "L_thing": 23.9,
+   "L_behind": 5.4,
+   "dL": 18.5,
+   "rgb_thing": [
+    71,
+    55,
+    41
+   ],
+   "rgb_behind": [
+    15,
+    17,
+    30
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1592.0,
+    672.0
+   ],
+   "file": "act1_forest_1592_672.png",
+   "kind": "wood",
+   "name": "wood",
+   "rect": [
+    304,
+    220,
+    528,
+    252
+   ],
+   "L_thing": 23.8,
+   "L_behind": 2.1,
+   "dL": 21.7,
+   "rgb_thing": [
+    67,
+    55,
+    41
+   ],
+   "rgb_behind": [
+    7,
+    7,
+    16
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1592.0,
+    672.0
+   ],
+   "file": "act1_forest_1592_672.png",
+   "kind": "wood",
+   "name": "wood",
+   "rect": [
+    400,
+    252,
+    464,
+    720
+   ],
+   "L_thing": 23.9,
+   "L_behind": 1.3,
+   "dL": 22.6,
+   "rgb_thing": [
+    67,
+    55,
+    41
+   ],
+   "rgb_behind": [
+    5,
+    4,
+    12
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1592.0,
+    672.0
+   ],
+   "file": "act1_forest_1592_672.png",
+   "kind": "wood",
+   "name": "wood",
+   "rect": [
+    1264,
+    316,
+    1280,
+    348
+   ],
+   "L_thing": 23.9,
+   "L_behind": 21.5,
+   "dL": 2.3,
+   "rgb_thing": [
+    67,
+    54,
+    41
+   ],
+   "rgb_behind": [
+    43,
+    52,
+    68
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1592.0,
+    672.0
+   ],
+   "file": "act1_forest_1592_672.png",
+   "kind": "falling",
+   "name": "falling",
+   "rect": [
+    1008,
+    380,
+    1168,
+    412
+   ],
+   "L_thing": 23.9,
+   "L_behind": 8.4,
+   "dL": 15.5,
+   "rgb_thing": [
+    63,
+    55,
+    43
+   ],
+   "rgb_behind": [
+    21,
+    24,
+    35
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1592.0,
+    672.0
+   ],
+   "file": "act1_forest_1592_672.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    528,
+    220,
+    560,
+    476
+   ],
+   "L_thing": 16.3,
+   "L_behind": 5.9,
+   "dL": 10.3,
+   "rgb_thing": [
+    32,
+    41,
+    51
+   ],
+   "rgb_behind": [
+    24,
+    17,
+    20
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1592.0,
+    672.0
+   ],
+   "file": "act1_forest_1592_672.png",
+   "kind": "brazier",
+   "name": "brazier",
+   "rect": [
+    624,
+    428,
+    656,
+    476
+   ],
+   "L_thing": 37.1,
+   "L_behind": 31.7,
+   "dL": 5.4,
+   "rgb_thing": [
+    136,
+    70,
+    48
+   ],
+   "rgb_behind": [
+    94,
+    70,
+    46
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1592.0,
+    672.0
+   ],
+   "file": "act1_forest_1592_672.png",
+   "kind": "portal",
+   "name": "portal",
+   "rect": [
+    784,
+    380,
+    848,
+    476
+   ],
+   "L_thing": 18.2,
+   "L_behind": 16.9,
+   "dL": 1.3,
+   "rgb_thing": [
+    60,
+    37,
+    61
+   ],
+   "rgb_behind": [
+    55,
+    37,
+    47
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1592.0,
+    672.0
+   ],
+   "file": "act1_forest_1592_672.png",
+   "kind": "enemy",
+   "name": "@area2d@210",
+   "rect": [
+    132,
+    10,
+    188,
+    66
+   ],
+   "L_thing": 6.0,
+   "L_behind": 3.4,
+   "dL": 2.6,
+   "rgb_thing": [
+    35,
+    17,
+    21
+   ],
+   "rgb_behind": [
+    10,
+    12,
+    20
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1592.0,
+    672.0
+   ],
+   "file": "act1_forest_1592_672.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    404,
+    660,
+    476
+   ],
+   "L_thing": 40.1,
+   "L_behind": 38.2,
+   "dL": 1.9,
+   "rgb_thing": [
+    138,
+    77,
+    54
+   ],
+   "rgb_behind": [
+    118,
+    84,
+    54
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1820.0,
+    624.0
+   ],
+   "file": "act1_forest_1820_624.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    72,
+    285,
+    488,
+    720
+   ],
+   "L_thing": 10.9,
+   "L_behind": 1.3,
+   "dL": 9.6,
+   "rgb_thing": [
+    40,
+    22,
+    47
+   ],
+   "rgb_behind": [
+    5,
+    4,
+    12
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1820.0,
+    624.0
+   ],
+   "file": "act1_forest_1820_624.png",
+   "kind": "wood",
+   "name": "wood",
+   "rect": [
+    0,
+    29,
+    72,
+    61
+   ],
+   "L_thing": 23.8,
+   "L_behind": 2.1,
+   "dL": 21.7,
+   "rgb_thing": [
+    67,
+    55,
+    41
+   ],
+   "rgb_behind": [
+    7,
+    7,
+    16
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1820.0,
+    624.0
+   ],
+   "file": "act1_forest_1820_624.png",
+   "kind": "wood",
+   "name": "wood",
+   "rect": [
+    0,
+    61,
+    8,
+    637
+   ],
+   "L_thing": 24.9,
+   "L_behind": 1.3,
+   "dL": 23.6,
+   "rgb_thing": [
+    67,
+    58,
+    41
+   ],
+   "rgb_behind": [
+    5,
+    4,
+    12
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1820.0,
+    624.0
+   ],
+   "file": "act1_forest_1820_624.png",
+   "kind": "wood",
+   "name": "wood",
+   "rect": [
+    808,
+    125,
+    1000,
+    157
+   ],
+   "L_thing": 23.8,
+   "L_behind": 15.4,
+   "dL": 8.4,
+   "rgb_thing": [
+    67,
+    55,
+    41
+   ],
+   "rgb_behind": [
+    31,
+    36,
+    62
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1820.0,
+    624.0
+   ],
+   "file": "act1_forest_1820_624.png",
+   "kind": "spikes",
+   "name": "spikes",
+   "rect": [
+    8,
+    605,
+    72,
+    637
+   ],
+   "L_thing": 17.4,
+   "L_behind": 1.3,
+   "dL": 16.1,
+   "rgb_thing": [
+    90,
+    10,
+    0
+   ],
+   "rgb_behind": [
+    5,
+    4,
+    12
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1820.0,
+    624.0
+   ],
+   "file": "act1_forest_1820_624.png",
+   "kind": "spikes",
+   "name": "spikes",
+   "rect": [
+    488,
+    605,
+    1280,
+    637
+   ],
+   "L_thing": 17.5,
+   "L_behind": 3.4,
+   "dL": 14.1,
+   "rgb_thing": [
+    90,
+    11,
+    0
+   ],
+   "rgb_behind": [
+    10,
+    12,
+    21
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1820.0,
+    624.0
+   ],
+   "file": "act1_forest_1820_624.png",
+   "kind": "falling",
+   "name": "falling",
+   "rect": [
+    1096,
+    125,
+    1224,
+    157
+   ],
+   "L_thing": 23.9,
+   "L_behind": 4.8,
+   "dL": 19.2,
+   "rgb_thing": [
+    63,
+    55,
+    41
+   ],
+   "rgb_behind": [
+    13,
+    16,
+    25
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1820.0,
+    624.0
+   ],
+   "file": "act1_forest_1820_624.png",
+   "kind": "falling",
+   "name": "falling",
+   "rect": [
+    552,
+    189,
+    712,
+    221
+   ],
+   "L_thing": 28.2,
+   "L_behind": 6.5,
+   "dL": 21.7,
+   "rgb_thing": [
+    77,
+    62,
+    45
+   ],
+   "rgb_behind": [
+    17,
+    20,
+    31
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1820.0,
+    624.0
+   ],
+   "file": "act1_forest_1820_624.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    72,
+    29,
+    104,
+    285
+   ],
+   "L_thing": 11.4,
+   "L_behind": 5.6,
+   "dL": 5.8,
+   "rgb_thing": [
+    28,
+    31,
+    48
+   ],
+   "rgb_behind": [
+    24,
+    16,
+    20
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1820.0,
+    624.0
+   ],
+   "file": "act1_forest_1820_624.png",
+   "kind": "brazier",
+   "name": "brazier",
+   "rect": [
+    168,
+    237,
+    200,
+    285
+   ],
+   "L_thing": 60.9,
+   "L_behind": 32.3,
+   "dL": 28.6,
+   "rgb_thing": [
+    205,
+    130,
+    46
+   ],
+   "rgb_behind": [
+    97,
+    70,
+    50
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1820.0,
+    624.0
+   ],
+   "file": "act1_forest_1820_624.png",
+   "kind": "portal",
+   "name": "portal",
+   "rect": [
+    328,
+    189,
+    392,
+    285
+   ],
+   "L_thing": 18.2,
+   "L_behind": 16.8,
+   "dL": 1.4,
+   "rgb_thing": [
+    60,
+    37,
+    61
+   ],
+   "rgb_behind": [
+    54,
+    37,
+    47
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    1820.0,
+    624.0
+   ],
+   "file": "act1_forest_1820_624.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    213,
+    660,
+    285
+   ],
+   "L_thing": 6.9,
+   "L_behind": 18.0,
+   "dL": 11.2,
+   "rgb_thing": [
+    36,
+    7,
+    4
+   ],
+   "rgb_behind": [
+    42,
+    44,
+    57
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    2650.0,
+    192.0
+   ],
+   "file": "act1_forest_2650_192.png",
+   "kind": "wood",
+   "name": "wood",
+   "rect": [
+    140,
+    384,
+    972,
+    416
+   ],
+   "L_thing": 23.9,
+   "L_behind": 5.4,
+   "dL": 18.5,
+   "rgb_thing": [
+    77,
+    55,
+    41
+   ],
+   "rgb_behind": [
+    15,
+    17,
+    30
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    2650.0,
+    192.0
+   ],
+   "file": "act1_forest_2650_192.png",
+   "kind": "wood",
+   "name": "wood",
+   "rect": [
+    1068,
+    448,
+    1280,
+    480
+   ],
+   "L_thing": 23.8,
+   "L_behind": 16.0,
+   "dL": 7.9,
+   "rgb_thing": [
+    67,
+    55,
+    41
+   ],
+   "rgb_behind": [
+    33,
+    39,
+    59
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    2650.0,
+    192.0
+   ],
+   "file": "act1_forest_2650_192.png",
+   "kind": "falling",
+   "name": "falling",
+   "rect": [
+    0,
+    384,
+    76,
+    416
+   ],
+   "L_thing": 23.5,
+   "L_behind": 1.3,
+   "dL": 22.2,
+   "rgb_thing": [
+    63,
+    50,
+    41
+   ],
+   "rgb_behind": [
+    5,
+    4,
+    12
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    2650.0,
+    192.0
+   ],
+   "file": "act1_forest_2650_192.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    972,
+    384,
+    1004,
+    720
+   ],
+   "L_thing": 6.4,
+   "L_behind": 1.3,
+   "dL": 5.1,
+   "rgb_thing": [
+    5,
+    20,
+    44
+   ],
+   "rgb_behind": [
+    5,
+    4,
+    12
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    2650.0,
+    192.0
+   ],
+   "file": "act1_forest_2650_192.png",
+   "kind": "chest",
+   "name": "chest",
+   "rect": [
+    324,
+    352,
+    372,
+    384
+   ],
+   "L_thing": 19.5,
+   "L_behind": 19.0,
+   "dL": 0.5,
+   "rgb_thing": [
+    86,
+    30,
+    0
+   ],
+   "rgb_behind": [
+    46,
+    29,
+    21
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    2650.0,
+    192.0
+   ],
+   "file": "act1_forest_2650_192.png",
+   "kind": "portal",
+   "name": "portal",
+   "rect": [
+    620,
+    288,
+    684,
+    384
+   ],
+   "L_thing": 21.0,
+   "L_behind": 20.4,
+   "dL": 0.7,
+   "rgb_thing": [
+    68,
+    42,
+    61
+   ],
+   "rgb_behind": [
+    60,
+    42,
+    49
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    2650.0,
+    192.0
+   ],
+   "file": "act1_forest_2650_192.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    312,
+    660,
+    384
+   ],
+   "L_thing": 19.1,
+   "L_behind": 22.0,
+   "dL": 3.0,
+   "rgb_thing": [
+    67,
+    37,
+    52
+   ],
+   "rgb_behind": [
+    66,
+    44,
+    67
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    3300.0,
+    640.0
+   ],
+   "file": "act1_forest_3300_640.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    528,
+    664,
+    720
+   ],
+   "L_thing": 11.3,
+   "L_behind": 2.4,
+   "dL": 8.9,
+   "rgb_thing": [
+    40,
+    22,
+    49
+   ],
+   "rgb_behind": [
+    9,
+    8,
+    16
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    3300.0,
+    640.0
+   ],
+   "file": "act1_forest_3300_640.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    664,
+    496,
+    760,
+    720
+   ],
+   "L_thing": 11.2,
+   "L_behind": 15.7,
+   "dL": 4.6,
+   "rgb_thing": [
+    40,
+    22,
+    47
+   ],
+   "rgb_behind": [
+    45,
+    36,
+    49
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    3300.0,
+    640.0
+   ],
+   "file": "act1_forest_3300_640.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    760,
+    464,
+    856,
+    720
+   ],
+   "L_thing": 11.6,
+   "L_behind": 19.0,
+   "dL": 7.4,
+   "rgb_thing": [
+    42,
+    22,
+    51
+   ],
+   "rgb_behind": [
+    38,
+    46,
+    63
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    3300.0,
+    640.0
+   ],
+   "file": "act1_forest_3300_640.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    856,
+    432,
+    952,
+    720
+   ],
+   "L_thing": 11.2,
+   "L_behind": 1.3,
+   "dL": 9.8,
+   "rgb_thing": [
+    40,
+    22,
+    49
+   ],
+   "rgb_behind": [
+    5,
+    4,
+    12
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    3300.0,
+    640.0
+   ],
+   "file": "act1_forest_3300_640.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    952,
+    400,
+    1048,
+    720
+   ],
+   "L_thing": 10.8,
+   "L_behind": 1.3,
+   "dL": 9.5,
+   "rgb_thing": [
+    40,
+    22,
+    47
+   ],
+   "rgb_behind": [
+    5,
+    4,
+    12
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    3300.0,
+    640.0
+   ],
+   "file": "act1_forest_3300_640.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1048,
+    368,
+    1144,
+    720
+   ],
+   "L_thing": 10.8,
+   "L_behind": 2.2,
+   "dL": 8.6,
+   "rgb_thing": [
+    40,
+    22,
+    47
+   ],
+   "rgb_behind": [
+    8,
+    7,
+    16
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    3300.0,
+    640.0
+   ],
+   "file": "act1_forest_3300_640.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1144,
+    336,
+    1240,
+    720
+   ],
+   "L_thing": 10.5,
+   "L_behind": 23.3,
+   "dL": 12.8,
+   "rgb_thing": [
+    39,
+    21,
+    47
+   ],
+   "rgb_behind": [
+    48,
+    55,
+    76
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    3300.0,
+    640.0
+   ],
+   "file": "act1_forest_3300_640.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1240,
+    304,
+    1280,
+    720
+   ],
+   "L_thing": 10.5,
+   "L_behind": 3.4,
+   "dL": 7.0,
+   "rgb_thing": [
+    39,
+    21,
+    47
+   ],
+   "rgb_behind": [
+    10,
+    12,
+    21
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    3300.0,
+    640.0
+   ],
+   "file": "act1_forest_3300_640.png",
+   "kind": "wood",
+   "name": "wood",
+   "rect": [
+    0,
+    336,
+    568,
+    432
+   ],
+   "L_thing": 23.9,
+   "L_behind": 2.2,
+   "dL": 21.7,
+   "rgb_thing": [
+    67,
+    55,
+    41
+   ],
+   "rgb_behind": [
+    8,
+    7,
+    16
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    3300.0,
+    640.0
+   ],
+   "file": "act1_forest_3300_640.png",
+   "kind": "chest",
+   "name": "chest",
+   "rect": [
+    1232,
+    272,
+    1280,
+    304
+   ],
+   "L_thing": 19.3,
+   "L_behind": 4.8,
+   "dL": 14.5,
+   "rgb_thing": [
+    86,
+    28,
+    0
+   ],
+   "rgb_behind": [
+    13,
+    13,
+    20
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    3300.0,
+    640.0
+   ],
+   "file": "act1_forest_3300_640.png",
+   "kind": "enemy",
+   "name": "@area2d@189",
+   "rect": [
+    150,
+    466,
+    206,
+    522
+   ],
+   "L_thing": 2.2,
+   "L_behind": 2.2,
+   "dL": 0.0,
+   "rgb_thing": [
+    8,
+    7,
+    16
+   ],
+   "rgb_behind": [
+    8,
+    7,
+    16
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    3300.0,
+    640.0
+   ],
+   "file": "act1_forest_3300_640.png",
+   "kind": "enemy",
+   "name": "@area2d@222",
+   "rect": [
+    974,
+    143,
+    1030,
+    199
+   ],
+   "L_thing": 10.9,
+   "L_behind": 1.3,
+   "dL": 9.6,
+   "rgb_thing": [
+    53,
+    18,
+    21
+   ],
+   "rgb_behind": [
+    5,
+    4,
+    12
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    3300.0,
+    640.0
+   ],
+   "file": "act1_forest_3300_640.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    456,
+    660,
+    528
+   ],
+   "L_thing": 7.7,
+   "L_behind": 4.0,
+   "dL": 3.7,
+   "rgb_thing": [
+    20,
+    15,
+    23
+   ],
+   "rgb_behind": [
+    12,
+    14,
+    21
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4230.0,
+    672.0
+   ],
+   "file": "act1_forest_4230_672.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    476,
+    788,
+    720
+   ],
+   "L_thing": 10.5,
+   "L_behind": 5.5,
+   "dL": 4.9,
+   "rgb_thing": [
+    38,
+    21,
+    46
+   ],
+   "rgb_behind": [
+    20,
+    17,
+    25
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4230.0,
+    672.0
+   ],
+   "file": "act1_forest_4230_672.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    788,
+    508,
+    884,
+    720
+   ],
+   "L_thing": 10.6,
+   "L_behind": 1.3,
+   "dL": 9.2,
+   "rgb_thing": [
+    39,
+    21,
+    47
+   ],
+   "rgb_behind": [
+    5,
+    4,
+    12
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4230.0,
+    672.0
+   ],
+   "file": "act1_forest_4230_672.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    884,
+    540,
+    980,
+    720
+   ],
+   "L_thing": 10.6,
+   "L_behind": 3.7,
+   "dL": 6.9,
+   "rgb_thing": [
+    39,
+    21,
+    47
+   ],
+   "rgb_behind": [
+    10,
+    12,
+    21
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4230.0,
+    672.0
+   ],
+   "file": "act1_forest_4230_672.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    980,
+    572,
+    1076,
+    720
+   ],
+   "L_thing": 11.3,
+   "L_behind": 14.9,
+   "dL": 3.6,
+   "rgb_thing": [
+    40,
+    22,
+    48
+   ],
+   "rgb_behind": [
+    31,
+    37,
+    55
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4230.0,
+    672.0
+   ],
+   "file": "act1_forest_4230_672.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1076,
+    604,
+    1172,
+    720
+   ],
+   "L_thing": 11.6,
+   "L_behind": 3.4,
+   "dL": 8.1,
+   "rgb_thing": [
+    40,
+    22,
+    49
+   ],
+   "rgb_behind": [
+    10,
+    12,
+    20
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4230.0,
+    672.0
+   ],
+   "file": "act1_forest_4230_672.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1172,
+    636,
+    1268,
+    720
+   ],
+   "L_thing": 10.7,
+   "L_behind": 1.3,
+   "dL": 9.4,
+   "rgb_thing": [
+    37,
+    22,
+    47
+   ],
+   "rgb_behind": [
+    5,
+    4,
+    12
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4230.0,
+    672.0
+   ],
+   "file": "act1_forest_4230_672.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1268,
+    668,
+    1280,
+    720
+   ],
+   "L_thing": 10.5,
+   "L_behind": 1.3,
+   "dL": 9.2,
+   "rgb_thing": [
+    35,
+    21,
+    46
+   ],
+   "rgb_behind": [
+    5,
+    4,
+    12
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4230.0,
+    672.0
+   ],
+   "file": "act1_forest_4230_672.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    596,
+    316,
+    628,
+    476
+   ],
+   "L_thing": 37.7,
+   "L_behind": 42.8,
+   "dL": 5.1,
+   "rgb_thing": [
+    65,
+    87,
+    90
+   ],
+   "rgb_behind": [
+    108,
+    99,
+    100
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4230.0,
+    672.0
+   ],
+   "file": "act1_forest_4230_672.png",
+   "kind": "brazier",
+   "name": "brazier",
+   "rect": [
+    660,
+    428,
+    692,
+    476
+   ],
+   "L_thing": 69.6,
+   "L_behind": 78.1,
+   "dL": 8.5,
+   "rgb_thing": [
+    228,
+    155,
+    58
+   ],
+   "rgb_behind": [
+    255,
+    178,
+    58
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4230.0,
+    672.0
+   ],
+   "file": "act1_forest_4230_672.png",
+   "kind": "portal",
+   "name": "portal",
+   "rect": [
+    692,
+    380,
+    756,
+    476
+   ],
+   "L_thing": 38.9,
+   "L_behind": 38.6,
+   "dL": 0.3,
+   "rgb_thing": [
+    133,
+    75,
+    77
+   ],
+   "rgb_behind": [
+    125,
+    78,
+    59
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4230.0,
+    672.0
+   ],
+   "file": "act1_forest_4230_672.png",
+   "kind": "enemy",
+   "name": "@area2d@198",
+   "rect": [
+    462,
+    414,
+    518,
+    470
+   ],
+   "L_thing": 4.8,
+   "L_behind": 3.7,
+   "dL": 1.1,
+   "rgb_thing": [
+    15,
+    15,
+    21
+   ],
+   "rgb_behind": [
+    10,
+    13,
+    20
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4230.0,
+    672.0
+   ],
+   "file": "act1_forest_4230_672.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    404,
+    660,
+    476
+   ],
+   "L_thing": 42.5,
+   "L_behind": 52.2,
+   "dL": 9.7,
+   "rgb_thing": [
+    133,
+    83,
+    64
+   ],
+   "rgb_behind": [
+    140,
+    119,
+    80
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4704.0,
+    768.0
+   ],
+   "file": "act1_forest_4704_768.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    336,
+    32,
+    720
+   ],
+   "L_thing": 10.8,
+   "L_behind": 11.6,
+   "dL": 0.8,
+   "rgb_thing": [
+    40,
+    22,
+    47
+   ],
+   "rgb_behind": [
+    26,
+    30,
+    47
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4704.0,
+    768.0
+   ],
+   "file": "act1_forest_4704_768.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    32,
+    368,
+    128,
+    720
+   ],
+   "L_thing": 11.0,
+   "L_behind": 14.9,
+   "dL": 3.9,
+   "rgb_thing": [
+    40,
+    22,
+    48
+   ],
+   "rgb_behind": [
+    31,
+    37,
+    55
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4704.0,
+    768.0
+   ],
+   "file": "act1_forest_4704_768.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    128,
+    400,
+    224,
+    720
+   ],
+   "L_thing": 11.0,
+   "L_behind": 3.4,
+   "dL": 7.6,
+   "rgb_thing": [
+    40,
+    22,
+    48
+   ],
+   "rgb_behind": [
+    10,
+    9,
+    20
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4704.0,
+    768.0
+   ],
+   "file": "act1_forest_4704_768.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    224,
+    432,
+    320,
+    720
+   ],
+   "L_thing": 10.8,
+   "L_behind": 1.3,
+   "dL": 9.5,
+   "rgb_thing": [
+    40,
+    22,
+    47
+   ],
+   "rgb_behind": [
+    5,
+    4,
+    12
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4704.0,
+    768.0
+   ],
+   "file": "act1_forest_4704_768.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    320,
+    464,
+    416,
+    720
+   ],
+   "L_thing": 10.8,
+   "L_behind": 2.1,
+   "dL": 8.7,
+   "rgb_thing": [
+    40,
+    22,
+    47
+   ],
+   "rgb_behind": [
+    7,
+    7,
+    16
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4704.0,
+    768.0
+   ],
+   "file": "act1_forest_4704_768.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    416,
+    496,
+    512,
+    720
+   ],
+   "L_thing": 10.9,
+   "L_behind": 25.2,
+   "dL": 14.3,
+   "rgb_thing": [
+    40,
+    22,
+    47
+   ],
+   "rgb_behind": [
+    53,
+    58,
+    81
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4704.0,
+    768.0
+   ],
+   "file": "act1_forest_4704_768.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    512,
+    528,
+    1280,
+    720
+   ],
+   "L_thing": 11.2,
+   "L_behind": 4.1,
+   "dL": 7.1,
+   "rgb_thing": [
+    40,
+    22,
+    49
+   ],
+   "rgb_behind": [
+    19,
+    10,
+    28
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4704.0,
+    768.0
+   ],
+   "file": "act1_forest_4704_768.png",
+   "kind": "castle_face",
+   "name": "castle_face",
+   "rect": [
+    832,
+    0,
+    1280,
+    432
+   ],
+   "L_thing": 10.8,
+   "L_behind": 3.0,
+   "dL": 7.9,
+   "rgb_thing": [
+    28,
+    25,
+    58
+   ],
+   "rgb_behind": [
+    14,
+    7,
+    21
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4704.0,
+    768.0
+   ],
+   "file": "act1_forest_4704_768.png",
+   "kind": "portal",
+   "name": "portal",
+   "rect": [
+    640,
+    432,
+    704,
+    528
+   ],
+   "L_thing": 54.4,
+   "L_behind": 18.8,
+   "dL": 35.6,
+   "rgb_thing": [
+    163,
+    124,
+    82
+   ],
+   "rgb_behind": [
+    57,
+    40,
+    48
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4704.0,
+    768.0
+   ],
+   "file": "act1_forest_4704_768.png",
+   "kind": "enemy",
+   "name": "@area2d@201",
+   "rect": [
+    1154,
+    466,
+    1210,
+    522
+   ],
+   "L_thing": 4.0,
+   "L_behind": 4.1,
+   "dL": 0.0,
+   "rgb_thing": [
+    19,
+    10,
+    26
+   ],
+   "rgb_behind": [
+    19,
+    10,
+    28
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4704.0,
+    768.0
+   ],
+   "file": "act1_forest_4704_768.png",
+   "kind": "enemy",
+   "name": "@area2d@228",
+   "rect": [
+    754,
+    272,
+    810,
+    328
+   ],
+   "L_thing": 5.1,
+   "L_behind": 2.1,
+   "dL": 3.0,
+   "rgb_thing": [
+    33,
+    10,
+    16
+   ],
+   "rgb_behind": [
+    7,
+    7,
+    16
+   ]
+  },
+  {
+   "room": "act1_forest.tscn",
+   "at": [
+    4704.0,
+    768.0
+   ],
+   "file": "act1_forest_4704_768.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    456,
+    660,
+    528
+   ],
+   "L_thing": 18.9,
+   "L_behind": 15.0,
+   "dL": 3.9,
+   "rgb_thing": [
+    68,
+    38,
+    48
+   ],
+   "rgb_behind": [
+    47,
+    33,
+    48
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    300.0,
+    686.0
+   ],
+   "file": "act1_wall_300_686.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    476,
+    1184,
+    720
+   ],
+   "L_thing": 12.6,
+   "L_behind": 11.0,
+   "dL": 1.5,
+   "rgb_thing": [
+    31,
+    28,
+    62
+   ],
+   "rgb_behind": [
+    24,
+    27,
+    47
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    300.0,
+    686.0
+   ],
+   "file": "act1_wall_300_686.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1184,
+    284,
+    1280,
+    720
+   ],
+   "L_thing": 14.8,
+   "L_behind": 21.3,
+   "dL": 6.6,
+   "rgb_thing": [
+    36,
+    32,
+    72
+   ],
+   "rgb_behind": [
+    43,
+    49,
+    81
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    300.0,
+    686.0
+   ],
+   "file": "act1_wall_300_686.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    1152,
+    284,
+    1184,
+    476
+   ],
+   "L_thing": 21.2,
+   "L_behind": 9.9,
+   "dL": 11.3,
+   "rgb_thing": [
+    43,
+    49,
+    74
+   ],
+   "rgb_behind": [
+    22,
+    26,
+    47
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    300.0,
+    686.0
+   ],
+   "file": "act1_wall_300_686.png",
+   "kind": "brazier",
+   "name": "brazier",
+   "rect": [
+    256,
+    428,
+    288,
+    476
+   ],
+   "L_thing": 40.0,
+   "L_behind": 21.2,
+   "dL": 18.8,
+   "rgb_thing": [
+    122,
+    88,
+    35
+   ],
+   "rgb_behind": [
+    43,
+    49,
+    70
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    300.0,
+    686.0
+   ],
+   "file": "act1_wall_300_686.png",
+   "kind": "enemy",
+   "name": "@area2d@806",
+   "rect": [
+    979,
+    302,
+    1035,
+    358
+   ],
+   "L_thing": 21.2,
+   "L_behind": 21.3,
+   "dL": 0.2,
+   "rgb_thing": [
+    43,
+    49,
+    74
+   ],
+   "rgb_behind": [
+    43,
+    49,
+    83
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    300.0,
+    686.0
+   ],
+   "file": "act1_wall_300_686.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    580,
+    404,
+    620,
+    476
+   ],
+   "L_thing": 19.5,
+   "L_behind": 22.6,
+   "dL": 3.1,
+   "rgb_thing": [
+    44,
+    44,
+    49
+   ],
+   "rgb_behind": [
+    52,
+    50,
+    83
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    736.0,
+    596.0
+   ],
+   "file": "act1_wall_736_596.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    692,
+    352,
+    720
+   ],
+   "L_thing": 28.8,
+   "L_behind": 9.9,
+   "dL": 18.9,
+   "rgb_thing": [
+    61,
+    63,
+    111
+   ],
+   "rgb_behind": [
+    22,
+    26,
+    47
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    736.0,
+    596.0
+   ],
+   "file": "act1_wall_736_596.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    352,
+    500,
+    1280,
+    720
+   ],
+   "L_thing": 6.6,
+   "L_behind": 1.3,
+   "dL": 5.3,
+   "rgb_thing": [
+    20,
+    16,
+    43
+   ],
+   "rgb_behind": [
+    4,
+    4,
+    14
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    736.0,
+    596.0
+   ],
+   "file": "act1_wall_736_596.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    736,
+    0,
+    864,
+    404
+   ],
+   "L_thing": 5.3,
+   "L_behind": 9.9,
+   "dL": 4.6,
+   "rgb_thing": [
+    16,
+    14,
+    36
+   ],
+   "rgb_behind": [
+    23,
+    26,
+    47
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    736.0,
+    596.0
+   ],
+   "file": "act1_wall_736_596.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    864,
+    0,
+    1280,
+    148
+   ],
+   "L_thing": 4.2,
+   "L_behind": 1.3,
+   "dL": 2.9,
+   "rgb_thing": [
+    14,
+    12,
+    32
+   ],
+   "rgb_behind": [
+    4,
+    4,
+    14
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    736.0,
+    596.0
+   ],
+   "file": "act1_wall_736_596.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    864,
+    276,
+    1280,
+    404
+   ],
+   "L_thing": 3.2,
+   "L_behind": 1.0,
+   "dL": 2.1,
+   "rgb_thing": [
+    10,
+    10,
+    26
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    12
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    736.0,
+    596.0
+   ],
+   "file": "act1_wall_736_596.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    320,
+    500,
+    352,
+    692
+   ],
+   "L_thing": 21.2,
+   "L_behind": 9.9,
+   "dL": 11.3,
+   "rgb_thing": [
+    43,
+    49,
+    75
+   ],
+   "rgb_behind": [
+    22,
+    26,
+    47
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    736.0,
+    596.0
+   ],
+   "file": "act1_wall_736_596.png",
+   "kind": "enemy",
+   "name": "@area2d@610",
+   "rect": [
+    804,
+    438,
+    860,
+    494
+   ],
+   "L_thing": 1.1,
+   "L_behind": 0.9,
+   "dL": 0.2,
+   "rgb_thing": [
+    4,
+    3,
+    8
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    9
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    736.0,
+    596.0
+   ],
+   "file": "act1_wall_736_596.png",
+   "kind": "enemy",
+   "name": "@area2d@806",
+   "rect": [
+    0,
+    603,
+    41,
+    659
+   ],
+   "L_thing": 17.2,
+   "L_behind": 9.5,
+   "dL": 7.7,
+   "rgb_thing": [
+    73,
+    28,
+    31
+   ],
+   "rgb_behind": [
+    21,
+    25,
+    47
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    736.0,
+    596.0
+   ],
+   "file": "act1_wall_736_596.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    404,
+    660,
+    476
+   ],
+   "L_thing": 22.6,
+   "L_behind": 27.1,
+   "dL": 4.5,
+   "rgb_thing": [
+    57,
+    46,
+    76
+   ],
+   "rgb_behind": [
+    57,
+    63,
+    87
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    1660.0,
+    596.0
+   ],
+   "file": "act1_wall_1660_596.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    500,
+    1280,
+    720
+   ],
+   "L_thing": 4.6,
+   "L_behind": 1.1,
+   "dL": 3.6,
+   "rgb_thing": [
+    15,
+    13,
+    34
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    12
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    1660.0,
+    596.0
+   ],
+   "file": "act1_wall_1660_596.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    0,
+    872,
+    52
+   ],
+   "L_thing": 2.6,
+   "L_behind": 1.1,
+   "dL": 1.6,
+   "rgb_thing": [
+    9,
+    8,
+    23
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    11
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    1660.0,
+    596.0
+   ],
+   "file": "act1_wall_1660_596.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    872,
+    0,
+    904,
+    404
+   ],
+   "L_thing": 2.1,
+   "L_behind": 1.1,
+   "dL": 1.0,
+   "rgb_thing": [
+    6,
+    6,
+    20
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    12
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    1660.0,
+    596.0
+   ],
+   "file": "act1_wall_1660_596.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    904,
+    116,
+    936,
+    148
+   ],
+   "L_thing": 2.0,
+   "L_behind": 1.0,
+   "dL": 1.0,
+   "rgb_thing": [
+    6,
+    6,
+    20
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    11
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    1660.0,
+    596.0
+   ],
+   "file": "act1_wall_1660_596.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    904,
+    308,
+    1280,
+    340
+   ],
+   "L_thing": 2.3,
+   "L_behind": 1.0,
+   "dL": 1.2,
+   "rgb_thing": [
+    7,
+    7,
+    21
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    12
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    1660.0,
+    596.0
+   ],
+   "file": "act1_wall_1660_596.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1032,
+    116,
+    1280,
+    148
+   ],
+   "L_thing": 2.6,
+   "L_behind": 1.3,
+   "dL": 1.3,
+   "rgb_thing": [
+    9,
+    8,
+    22
+   ],
+   "rgb_behind": [
+    4,
+    4,
+    14
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    1660.0,
+    596.0
+   ],
+   "file": "act1_wall_1660_596.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    968,
+    116,
+    1000,
+    308
+   ],
+   "L_thing": 1.0,
+   "L_behind": 1.0,
+   "dL": 0.1,
+   "rgb_thing": [
+    3,
+    3,
+    16
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    13
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    1660.0,
+    596.0
+   ],
+   "file": "act1_wall_1660_596.png",
+   "kind": "brazier",
+   "name": "brazier",
+   "rect": [
+    744,
+    452,
+    776,
+    500
+   ],
+   "L_thing": 3.5,
+   "L_behind": 1.2,
+   "dL": 2.2,
+   "rgb_thing": [
+    20,
+    10,
+    8
+   ],
+   "rgb_behind": [
+    4,
+    4,
+    9
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    1660.0,
+    596.0
+   ],
+   "file": "act1_wall_1660_596.png",
+   "kind": "enemy",
+   "name": "@area2d@616",
+   "rect": [
+    274,
+    438,
+    330,
+    494
+   ],
+   "L_thing": 1.0,
+   "L_behind": 1.0,
+   "dL": 0.0,
+   "rgb_thing": [
+    4,
+    3,
+    7
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    10
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    1660.0,
+    596.0
+   ],
+   "file": "act1_wall_1660_596.png",
+   "kind": "enemy",
+   "name": "@area2d@809",
+   "rect": [
+    1090,
+    405,
+    1146,
+    461
+   ],
+   "L_thing": 1.2,
+   "L_behind": 1.0,
+   "dL": 0.2,
+   "rgb_thing": [
+    5,
+    3,
+    6
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    10
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    1660.0,
+    596.0
+   ],
+   "file": "act1_wall_1660_596.png",
+   "kind": "enemy",
+   "name": "@area2d@812",
+   "rect": [
+    1238,
+    215,
+    1280,
+    271
+   ],
+   "L_thing": 1.2,
+   "L_behind": 1.2,
+   "dL": 0.0,
+   "rgb_thing": [
+    5,
+    3,
+    6
+   ],
+   "rgb_behind": [
+    4,
+    3,
+    13
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    1660.0,
+    596.0
+   ],
+   "file": "act1_wall_1660_596.png",
+   "kind": "enemy",
+   "name": "@area2d@815",
+   "rect": [
+    1131,
+    0,
+    1187,
+    33
+   ],
+   "L_thing": 1.2,
+   "L_behind": 1.0,
+   "dL": 0.1,
+   "rgb_thing": [
+    8,
+    3,
+    6
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    13
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    1660.0,
+    596.0
+   ],
+   "file": "act1_wall_1660_596.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    404,
+    660,
+    476
+   ],
+   "L_thing": 3.0,
+   "L_behind": 3.4,
+   "dL": 0.4,
+   "rgb_thing": [
+    16,
+    8,
+    11
+   ],
+   "rgb_behind": [
+    14,
+    11,
+    18
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2124.0,
+    608.0
+   ],
+   "file": "act1_wall_2124_608.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    476,
+    1280,
+    720
+   ],
+   "L_thing": 5.1,
+   "L_behind": 1.0,
+   "dL": 4.1,
+   "rgb_thing": [
+    16,
+    14,
+    37
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    12
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2124.0,
+    608.0
+   ],
+   "file": "act1_wall_2124_608.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    92,
+    8,
+    124
+   ],
+   "L_thing": 1.3,
+   "L_behind": 1.0,
+   "dL": 0.3,
+   "rgb_thing": [
+    4,
+    3,
+    16
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    12
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2124.0,
+    608.0
+   ],
+   "file": "act1_wall_2124_608.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    284,
+    616,
+    316
+   ],
+   "L_thing": 2.2,
+   "L_behind": 1.0,
+   "dL": 1.2,
+   "rgb_thing": [
+    7,
+    6,
+    21
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    12
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2124.0,
+    608.0
+   ],
+   "file": "act1_wall_2124_608.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    104,
+    92,
+    744,
+    124
+   ],
+   "L_thing": 2.4,
+   "L_behind": 1.2,
+   "dL": 1.1,
+   "rgb_thing": [
+    8,
+    7,
+    22
+   ],
+   "rgb_behind": [
+    4,
+    3,
+    14
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2124.0,
+    608.0
+   ],
+   "file": "act1_wall_2124_608.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    712,
+    284,
+    744,
+    316
+   ],
+   "L_thing": 2.6,
+   "L_behind": 1.6,
+   "dL": 1.0,
+   "rgb_thing": [
+    9,
+    8,
+    22
+   ],
+   "rgb_behind": [
+    5,
+    5,
+    15
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2124.0,
+    608.0
+   ],
+   "file": "act1_wall_2124_608.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    744,
+    0,
+    776,
+    380
+   ],
+   "L_thing": 2.3,
+   "L_behind": 1.2,
+   "dL": 1.1,
+   "rgb_thing": [
+    7,
+    7,
+    21
+   ],
+   "rgb_behind": [
+    4,
+    3,
+    13
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2124.0,
+    608.0
+   ],
+   "file": "act1_wall_2124_608.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    776,
+    0,
+    1280,
+    252
+   ],
+   "L_thing": 4.1,
+   "L_behind": 1.0,
+   "dL": 3.1,
+   "rgb_thing": [
+    14,
+    12,
+    31
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    11
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2124.0,
+    608.0
+   ],
+   "file": "act1_wall_2124_608.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    648,
+    0,
+    680,
+    92
+   ],
+   "L_thing": 1.3,
+   "L_behind": 1.3,
+   "dL": 0.0,
+   "rgb_thing": [
+    5,
+    3,
+    17
+   ],
+   "rgb_behind": [
+    4,
+    4,
+    13
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2124.0,
+    608.0
+   ],
+   "file": "act1_wall_2124_608.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    40,
+    92,
+    72,
+    284
+   ],
+   "L_thing": 1.0,
+   "L_behind": 1.0,
+   "dL": 0.1,
+   "rgb_thing": [
+    3,
+    3,
+    16
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    13
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2124.0,
+    608.0
+   ],
+   "file": "act1_wall_2124_608.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    648,
+    284,
+    680,
+    476
+   ],
+   "L_thing": 2.7,
+   "L_behind": 2.4,
+   "dL": 0.3,
+   "rgb_thing": [
+    12,
+    8,
+    20
+   ],
+   "rgb_behind": [
+    10,
+    7,
+    17
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2124.0,
+    608.0
+   ],
+   "file": "act1_wall_2124_608.png",
+   "kind": "gate",
+   "name": "gate",
+   "rect": [
+    744,
+    380,
+    776,
+    476
+   ],
+   "L_thing": 1.3,
+   "L_behind": 1.6,
+   "dL": 0.3,
+   "rgb_thing": [
+    6,
+    4,
+    14
+   ],
+   "rgb_behind": [
+    6,
+    5,
+    15
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2124.0,
+    608.0
+   ],
+   "file": "act1_wall_2124_608.png",
+   "kind": "switch",
+   "name": "switch",
+   "rect": [
+    904,
+    412,
+    936,
+    476
+   ],
+   "L_thing": 3.8,
+   "L_behind": 1.8,
+   "dL": 2.0,
+   "rgb_thing": [
+    21,
+    11,
+    9
+   ],
+   "rgb_behind": [
+    7,
+    5,
+    14
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2124.0,
+    608.0
+   ],
+   "file": "act1_wall_2124_608.png",
+   "kind": "enemy",
+   "name": "@area2d@809",
+   "rect": [
+    347,
+    376,
+    403,
+    432
+   ],
+   "L_thing": 1.2,
+   "L_behind": 0.9,
+   "dL": 0.3,
+   "rgb_thing": [
+    5,
+    3,
+    7
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    10
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2124.0,
+    608.0
+   ],
+   "file": "act1_wall_2124_608.png",
+   "kind": "enemy",
+   "name": "@area2d@812",
+   "rect": [
+    423,
+    137,
+    479,
+    193
+   ],
+   "L_thing": 1.7,
+   "L_behind": 1.3,
+   "dL": 0.4,
+   "rgb_thing": [
+    8,
+    5,
+    7
+   ],
+   "rgb_behind": [
+    4,
+    4,
+    13
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2124.0,
+    608.0
+   ],
+   "file": "act1_wall_2124_608.png",
+   "kind": "enemy",
+   "name": "@area2d@815",
+   "rect": [
+    265,
+    3,
+    321,
+    59
+   ],
+   "L_thing": 1.2,
+   "L_behind": 1.0,
+   "dL": 0.2,
+   "rgb_thing": [
+    5,
+    3,
+    7
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    11
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2124.0,
+    608.0
+   ],
+   "file": "act1_wall_2124_608.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    404,
+    660,
+    476
+   ],
+   "L_thing": 3.1,
+   "L_behind": 3.2,
+   "dL": 0.1,
+   "rgb_thing": [
+    15,
+    8,
+    12
+   ],
+   "rgb_behind": [
+    13,
+    10,
+    20
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2326.0,
+    320.0
+   ],
+   "file": "act1_wall_2326_320.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    476,
+    212,
+    508
+   ],
+   "L_thing": 2.0,
+   "L_behind": 2.8,
+   "dL": 0.8,
+   "rgb_thing": [
+    6,
+    6,
+    20
+   ],
+   "rgb_behind": [
+    6,
+    4,
+    47
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2326.0,
+    320.0
+   ],
+   "file": "act1_wall_2326_320.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    668,
+    340,
+    700
+   ],
+   "L_thing": 2.3,
+   "L_behind": 1.2,
+   "dL": 1.1,
+   "rgb_thing": [
+    8,
+    7,
+    22
+   ],
+   "rgb_behind": [
+    4,
+    3,
+    13
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2326.0,
+    320.0
+   ],
+   "file": "act1_wall_2326_320.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    308,
+    476,
+    340,
+    508
+   ],
+   "L_thing": 2.0,
+   "L_behind": 9.3,
+   "dL": 7.2,
+   "rgb_thing": [
+    6,
+    6,
+    20
+   ],
+   "rgb_behind": [
+    21,
+    22,
+    51
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2326.0,
+    320.0
+   ],
+   "file": "act1_wall_2326_320.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    340,
+    476,
+    372,
+    720
+   ],
+   "L_thing": 2.4,
+   "L_behind": 1.6,
+   "dL": 0.9,
+   "rgb_thing": [
+    7,
+    7,
+    24
+   ],
+   "rgb_behind": [
+    5,
+    4,
+    15
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2326.0,
+    320.0
+   ],
+   "file": "act1_wall_2326_320.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    372,
+    476,
+    1280,
+    720
+   ],
+   "L_thing": 7.9,
+   "L_behind": 17.1,
+   "dL": 9.2,
+   "rgb_thing": [
+    23,
+    19,
+    48
+   ],
+   "rgb_behind": [
+    40,
+    39,
+    76
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2326.0,
+    320.0
+   ],
+   "file": "act1_wall_2326_320.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    660,
+    284,
+    724,
+    316
+   ],
+   "L_thing": 21.9,
+   "L_behind": 19.4,
+   "dL": 2.5,
+   "rgb_thing": [
+    49,
+    48,
+    92
+   ],
+   "rgb_behind": [
+    43,
+    43,
+    81
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2326.0,
+    320.0
+   ],
+   "file": "act1_wall_2326_320.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1044,
+    284,
+    1236,
+    316
+   ],
+   "L_thing": 23.2,
+   "L_behind": 15.2,
+   "dL": 7.9,
+   "rgb_thing": [
+    52,
+    49,
+    95
+   ],
+   "rgb_behind": [
+    33,
+    35,
+    72
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2326.0,
+    320.0
+   ],
+   "file": "act1_wall_2326_320.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    628,
+    284,
+    660,
+    476
+   ],
+   "L_thing": 17.0,
+   "L_behind": 17.9,
+   "dL": 0.9,
+   "rgb_thing": [
+    42,
+    35,
+    75
+   ],
+   "rgb_behind": [
+    40,
+    41,
+    72
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2326.0,
+    320.0
+   ],
+   "file": "act1_wall_2326_320.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    244,
+    476,
+    276,
+    668
+   ],
+   "L_thing": 2.2,
+   "L_behind": 2.0,
+   "dL": 0.3,
+   "rgb_thing": [
+    8,
+    6,
+    20
+   ],
+   "rgb_behind": [
+    7,
+    6,
+    16
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2326.0,
+    320.0
+   ],
+   "file": "act1_wall_2326_320.png",
+   "kind": "slab",
+   "name": "slab",
+   "rect": [
+    724,
+    284,
+    1044,
+    316
+   ],
+   "L_thing": 26.6,
+   "L_behind": 18.0,
+   "dL": 8.6,
+   "rgb_thing": [
+    65,
+    57,
+    100
+   ],
+   "rgb_behind": [
+    41,
+    40,
+    80
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2326.0,
+    320.0
+   ],
+   "file": "act1_wall_2326_320.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    404,
+    660,
+    476
+   ],
+   "L_thing": 17.0,
+   "L_behind": 16.0,
+   "dL": 1.0,
+   "rgb_thing": [
+    56,
+    32,
+    50
+   ],
+   "rgb_behind": [
+    38,
+    36,
+    69
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2700.0,
+    320.0
+   ],
+   "file": "act1_wall_2700_320.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    476,
+    744,
+    720
+   ],
+   "L_thing": 9.4,
+   "L_behind": 15.5,
+   "dL": 6.0,
+   "rgb_thing": [
+    26,
+    22,
+    56
+   ],
+   "rgb_behind": [
+    35,
+    35,
+    74
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2700.0,
+    320.0
+   ],
+   "file": "act1_wall_2700_320.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    296,
+    284,
+    488,
+    316
+   ],
+   "L_thing": 23.2,
+   "L_behind": 15.2,
+   "dL": 7.9,
+   "rgb_thing": [
+    52,
+    49,
+    95
+   ],
+   "rgb_behind": [
+    33,
+    35,
+    72
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2700.0,
+    320.0
+   ],
+   "file": "act1_wall_2700_320.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    744,
+    668,
+    1280,
+    720
+   ],
+   "L_thing": 4.9,
+   "L_behind": 1.6,
+   "dL": 3.4,
+   "rgb_thing": [
+    15,
+    14,
+    36
+   ],
+   "rgb_behind": [
+    5,
+    4,
+    15
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2700.0,
+    320.0
+   ],
+   "file": "act1_wall_2700_320.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    904,
+    284,
+    936,
+    412
+   ],
+   "L_thing": 16.7,
+   "L_behind": 13.5,
+   "dL": 3.2,
+   "rgb_thing": [
+    37,
+    37,
+    72
+   ],
+   "rgb_behind": [
+    30,
+    31,
+    66
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2700.0,
+    320.0
+   ],
+   "file": "act1_wall_2700_320.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    904,
+    476,
+    936,
+    572
+   ],
+   "L_thing": 4.3,
+   "L_behind": 15.2,
+   "dL": 11.0,
+   "rgb_thing": [
+    14,
+    13,
+    29
+   ],
+   "rgb_behind": [
+    33,
+    35,
+    69
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2700.0,
+    320.0
+   ],
+   "file": "act1_wall_2700_320.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    936,
+    284,
+    1096,
+    572
+   ],
+   "L_thing": 3.6,
+   "L_behind": 1.8,
+   "dL": 1.8,
+   "rgb_thing": [
+    11,
+    11,
+    29
+   ],
+   "rgb_behind": [
+    5,
+    4,
+    16
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2700.0,
+    320.0
+   ],
+   "file": "act1_wall_2700_320.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1096,
+    284,
+    1280,
+    316
+   ],
+   "L_thing": 2.0,
+   "L_behind": 2.6,
+   "dL": 0.6,
+   "rgb_thing": [
+    6,
+    6,
+    21
+   ],
+   "rgb_behind": [
+    5,
+    3,
+    43
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2700.0,
+    320.0
+   ],
+   "file": "act1_wall_2700_320.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1096,
+    476,
+    1128,
+    508
+   ],
+   "L_thing": 2.7,
+   "L_behind": 1.2,
+   "dL": 1.4,
+   "rgb_thing": [
+    9,
+    8,
+    22
+   ],
+   "rgb_behind": [
+    4,
+    4,
+    14
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2700.0,
+    320.0
+   ],
+   "file": "act1_wall_2700_320.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1224,
+    476,
+    1280,
+    508
+   ],
+   "L_thing": 2.1,
+   "L_behind": 1.0,
+   "dL": 1.0,
+   "rgb_thing": [
+    6,
+    6,
+    21
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    12
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2700.0,
+    320.0
+   ],
+   "file": "act1_wall_2700_320.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    744,
+    476,
+    776,
+    668
+   ],
+   "L_thing": 18.0,
+   "L_behind": 15.2,
+   "dL": 2.8,
+   "rgb_thing": [
+    41,
+    40,
+    74
+   ],
+   "rgb_behind": [
+    33,
+    35,
+    69
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2700.0,
+    320.0
+   ],
+   "file": "act1_wall_2700_320.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    1160,
+    476,
+    1192,
+    668
+   ],
+   "L_thing": 1.1,
+   "L_behind": 1.2,
+   "dL": 0.1,
+   "rgb_thing": [
+    4,
+    3,
+    17
+   ],
+   "rgb_behind": [
+    4,
+    3,
+    13
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2700.0,
+    320.0
+   ],
+   "file": "act1_wall_2700_320.png",
+   "kind": "slab",
+   "name": "slab",
+   "rect": [
+    0,
+    284,
+    296,
+    316
+   ],
+   "L_thing": 26.6,
+   "L_behind": 18.0,
+   "dL": 8.6,
+   "rgb_thing": [
+    65,
+    57,
+    100
+   ],
+   "rgb_behind": [
+    41,
+    40,
+    77
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2700.0,
+    320.0
+   ],
+   "file": "act1_wall_2700_320.png",
+   "kind": "gate",
+   "name": "gate",
+   "rect": [
+    1032,
+    572,
+    1096,
+    668
+   ],
+   "L_thing": 1.0,
+   "L_behind": 1.2,
+   "dL": 0.2,
+   "rgb_thing": [
+    5,
+    1,
+    14
+   ],
+   "rgb_behind": [
+    4,
+    3,
+    14
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2700.0,
+    320.0
+   ],
+   "file": "act1_wall_2700_320.png",
+   "kind": "switch",
+   "name": "switch",
+   "rect": [
+    904,
+    412,
+    936,
+    476
+   ],
+   "L_thing": 21.3,
+   "L_behind": 13.6,
+   "dL": 7.7,
+   "rgb_thing": [
+    71,
+    45,
+    36
+   ],
+   "rgb_behind": [
+    31,
+    31,
+    66
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    2700.0,
+    320.0
+   ],
+   "file": "act1_wall_2700_320.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    404,
+    660,
+    476
+   ],
+   "L_thing": 16.5,
+   "L_behind": 18.3,
+   "dL": 1.8,
+   "rgb_thing": [
+    61,
+    33,
+    49
+   ],
+   "rgb_behind": [
+    42,
+    41,
+    76
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    476,
+    224,
+    636
+   ],
+   "L_thing": 2.8,
+   "L_behind": 1.0,
+   "dL": 1.8,
+   "rgb_thing": [
+    9,
+    8,
+    26
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    12
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    92,
+    32,
+    380
+   ],
+   "L_thing": 2.3,
+   "L_behind": 1.2,
+   "dL": 1.2,
+   "rgb_thing": [
+    7,
+    7,
+    21
+   ],
+   "rgb_behind": [
+    4,
+    3,
+    13
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    32,
+    92,
+    480,
+    124
+   ],
+   "L_thing": 2.0,
+   "L_behind": 2.7,
+   "dL": 0.7,
+   "rgb_thing": [
+    6,
+    6,
+    20
+   ],
+   "rgb_behind": [
+    6,
+    4,
+    45
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    32,
+    284,
+    64,
+    316
+   ],
+   "L_thing": 2.6,
+   "L_behind": 1.2,
+   "dL": 1.4,
+   "rgb_thing": [
+    9,
+    8,
+    22
+   ],
+   "rgb_behind": [
+    4,
+    4,
+    14
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    160,
+    284,
+    608,
+    316
+   ],
+   "L_thing": 2.2,
+   "L_behind": 1.1,
+   "dL": 1.1,
+   "rgb_thing": [
+    6,
+    6,
+    21
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    13
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    320,
+    476,
+    736,
+    636
+   ],
+   "L_thing": 3.3,
+   "L_behind": 1.2,
+   "dL": 2.1,
+   "rgb_thing": [
+    11,
+    10,
+    27
+   ],
+   "rgb_behind": [
+    4,
+    4,
+    14
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    576,
+    92,
+    608,
+    124
+   ],
+   "L_thing": 2.0,
+   "L_behind": 12.7,
+   "dL": 10.7,
+   "rgb_thing": [
+    6,
+    6,
+    21
+   ],
+   "rgb_behind": [
+    31,
+    21,
+    69
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    608,
+    92,
+    640,
+    380
+   ],
+   "L_thing": 2.6,
+   "L_behind": 9.3,
+   "dL": 6.7,
+   "rgb_thing": [
+    8,
+    7,
+    24
+   ],
+   "rgb_behind": [
+    21,
+    25,
+    47
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    640,
+    92,
+    736,
+    124
+   ],
+   "L_thing": 7.8,
+   "L_behind": 18.0,
+   "dL": 10.2,
+   "rgb_thing": [
+    21,
+    20,
+    46
+   ],
+   "rgb_behind": [
+    41,
+    40,
+    77
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    736,
+    572,
+    928,
+    636
+   ],
+   "L_thing": 2.8,
+   "L_behind": 1.0,
+   "dL": 1.8,
+   "rgb_thing": [
+    9,
+    8,
+    25
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    11
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    928,
+    92,
+    1056,
+    124
+   ],
+   "L_thing": 24.4,
+   "L_behind": 15.5,
+   "dL": 9.0,
+   "rgb_thing": [
+    54,
+    52,
+    97
+   ],
+   "rgb_behind": [
+    33,
+    35,
+    72
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    928,
+    476,
+    1056,
+    636
+   ],
+   "L_thing": 4.7,
+   "L_behind": 1.5,
+   "dL": 3.2,
+   "rgb_thing": [
+    14,
+    13,
+    35
+   ],
+   "rgb_behind": [
+    5,
+    4,
+    15
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1056,
+    0,
+    1120,
+    636
+   ],
+   "L_thing": 10.5,
+   "L_behind": 18.0,
+   "dL": 7.5,
+   "rgb_thing": [
+    27,
+    24,
+    72
+   ],
+   "rgb_behind": [
+    41,
+    40,
+    77
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1120,
+    284,
+    1280,
+    636
+   ],
+   "L_thing": 6.5,
+   "L_behind": 1.6,
+   "dL": 4.9,
+   "rgb_thing": [
+    20,
+    16,
+    41
+   ],
+   "rgb_behind": [
+    5,
+    3,
+    19
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "wood",
+   "name": "wood",
+   "rect": [
+    704,
+    412,
+    736,
+    476
+   ],
+   "L_thing": 26.9,
+   "L_behind": 21.2,
+   "dL": 5.7,
+   "rgb_thing": [
+    109,
+    44,
+    1
+   ],
+   "rgb_behind": [
+    50,
+    47,
+    81
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "spikes",
+   "name": "spikes",
+   "rect": [
+    736,
+    540,
+    928,
+    572
+   ],
+   "L_thing": 18.9,
+   "L_behind": 22.4,
+   "dL": 3.6,
+   "rgb_thing": [
+    47,
+    40,
+    66
+   ],
+   "rgb_behind": [
+    54,
+    50,
+    86
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    512,
+    92,
+    544,
+    284
+   ],
+   "L_thing": 1.3,
+   "L_behind": 1.3,
+   "dL": 0.0,
+   "rgb_thing": [
+    4,
+    4,
+    17
+   ],
+   "rgb_behind": [
+    4,
+    4,
+    15
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    96,
+    284,
+    128,
+    476
+   ],
+   "L_thing": 1.1,
+   "L_behind": 1.2,
+   "dL": 0.1,
+   "rgb_thing": [
+    4,
+    3,
+    17
+   ],
+   "rgb_behind": [
+    4,
+    3,
+    13
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    256,
+    476,
+    288,
+    720
+   ],
+   "L_thing": 1.2,
+   "L_behind": 1.2,
+   "dL": 0.0,
+   "rgb_thing": [
+    5,
+    3,
+    17
+   ],
+   "rgb_behind": [
+    4,
+    3,
+    14
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "chest",
+   "name": "chest",
+   "rect": [
+    984,
+    444,
+    1032,
+    476
+   ],
+   "L_thing": 19.3,
+   "L_behind": 19.4,
+   "dL": 0.1,
+   "rgb_thing": [
+    85,
+    29,
+    0
+   ],
+   "rgb_behind": [
+    51,
+    40,
+    25
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "gate",
+   "name": "gate",
+   "rect": [
+    0,
+    380,
+    32,
+    476
+   ],
+   "L_thing": 1.0,
+   "L_behind": 1.3,
+   "dL": 0.3,
+   "rgb_thing": [
+    6,
+    1,
+    14
+   ],
+   "rgb_behind": [
+    4,
+    4,
+    14
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "slab",
+   "name": "slab",
+   "rect": [
+    736,
+    476,
+    928,
+    508
+   ],
+   "L_thing": 28.1,
+   "L_behind": 22.7,
+   "dL": 5.3,
+   "rgb_thing": [
+    68,
+    60,
+    105
+   ],
+   "rgb_behind": [
+    54,
+    50,
+    90
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "slab",
+   "name": "slab",
+   "rect": [
+    736,
+    92,
+    928,
+    124
+   ],
+   "L_thing": 26.6,
+   "L_behind": 16.2,
+   "dL": 10.4,
+   "rgb_thing": [
+    65,
+    57,
+    100
+   ],
+   "rgb_behind": [
+    35,
+    37,
+    72
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "sword",
+   "name": "sword",
+   "rect": [
+    992,
+    60,
+    1024,
+    92
+   ],
+   "L_thing": 22.4,
+   "L_behind": 22.4,
+   "dL": 0.0,
+   "rgb_thing": [
+    50,
+    51,
+    83
+   ],
+   "rgb_behind": [
+    45,
+    52,
+    83
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "enemy",
+   "name": "@area2d@845",
+   "rect": [
+    797,
+    644,
+    853,
+    700
+   ],
+   "L_thing": 1.2,
+   "L_behind": 1.0,
+   "dL": 0.2,
+   "rgb_thing": [
+    8,
+    3,
+    7
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    10
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3232.0,
+    416.0
+   ],
+   "file": "act1_wall_3232_416.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    404,
+    660,
+    476
+   ],
+   "L_thing": 8.0,
+   "L_behind": 4.2,
+   "dL": 3.8,
+   "rgb_thing": [
+    37,
+    13,
+    22
+   ],
+   "rgb_behind": [
+    17,
+    13,
+    23
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3136.0,
+    608.0
+   ],
+   "file": "act1_wall_3136_608.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    476,
+    1280,
+    720
+   ],
+   "L_thing": 4.9,
+   "L_behind": 1.0,
+   "dL": 3.8,
+   "rgb_thing": [
+    16,
+    14,
+    35
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    12
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3136.0,
+    608.0
+   ],
+   "file": "act1_wall_3136_608.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    92,
+    416,
+    252
+   ],
+   "L_thing": 3.2,
+   "L_behind": 1.1,
+   "dL": 2.1,
+   "rgb_thing": [
+    11,
+    10,
+    28
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    13
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3136.0,
+    608.0
+   ],
+   "file": "act1_wall_3136_608.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    512,
+    92,
+    928,
+    252
+   ],
+   "L_thing": 3.0,
+   "L_behind": 1.2,
+   "dL": 1.9,
+   "rgb_thing": [
+    10,
+    9,
+    27
+   ],
+   "rgb_behind": [
+    4,
+    3,
+    14
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3136.0,
+    608.0
+   ],
+   "file": "act1_wall_3136_608.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    928,
+    188,
+    1120,
+    252
+   ],
+   "L_thing": 2.8,
+   "L_behind": 1.0,
+   "dL": 1.8,
+   "rgb_thing": [
+    9,
+    8,
+    25
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    12
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3136.0,
+    608.0
+   ],
+   "file": "act1_wall_3136_608.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1120,
+    92,
+    1248,
+    252
+   ],
+   "L_thing": 4.7,
+   "L_behind": 1.5,
+   "dL": 3.2,
+   "rgb_thing": [
+    15,
+    13,
+    35
+   ],
+   "rgb_behind": [
+    5,
+    4,
+    15
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3136.0,
+    608.0
+   ],
+   "file": "act1_wall_3136_608.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1248,
+    0,
+    1280,
+    252
+   ],
+   "L_thing": 6.0,
+   "L_behind": 1.4,
+   "dL": 4.6,
+   "rgb_thing": [
+    18,
+    15,
+    44
+   ],
+   "rgb_behind": [
+    4,
+    4,
+    15
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3136.0,
+    608.0
+   ],
+   "file": "act1_wall_3136_608.png",
+   "kind": "wood",
+   "name": "wood",
+   "rect": [
+    896,
+    28,
+    928,
+    92
+   ],
+   "L_thing": 24.0,
+   "L_behind": 19.4,
+   "dL": 4.7,
+   "rgb_thing": [
+    98,
+    40,
+    1
+   ],
+   "rgb_behind": [
+    43,
+    43,
+    81
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3136.0,
+    608.0
+   ],
+   "file": "act1_wall_3136_608.png",
+   "kind": "spikes",
+   "name": "spikes",
+   "rect": [
+    928,
+    156,
+    1120,
+    188
+   ],
+   "L_thing": 18.9,
+   "L_behind": 22.6,
+   "dL": 3.7,
+   "rgb_thing": [
+    47,
+    40,
+    66
+   ],
+   "rgb_behind": [
+    53,
+    50,
+    86
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3136.0,
+    608.0
+   ],
+   "file": "act1_wall_3136_608.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    288,
+    0,
+    320,
+    92
+   ],
+   "L_thing": 1.0,
+   "L_behind": 1.1,
+   "dL": 0.1,
+   "rgb_thing": [
+    4,
+    3,
+    17
+   ],
+   "rgb_behind": [
+    4,
+    3,
+    12
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3136.0,
+    608.0
+   ],
+   "file": "act1_wall_3136_608.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    448,
+    92,
+    480,
+    476
+   ],
+   "L_thing": 1.2,
+   "L_behind": 1.1,
+   "dL": 0.1,
+   "rgb_thing": [
+    5,
+    3,
+    17
+   ],
+   "rgb_behind": [
+    4,
+    3,
+    14
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3136.0,
+    608.0
+   ],
+   "file": "act1_wall_3136_608.png",
+   "kind": "chest",
+   "name": "chest",
+   "rect": [
+    1176,
+    60,
+    1224,
+    92
+   ],
+   "L_thing": 19.3,
+   "L_behind": 22.7,
+   "dL": 3.5,
+   "rgb_thing": [
+    85,
+    29,
+    0
+   ],
+   "rgb_behind": [
+    51,
+    48,
+    25
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3136.0,
+    608.0
+   ],
+   "file": "act1_wall_3136_608.png",
+   "kind": "gate",
+   "name": "gate",
+   "rect": [
+    160,
+    0,
+    224,
+    92
+   ],
+   "L_thing": 0.9,
+   "L_behind": 1.2,
+   "dL": 0.2,
+   "rgb_thing": [
+    5,
+    1,
+    14
+   ],
+   "rgb_behind": [
+    4,
+    3,
+    14
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3136.0,
+    608.0
+   ],
+   "file": "act1_wall_3136_608.png",
+   "kind": "slab",
+   "name": "slab",
+   "rect": [
+    928,
+    92,
+    1120,
+    124
+   ],
+   "L_thing": 26.6,
+   "L_behind": 22.7,
+   "dL": 3.9,
+   "rgb_thing": [
+    65,
+    57,
+    100
+   ],
+   "rgb_behind": [
+    54,
+    50,
+    90
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3136.0,
+    608.0
+   ],
+   "file": "act1_wall_3136_608.png",
+   "kind": "enemy",
+   "name": "@area2d@553",
+   "rect": [
+    716,
+    432,
+    772,
+    488
+   ],
+   "L_thing": 2.4,
+   "L_behind": 1.6,
+   "dL": 0.8,
+   "rgb_thing": [
+    13,
+    6,
+    8
+   ],
+   "rgb_behind": [
+    7,
+    4,
+    10
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3136.0,
+    608.0
+   ],
+   "file": "act1_wall_3136_608.png",
+   "kind": "enemy",
+   "name": "@area2d@556",
+   "rect": [
+    1164,
+    432,
+    1220,
+    488
+   ],
+   "L_thing": 1.1,
+   "L_behind": 0.9,
+   "dL": 0.2,
+   "rgb_thing": [
+    6,
+    3,
+    7
+   ],
+   "rgb_behind": [
+    4,
+    2,
+    7
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3136.0,
+    608.0
+   ],
+   "file": "act1_wall_3136_608.png",
+   "kind": "enemy",
+   "name": "@area2d@845",
+   "rect": [
+    860,
+    351,
+    916,
+    407
+   ],
+   "L_thing": 2.1,
+   "L_behind": 1.5,
+   "dL": 0.6,
+   "rgb_thing": [
+    10,
+    6,
+    9
+   ],
+   "rgb_behind": [
+    6,
+    5,
+    12
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    3136.0,
+    608.0
+   ],
+   "file": "act1_wall_3136_608.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    404,
+    660,
+    476
+   ],
+   "L_thing": 2.8,
+   "L_behind": 3.0,
+   "dL": 0.1,
+   "rgb_thing": [
+    15,
+    9,
+    11
+   ],
+   "rgb_behind": [
+    12,
+    10,
+    15
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    4700.0,
+    704.0
+   ],
+   "file": "act1_wall_4700_704.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    476,
+    872,
+    720
+   ],
+   "L_thing": 12.2,
+   "L_behind": 11.2,
+   "dL": 1.0,
+   "rgb_thing": [
+    31,
+    28,
+    62
+   ],
+   "rgb_behind": [
+    33,
+    28,
+    47
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    4700.0,
+    704.0
+   ],
+   "file": "act1_wall_4700_704.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    712,
+    284,
+    840,
+    348
+   ],
+   "L_thing": 25.0,
+   "L_behind": 18.3,
+   "dL": 6.7,
+   "rgb_thing": [
+    54,
+    54,
+    100
+   ],
+   "rgb_behind": [
+    35,
+    47,
+    72
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    4700.0,
+    704.0
+   ],
+   "file": "act1_wall_4700_704.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    840,
+    284,
+    872,
+    412
+   ],
+   "L_thing": 23.0,
+   "L_behind": 21.2,
+   "dL": 1.9,
+   "rgb_thing": [
+    49,
+    51,
+    86
+   ],
+   "rgb_behind": [
+    43,
+    49,
+    80
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    4700.0,
+    704.0
+   ],
+   "file": "act1_wall_4700_704.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    872,
+    284,
+    1280,
+    720
+   ],
+   "L_thing": 7.5,
+   "L_behind": 2.0,
+   "dL": 5.6,
+   "rgb_thing": [
+    22,
+    19,
+    49
+   ],
+   "rgb_behind": [
+    5,
+    3,
+    19
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    4700.0,
+    704.0
+   ],
+   "file": "act1_wall_4700_704.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1032,
+    0,
+    1096,
+    92
+   ],
+   "L_thing": 2.2,
+   "L_behind": 7.3,
+   "dL": 5.1,
+   "rgb_thing": [
+    6,
+    6,
+    21
+   ],
+   "rgb_behind": [
+    17,
+    17,
+    26
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    4700.0,
+    704.0
+   ],
+   "file": "act1_wall_4700_704.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    680,
+    284,
+    712,
+    476
+   ],
+   "L_thing": 22.4,
+   "L_behind": 21.8,
+   "dL": 0.7,
+   "rgb_thing": [
+    45,
+    52,
+    77
+   ],
+   "rgb_behind": [
+    46,
+    50,
+    83
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    4700.0,
+    704.0
+   ],
+   "file": "act1_wall_4700_704.png",
+   "kind": "switch",
+   "name": "switch",
+   "rect": [
+    840,
+    412,
+    872,
+    476
+   ],
+   "L_thing": 21.3,
+   "L_behind": 23.8,
+   "dL": 2.4,
+   "rgb_thing": [
+    71,
+    45,
+    36
+   ],
+   "rgb_behind": [
+    50,
+    55,
+    83
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    4700.0,
+    704.0
+   ],
+   "file": "act1_wall_4700_704.png",
+   "kind": "gate",
+   "name": "gate",
+   "rect": [
+    1032,
+    92,
+    1096,
+    284
+   ],
+   "L_thing": 0.9,
+   "L_behind": 3.0,
+   "dL": 2.2,
+   "rgb_thing": [
+    4,
+    1,
+    14
+   ],
+   "rgb_behind": [
+    10,
+    7,
+    33
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    4700.0,
+    704.0
+   ],
+   "file": "act1_wall_4700_704.png",
+   "kind": "enemy",
+   "name": "@area2d@565",
+   "rect": [
+    60,
+    432,
+    116,
+    488
+   ],
+   "L_thing": 16.6,
+   "L_behind": 15.2,
+   "dL": 1.4,
+   "rgb_thing": [
+    52,
+    26,
+    34
+   ],
+   "rgb_behind": [
+    40,
+    28,
+    35
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    4700.0,
+    704.0
+   ],
+   "file": "act1_wall_4700_704.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    404,
+    660,
+    476
+   ],
+   "L_thing": 19.5,
+   "L_behind": 25.3,
+   "dL": 5.8,
+   "rgb_thing": [
+    55,
+    44,
+    69
+   ],
+   "rgb_behind": [
+    55,
+    58,
+    84
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    5640.0,
+    704.0
+   ],
+   "file": "act1_wall_5640_704.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    476,
+    784,
+    720
+   ],
+   "L_thing": 10.8,
+   "L_behind": 11.8,
+   "dL": 1.1,
+   "rgb_thing": [
+    28,
+    25,
+    57
+   ],
+   "rgb_behind": [
+    28,
+    29,
+    47
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    5640.0,
+    704.0
+   ],
+   "file": "act1_wall_5640_704.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    656,
+    0,
+    688,
+    380
+   ],
+   "L_thing": 4.3,
+   "L_behind": 1.1,
+   "dL": 3.2,
+   "rgb_thing": [
+    15,
+    11,
+    35
+   ],
+   "rgb_behind": [
+    4,
+    3,
+    14
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    5640.0,
+    704.0
+   ],
+   "file": "act1_wall_5640_704.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    688,
+    0,
+    1232,
+    252
+   ],
+   "L_thing": 5.2,
+   "L_behind": 1.4,
+   "dL": 3.7,
+   "rgb_thing": [
+    17,
+    14,
+    37
+   ],
+   "rgb_behind": [
+    5,
+    4,
+    15
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    5640.0,
+    704.0
+   ],
+   "file": "act1_wall_5640_704.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    784,
+    348,
+    1280,
+    720
+   ],
+   "L_thing": 3.2,
+   "L_behind": 1.0,
+   "dL": 2.2,
+   "rgb_thing": [
+    11,
+    9,
+    28
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    12
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    5640.0,
+    704.0
+   ],
+   "file": "act1_wall_5640_704.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    624,
+    0,
+    656,
+    476
+   ],
+   "L_thing": 18.2,
+   "L_behind": 9.9,
+   "dL": 8.3,
+   "rgb_thing": [
+    43,
+    40,
+    75
+   ],
+   "rgb_behind": [
+    22,
+    26,
+    47
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    5640.0,
+    704.0
+   ],
+   "file": "act1_wall_5640_704.png",
+   "kind": "enemy",
+   "name": "@area2d@830",
+   "rect": [
+    556,
+    257,
+    612,
+    313
+   ],
+   "L_thing": 18.4,
+   "L_behind": 18.4,
+   "dL": 0.0,
+   "rgb_thing": [
+    53,
+    30,
+    31
+   ],
+   "rgb_behind": [
+    43,
+    38,
+    47
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    5640.0,
+    704.0
+   ],
+   "file": "act1_wall_5640_704.png",
+   "kind": "enemy",
+   "name": "@area2d@833",
+   "rect": [
+    542,
+    67,
+    598,
+    123
+   ],
+   "L_thing": 17.2,
+   "L_behind": 21.3,
+   "dL": 4.1,
+   "rgb_thing": [
+    50,
+    30,
+    31
+   ],
+   "rgb_behind": [
+    43,
+    49,
+    80
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    5640.0,
+    704.0
+   ],
+   "file": "act1_wall_5640_704.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    404,
+    660,
+    476
+   ],
+   "L_thing": 11.9,
+   "L_behind": 11.5,
+   "dL": 0.4,
+   "rgb_thing": [
+    40,
+    28,
+    44
+   ],
+   "rgb_behind": [
+    27,
+    29,
+    47
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    5880.0,
+    416.0
+   ],
+   "file": "act1_wall_5880_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    176,
+    476,
+    208,
+    720
+   ],
+   "L_thing": 17.8,
+   "L_behind": 18.0,
+   "dL": 0.2,
+   "rgb_thing": [
+    41,
+    40,
+    75
+   ],
+   "rgb_behind": [
+    41,
+    40,
+    77
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    5880.0,
+    416.0
+   ],
+   "file": "act1_wall_5880_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    208,
+    476,
+    752,
+    720
+   ],
+   "L_thing": 9.3,
+   "L_behind": 22.7,
+   "dL": 13.4,
+   "rgb_thing": [
+    26,
+    22,
+    56
+   ],
+   "rgb_behind": [
+    51,
+    50,
+    90
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    5880.0,
+    416.0
+   ],
+   "file": "act1_wall_5880_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1072,
+    476,
+    1136,
+    508
+   ],
+   "L_thing": 23.7,
+   "L_behind": 23.0,
+   "dL": 0.7,
+   "rgb_thing": [
+    52,
+    50,
+    95
+   ],
+   "rgb_behind": [
+    51,
+    50,
+    92
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    5880.0,
+    416.0
+   ],
+   "file": "act1_wall_5880_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1136,
+    348,
+    1168,
+    508
+   ],
+   "L_thing": 26.7,
+   "L_behind": 22.7,
+   "dL": 4.0,
+   "rgb_thing": [
+    59,
+    58,
+    105
+   ],
+   "rgb_behind": [
+    54,
+    50,
+    90
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    5880.0,
+    416.0
+   ],
+   "file": "act1_wall_5880_416.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    144,
+    476,
+    176,
+    720
+   ],
+   "L_thing": 18.3,
+   "L_behind": 9.9,
+   "dL": 8.4,
+   "rgb_thing": [
+    41,
+    40,
+    75
+   ],
+   "rgb_behind": [
+    22,
+    26,
+    47
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    5880.0,
+    416.0
+   ],
+   "file": "act1_wall_5880_416.png",
+   "kind": "slab",
+   "name": "slab",
+   "rect": [
+    752,
+    476,
+    1072,
+    508
+   ],
+   "L_thing": 26.9,
+   "L_behind": 22.0,
+   "dL": 4.9,
+   "rgb_thing": [
+    68,
+    57,
+    105
+   ],
+   "rgb_behind": [
+    51,
+    47,
+    84
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    5880.0,
+    416.0
+   ],
+   "file": "act1_wall_5880_416.png",
+   "kind": "enemy",
+   "name": "@area2d@571",
+   "rect": [
+    566,
+    432,
+    622,
+    488
+   ],
+   "L_thing": 25.6,
+   "L_behind": 23.6,
+   "dL": 2.1,
+   "rgb_thing": [
+    68,
+    50,
+    81
+   ],
+   "rgb_behind": [
+    63,
+    50,
+    84
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    5880.0,
+    416.0
+   ],
+   "file": "act1_wall_5880_416.png",
+   "kind": "enemy",
+   "name": "@area2d@833",
+   "rect": [
+    72,
+    616,
+    128,
+    672
+   ],
+   "L_thing": 21.2,
+   "L_behind": 18.3,
+   "dL": 2.9,
+   "rgb_thing": [
+    51,
+    37,
+    32
+   ],
+   "rgb_behind": [
+    43,
+    40,
+    80
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    5880.0,
+    416.0
+   ],
+   "file": "act1_wall_5880_416.png",
+   "kind": "enemy",
+   "name": "@area2d@836",
+   "rect": [
+    1248,
+    714,
+    1280,
+    720
+   ],
+   "L_thing": 25.4,
+   "L_behind": 22.4,
+   "dL": 3.0,
+   "rgb_thing": [
+    54,
+    57,
+    96
+   ],
+   "rgb_behind": [
+    45,
+    50,
+    83
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    5880.0,
+    416.0
+   ],
+   "file": "act1_wall_5880_416.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    404,
+    660,
+    476
+   ],
+   "L_thing": 19.6,
+   "L_behind": 28.3,
+   "dL": 8.7,
+   "rgb_thing": [
+    66,
+    35,
+    47
+   ],
+   "rgb_behind": [
+    68,
+    62,
+    99
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6176.0,
+    640.0
+   ],
+   "file": "act1_wall_6176_640.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    28,
+    160,
+    380
+   ],
+   "L_thing": 8.0,
+   "L_behind": 21.2,
+   "dL": 13.2,
+   "rgb_thing": [
+    23,
+    19,
+    49
+   ],
+   "rgb_behind": [
+    43,
+    49,
+    81
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6176.0,
+    640.0
+   ],
+   "file": "act1_wall_6176_640.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    476,
+    672,
+    720
+   ],
+   "L_thing": 7.6,
+   "L_behind": 21.2,
+   "dL": 13.6,
+   "rgb_thing": [
+    22,
+    17,
+    50
+   ],
+   "rgb_behind": [
+    43,
+    49,
+    80
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6176.0,
+    640.0
+   ],
+   "file": "act1_wall_6176_640.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    480,
+    28,
+    544,
+    60
+   ],
+   "L_thing": 23.7,
+   "L_behind": 23.0,
+   "dL": 0.7,
+   "rgb_thing": [
+    52,
+    50,
+    95
+   ],
+   "rgb_behind": [
+    51,
+    50,
+    94
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6176.0,
+    640.0
+   ],
+   "file": "act1_wall_6176_640.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    544,
+    0,
+    576,
+    60
+   ],
+   "L_thing": 23.3,
+   "L_behind": 22.7,
+   "dL": 0.5,
+   "rgb_thing": [
+    52,
+    49,
+    96
+   ],
+   "rgb_behind": [
+    51,
+    50,
+    90
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6176.0,
+    640.0
+   ],
+   "file": "act1_wall_6176_640.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    672,
+    572,
+    800,
+    720
+   ],
+   "L_thing": 17.3,
+   "L_behind": 21.2,
+   "dL": 3.9,
+   "rgb_thing": [
+    40,
+    34,
+    86
+   ],
+   "rgb_behind": [
+    43,
+    49,
+    80
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6176.0,
+    640.0
+   ],
+   "file": "act1_wall_6176_640.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    800,
+    476,
+    832,
+    720
+   ],
+   "L_thing": 18.0,
+   "L_behind": 21.2,
+   "dL": 3.2,
+   "rgb_thing": [
+    43,
+    39,
+    82
+   ],
+   "rgb_behind": [
+    43,
+    49,
+    80
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6176.0,
+    640.0
+   ],
+   "file": "act1_wall_6176_640.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    832,
+    348,
+    1088,
+    720
+   ],
+   "L_thing": 11.9,
+   "L_behind": 21.3,
+   "dL": 9.5,
+   "rgb_thing": [
+    30,
+    27,
+    61
+   ],
+   "rgb_behind": [
+    45,
+    49,
+    83
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6176.0,
+    640.0
+   ],
+   "file": "act1_wall_6176_640.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1088,
+    28,
+    1280,
+    720
+   ],
+   "L_thing": 8.6,
+   "L_behind": 0.9,
+   "dL": 7.6,
+   "rgb_thing": [
+    24,
+    21,
+    52
+   ],
+   "rgb_behind": [
+    2,
+    3,
+    11
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6176.0,
+    640.0
+   ],
+   "file": "act1_wall_6176_640.png",
+   "kind": "wood",
+   "name": "wood",
+   "rect": [
+    800,
+    348,
+    832,
+    476
+   ],
+   "L_thing": 22.7,
+   "L_behind": 22.4,
+   "dL": 0.3,
+   "rgb_thing": [
+    94,
+    38,
+    0
+   ],
+   "rgb_behind": [
+    45,
+    52,
+    83
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6176.0,
+    640.0
+   ],
+   "file": "act1_wall_6176_640.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    1056,
+    28,
+    1088,
+    348
+   ],
+   "L_thing": 21.3,
+   "L_behind": 12.5,
+   "dL": 8.8,
+   "rgb_thing": [
+    43,
+    49,
+    75
+   ],
+   "rgb_behind": [
+    28,
+    29,
+    63
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6176.0,
+    640.0
+   ],
+   "file": "act1_wall_6176_640.png",
+   "kind": "brazier",
+   "name": "brazier",
+   "rect": [
+    960,
+    300,
+    992,
+    348
+   ],
+   "L_thing": 42.2,
+   "L_behind": 22.6,
+   "dL": 19.6,
+   "rgb_thing": [
+    129,
+    93,
+    36
+   ],
+   "rgb_behind": [
+    47,
+    52,
+    83
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6176.0,
+    640.0
+   ],
+   "file": "act1_wall_6176_640.png",
+   "kind": "slab",
+   "name": "slab",
+   "rect": [
+    160,
+    28,
+    480,
+    60
+   ],
+   "L_thing": 27.2,
+   "L_behind": 21.4,
+   "dL": 5.8,
+   "rgb_thing": [
+    68,
+    57,
+    105
+   ],
+   "rgb_behind": [
+    51,
+    47,
+    83
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6176.0,
+    640.0
+   ],
+   "file": "act1_wall_6176_640.png",
+   "kind": "enemy",
+   "name": "@area2d@836",
+   "rect": [
+    842,
+    227,
+    898,
+    283
+   ],
+   "L_thing": 21.2,
+   "L_behind": 23.0,
+   "dL": 1.8,
+   "rgb_thing": [
+    54,
+    37,
+    32
+   ],
+   "rgb_behind": [
+    54,
+    52,
+    90
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6176.0,
+    640.0
+   ],
+   "file": "act1_wall_6176_640.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    404,
+    660,
+    476
+   ],
+   "L_thing": 18.8,
+   "L_behind": 25.9,
+   "dL": 7.0,
+   "rgb_thing": [
+    62,
+    35,
+    49
+   ],
+   "rgb_behind": [
+    54,
+    60,
+    87
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6500.0,
+    404.0
+   ],
+   "file": "act1_wall_6500_404.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    440,
+    0,
+    472,
+    404
+   ],
+   "L_thing": 2.3,
+   "L_behind": 8.6,
+   "dL": 6.3,
+   "rgb_thing": [
+    7,
+    7,
+    22
+   ],
+   "rgb_behind": [
+    21,
+    22,
+    22
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6500.0,
+    404.0
+   ],
+   "file": "act1_wall_6500_404.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    440,
+    500,
+    1280,
+    720
+   ],
+   "L_thing": 4.6,
+   "L_behind": 1.1,
+   "dL": 3.5,
+   "rgb_thing": [
+    15,
+    13,
+    33
+   ],
+   "rgb_behind": [
+    4,
+    3,
+    12
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6500.0,
+    404.0
+   ],
+   "file": "act1_wall_6500_404.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    472,
+    0,
+    1280,
+    20
+   ],
+   "L_thing": 2.1,
+   "L_behind": 1.0,
+   "dL": 1.1,
+   "rgb_thing": [
+    6,
+    6,
+    21
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    11
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6500.0,
+    404.0
+   ],
+   "file": "act1_wall_6500_404.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    408,
+    500,
+    440,
+    720
+   ],
+   "L_thing": 21.3,
+   "L_behind": 12.7,
+   "dL": 8.6,
+   "rgb_thing": [
+    43,
+    49,
+    75
+   ],
+   "rgb_behind": [
+    28,
+    29,
+    66
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6500.0,
+    404.0
+   ],
+   "file": "act1_wall_6500_404.png",
+   "kind": "enemy",
+   "name": "@area2d@601",
+   "rect": [
+    700,
+    427,
+    756,
+    483
+   ],
+   "L_thing": 2.2,
+   "L_behind": 2.0,
+   "dL": 0.2,
+   "rgb_thing": [
+    16,
+    5,
+    8
+   ],
+   "rgb_behind": [
+    8,
+    6,
+    13
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6500.0,
+    404.0
+   ],
+   "file": "act1_wall_6500_404.png",
+   "kind": "enemy",
+   "name": "@area2d@619",
+   "rect": [
+    1020,
+    438,
+    1076,
+    494
+   ],
+   "L_thing": 1.1,
+   "L_behind": 1.0,
+   "dL": 0.0,
+   "rgb_thing": [
+    5,
+    3,
+    9
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    12
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6500.0,
+    404.0
+   ],
+   "file": "act1_wall_6500_404.png",
+   "kind": "enemy",
+   "name": "@area2d@836",
+   "rect": [
+    51,
+    650,
+    107,
+    706
+   ],
+   "L_thing": 18.4,
+   "L_behind": 21.3,
+   "dL": 2.9,
+   "rgb_thing": [
+    45,
+    40,
+    69
+   ],
+   "rgb_behind": [
+    43,
+    49,
+    83
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    6500.0,
+    404.0
+   ],
+   "file": "act1_wall_6500_404.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    404,
+    660,
+    476
+   ],
+   "L_thing": 3.0,
+   "L_behind": 3.2,
+   "dL": 0.3,
+   "rgb_thing": [
+    15,
+    8,
+    11
+   ],
+   "rgb_behind": [
+    13,
+    10,
+    19
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7048.0,
+    416.0
+   ],
+   "file": "act1_wall_7048_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    476,
+    944,
+    720
+   ],
+   "L_thing": 7.0,
+   "L_behind": 4.6,
+   "dL": 2.3,
+   "rgb_thing": [
+    22,
+    18,
+    43
+   ],
+   "rgb_behind": [
+    21,
+    14,
+    26
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7048.0,
+    416.0
+   ],
+   "file": "act1_wall_7048_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    944,
+    412,
+    976,
+    720
+   ],
+   "L_thing": 6.5,
+   "L_behind": 10.7,
+   "dL": 4.2,
+   "rgb_thing": [
+    21,
+    17,
+    39
+   ],
+   "rgb_behind": [
+    39,
+    25,
+    31
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7048.0,
+    416.0
+   ],
+   "file": "act1_wall_7048_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    976,
+    476,
+    1280,
+    720
+   ],
+   "L_thing": 5.7,
+   "L_behind": 2.0,
+   "dL": 3.7,
+   "rgb_thing": [
+    18,
+    15,
+    37
+   ],
+   "rgb_behind": [
+    7,
+    6,
+    14
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7048.0,
+    416.0
+   ],
+   "file": "act1_wall_7048_416.png",
+   "kind": "brazier",
+   "name": "brazier",
+   "rect": [
+    1232,
+    428,
+    1264,
+    476
+   ],
+   "L_thing": 3.5,
+   "L_behind": 1.5,
+   "dL": 1.9,
+   "rgb_thing": [
+    20,
+    10,
+    8
+   ],
+   "rgb_behind": [
+    6,
+    5,
+    10
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7048.0,
+    416.0
+   ],
+   "file": "act1_wall_7048_416.png",
+   "kind": "switch",
+   "name": "switch",
+   "rect": [
+    752,
+    412,
+    816,
+    476
+   ],
+   "L_thing": 19.8,
+   "L_behind": 11.5,
+   "dL": 8.3,
+   "rgb_thing": [
+    71,
+    40,
+    30
+   ],
+   "rgb_behind": [
+    34,
+    26,
+    50
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7048.0,
+    416.0
+   ],
+   "file": "act1_wall_7048_416.png",
+   "kind": "switch",
+   "name": "switch",
+   "rect": [
+    944,
+    348,
+    976,
+    412
+   ],
+   "L_thing": 26.4,
+   "L_behind": 17.5,
+   "dL": 8.9,
+   "rgb_thing": [
+    93,
+    52,
+    26
+   ],
+   "rgb_behind": [
+    59,
+    37,
+    36
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7048.0,
+    416.0
+   ],
+   "file": "act1_wall_7048_416.png",
+   "kind": "gate",
+   "name": "gate",
+   "rect": [
+    1136,
+    0,
+    1168,
+    476
+   ],
+   "L_thing": 0.9,
+   "L_behind": 1.0,
+   "dL": 0.1,
+   "rgb_thing": [
+    5,
+    3,
+    13
+   ],
+   "rgb_behind": [
+    3,
+    3,
+    11
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7048.0,
+    416.0
+   ],
+   "file": "act1_wall_7048_416.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    404,
+    660,
+    476
+   ],
+   "L_thing": 23.5,
+   "L_behind": 23.5,
+   "dL": 0.0,
+   "rgb_thing": [
+    78,
+    47,
+    37
+   ],
+   "rgb_behind": [
+    71,
+    49,
+    52
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7700.0,
+    416.0
+   ],
+   "file": "act1_wall_7700_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    0,
+    476,
+    696,
+    720
+   ],
+   "L_thing": 7.1,
+   "L_behind": 2.4,
+   "dL": 4.7,
+   "rgb_thing": [
+    22,
+    18,
+    45
+   ],
+   "rgb_behind": [
+    10,
+    6,
+    25
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7700.0,
+    416.0
+   ],
+   "file": "act1_wall_7700_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1016,
+    476,
+    1080,
+    508
+   ],
+   "L_thing": 23.8,
+   "L_behind": 22.7,
+   "dL": 1.0,
+   "rgb_thing": [
+    52,
+    50,
+    95
+   ],
+   "rgb_behind": [
+    51,
+    50,
+    90
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7700.0,
+    416.0
+   ],
+   "file": "act1_wall_7700_416.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1080,
+    0,
+    1176,
+    508
+   ],
+   "L_thing": 22.9,
+   "L_behind": 15.5,
+   "dL": 7.4,
+   "rgb_thing": [
+    51,
+    50,
+    91
+   ],
+   "rgb_behind": [
+    33,
+    35,
+    72
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7700.0,
+    416.0
+   ],
+   "file": "act1_wall_7700_416.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    472,
+    0,
+    504,
+    476
+   ],
+   "L_thing": 4.3,
+   "L_behind": 2.8,
+   "dL": 1.5,
+   "rgb_thing": [
+    16,
+    6,
+    35
+   ],
+   "rgb_behind": [
+    10,
+    8,
+    27
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7700.0,
+    416.0
+   ],
+   "file": "act1_wall_7700_416.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    696,
+    476,
+    728,
+    720
+   ],
+   "L_thing": 23.0,
+   "L_behind": 22.7,
+   "dL": 0.3,
+   "rgb_thing": [
+    54,
+    52,
+    78
+   ],
+   "rgb_behind": [
+    52,
+    52,
+    86
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7700.0,
+    416.0
+   ],
+   "file": "act1_wall_7700_416.png",
+   "kind": "slab",
+   "name": "slab",
+   "rect": [
+    760,
+    476,
+    1016,
+    508
+   ],
+   "L_thing": 26.9,
+   "L_behind": 21.4,
+   "dL": 5.5,
+   "rgb_thing": [
+    65,
+    57,
+    100
+   ],
+   "rgb_behind": [
+    51,
+    45,
+    86
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7700.0,
+    416.0
+   ],
+   "file": "act1_wall_7700_416.png",
+   "kind": "enemy",
+   "name": "@area2d@604",
+   "rect": [
+    282,
+    357,
+    338,
+    413
+   ],
+   "L_thing": 3.9,
+   "L_behind": 2.9,
+   "dL": 0.9,
+   "rgb_thing": [
+    23,
+    6,
+    15
+   ],
+   "rgb_behind": [
+    11,
+    9,
+    22
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7700.0,
+    416.0
+   ],
+   "file": "act1_wall_7700_416.png",
+   "kind": "enemy",
+   "name": "@area2d@839",
+   "rect": [
+    94,
+    353,
+    150,
+    409
+   ],
+   "L_thing": 2.7,
+   "L_behind": 1.9,
+   "dL": 0.8,
+   "rgb_thing": [
+    14,
+    7,
+    7
+   ],
+   "rgb_behind": [
+    7,
+    6,
+    12
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7700.0,
+    416.0
+   ],
+   "file": "act1_wall_7700_416.png",
+   "kind": "enemy",
+   "name": "@area2d@842",
+   "rect": [
+    499,
+    92,
+    555,
+    148
+   ],
+   "L_thing": 2.3,
+   "L_behind": 1.6,
+   "dL": 0.8,
+   "rgb_thing": [
+    14,
+    6,
+    9
+   ],
+   "rgb_behind": [
+    5,
+    5,
+    14
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7700.0,
+    416.0
+   ],
+   "file": "act1_wall_7700_416.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    620,
+    404,
+    660,
+    476
+   ],
+   "L_thing": 27.1,
+   "L_behind": 26.1,
+   "dL": 1.0,
+   "rgb_thing": [
+    94,
+    53,
+    43
+   ],
+   "rgb_behind": [
+    82,
+    53,
+    58
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7935.0,
+    704.0
+   ],
+   "file": "act1_wall_7935_704.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    211,
+    482,
+    659,
+    720
+   ],
+   "L_thing": 11.7,
+   "L_behind": 15.2,
+   "dL": 3.6,
+   "rgb_thing": [
+    30,
+    27,
+    59
+   ],
+   "rgb_behind": [
+    33,
+    35,
+    69
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7935.0,
+    704.0
+   ],
+   "file": "act1_wall_7935_704.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    659,
+    418,
+    755,
+    720
+   ],
+   "L_thing": 13.2,
+   "L_behind": 22.4,
+   "dL": 9.2,
+   "rgb_thing": [
+    33,
+    29,
+    69
+   ],
+   "rgb_behind": [
+    45,
+    52,
+    83
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7935.0,
+    704.0
+   ],
+   "file": "act1_wall_7935_704.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    755,
+    482,
+    947,
+    720
+   ],
+   "L_thing": 12.4,
+   "L_behind": 9.9,
+   "dL": 2.5,
+   "rgb_thing": [
+    31,
+    28,
+    62
+   ],
+   "rgb_behind": [
+    22,
+    26,
+    47
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7935.0,
+    704.0
+   ],
+   "file": "act1_wall_7935_704.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    947,
+    418,
+    1280,
+    720
+   ],
+   "L_thing": 12.3,
+   "L_behind": 21.2,
+   "dL": 8.8,
+   "rgb_thing": [
+    31,
+    28,
+    62
+   ],
+   "rgb_behind": [
+    43,
+    49,
+    80
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7935.0,
+    704.0
+   ],
+   "file": "act1_wall_7935_704.png",
+   "kind": "ground_face",
+   "name": "ground_face",
+   "rect": [
+    1267,
+    0,
+    1280,
+    226
+   ],
+   "L_thing": 21.4,
+   "L_behind": 24.7,
+   "dL": 3.3,
+   "rgb_thing": [
+    46,
+    49,
+    76
+   ],
+   "rgb_behind": [
+    56,
+    56,
+    87
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7935.0,
+    704.0
+   ],
+   "file": "act1_wall_7935_704.png",
+   "kind": "ladder",
+   "name": "ladder",
+   "rect": [
+    211,
+    0,
+    243,
+    482
+   ],
+   "L_thing": 21.3,
+   "L_behind": 21.3,
+   "dL": 0.0,
+   "rgb_thing": [
+    43,
+    49,
+    75
+   ],
+   "rgb_behind": [
+    43,
+    49,
+    83
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7935.0,
+    704.0
+   ],
+   "file": "act1_wall_7935_704.png",
+   "kind": "switch",
+   "name": "switch",
+   "rect": [
+    915,
+    418,
+    947,
+    482
+   ],
+   "L_thing": 21.3,
+   "L_behind": 20.2,
+   "dL": 1.1,
+   "rgb_thing": [
+    71,
+    45,
+    36
+   ],
+   "rgb_behind": [
+    45,
+    45,
+    81
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7935.0,
+    704.0
+   ],
+   "file": "act1_wall_7935_704.png",
+   "kind": "gate",
+   "name": "gate",
+   "rect": [
+    1267,
+    226,
+    1280,
+    418
+   ],
+   "L_thing": 21.2,
+   "L_behind": 21.3,
+   "dL": 0.2,
+   "rgb_thing": [
+    43,
+    49,
+    61
+   ],
+   "rgb_behind": [
+    43,
+    49,
+    83
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7935.0,
+    704.0
+   ],
+   "file": "act1_wall_7935_704.png",
+   "kind": "enemy",
+   "name": "@area2d@622",
+   "rect": [
+    576,
+    420,
+    632,
+    476
+   ],
+   "L_thing": 24.3,
+   "L_behind": 21.4,
+   "dL": 2.9,
+   "rgb_thing": [
+    72,
+    47,
+    56
+   ],
+   "rgb_behind": [
+    50,
+    47,
+    81
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7935.0,
+    704.0
+   ],
+   "file": "act1_wall_7935_704.png",
+   "kind": "enemy",
+   "name": "@area2d@625",
+   "rect": [
+    1011,
+    356,
+    1067,
+    412
+   ],
+   "L_thing": 21.2,
+   "L_behind": 21.2,
+   "dL": 0.0,
+   "rgb_thing": [
+    43,
+    49,
+    51
+   ],
+   "rgb_behind": [
+    43,
+    49,
+    80
+   ]
+  },
+  {
+   "room": "act1_wall.tscn",
+   "at": [
+    7935.0,
+    704.0
+   ],
+   "file": "act1_wall_7935_704.png",
+   "kind": "hero",
+   "name": "hero",
+   "rect": [
+    605,
+    406,
+    645,
+    478
+   ],
+   "L_thing": 23.6,
+   "L_behind": 25.3,
+   "dL": 1.7,
+   "rgb_thing": [
+    57,
+    51,
+    64
+   ],
+   "rgb_behind": [
+    54,
+    58,
+    83
+   ]
+  }
+ ],
+ "dominant": [
+  {
+   "hex": "#060610",
+   "share": 37.9,
+   "L": 2.0
+  },
+  {
+   "hex": "#2c2d50",
+   "share": 19.6,
+   "L": 20.3
+  },
+  {
+   "hex": "#15132d",
+   "share": 17.7,
+   "L": 7.7
+  },
+  {
+   "hex": "#271731",
+   "share": 6.3,
+   "L": 11.2
+  },
+  {
+   "hex": "#373865",
+   "share": 3.4,
+   "L": 25.8
+  },
+  {
+   "hex": "#292836",
+   "share": 2.1,
+   "L": 17.0
+  },
+  {
+   "hex": "#1a1744",
+   "share": 1.9,
+   "L": 11.1
+  },
+  {
+   "hex": "#4e4b87",
+   "share": 1.6,
+   "L": 35.1
+  },
+  {
+   "hex": "#494874",
+   "share": 1.6,
+   "L": 32.8
+  },
+  {
+   "hex": "#241949",
+   "share": 1.0,
+   "L": 13.2
+  }
+ ]
+}
