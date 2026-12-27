@@ -68,7 +68,8 @@ and quit. There is no title screen and no level select.
 8. **Fair luck.** Any random drop or crit uses a pity timer, so there are no
    long dry streaks. *Applies later.*
 9. **HUD on the hero.** Counters and bars live on the character, not
-   floating on screen. *Open: see below.*
+   floating on screen. The sword counter moves onto the hero (Matt,
+   2026-12-27).
 
 ## Where the build stands (checked 2026-12-27)
 
@@ -103,16 +104,14 @@ and quit. There is no title screen and no level select.
    bat flight phases, storm timing, sound pitch, and which death line you
    get. No drops, no crits, no ammo pickups and no stamina. The rule waits
    for the first random reward, if one ever arrives.
-9. **HUD on the hero: conflicts with a built piece.** The game has no ammo
-   or stamina bars, but it has a counter. `SwordCounter` draws your swords
-   and the ward's flames top right, and `SPEC.md` calls the sword count the
-   difficulty dial, which only works if you can see it. Moving it onto the
-   hero is a design change, not a fix.
+9. **HUD on the hero: decided, not built.** The game has no ammo or
+   stamina bars, but it has a counter. `SwordCounter` draws your swords and
+   the ward's flames top right. Matt chose on 2026-12-27 to move it onto the
+   hero. That is a code change still to do, and `SPEC.md`'s point that the
+   sword count must stay visible still holds once it moves.
 
 ## Open for Matt
 
 - **Rule 3 and rule 4 were written to match the build** (2026-12-27, on
   Matt's "widen"): 60 ms on a kill, and bosses allowed a longer warning.
   Either can still change.
-- **Rule 9:** keep the sword counter top right, move it onto the hero, or
-  do both (on the hero while swords are out, top right always)?
