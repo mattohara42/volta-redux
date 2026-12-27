@@ -311,7 +311,10 @@ func test_answers_recall_matches_the_machine() -> void:
 		var next := SwordFlight.next_state(
 			state, false, false, false, false, SwordFlight.Contact.NONE, false, false, true
 		)
+		# One already recalling stays recalling: it is on its way home, not
+		# a sword the call moves.
+		var moved := next == SwordFlight.State.RECALLING and state != SwordFlight.State.RECALLING
 		check_eq(
-			SwordFlight.answers_recall(state), next == SwordFlight.State.RECALLING,
+			SwordFlight.answers_recall(state), moved,
 			"%s answers a recall" % SwordFlight.state_name(state)
 		)
