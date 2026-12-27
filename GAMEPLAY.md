@@ -104,11 +104,12 @@ and quit. There is no title screen and no level select.
    bat flight phases, storm timing, sound pitch, and which death line you
    get. No drops, no crits, no ammo pickups and no stamina. The rule waits
    for the first random reward, if one ever arrives.
-9. **HUD on the hero: decided, not built.** The game has no ammo or
-   stamina bars, but it has a counter. `SwordCounter` draws your swords and
-   the ward's flames top right. Matt chose on 2026-12-27 to move it onto the
-   hero. That is a code change still to do, and `SPEC.md`'s point that the
-   sword count must stay visible still holds once it moves.
+9. **HUD on the hero: built, not yet played.** The game has no ammo or
+   stamina bars, but it has a counter. `SwordCounter` now draws your swords
+   and the ward's flames in one row over the hero's head, with Act 4's gems
+   above (`HudLayout`). It stays on the HUD layer, so darkness never covers
+   it, and it is pushed back in at the screen's edge, so `SPEC.md`'s visible
+   count still holds.
 
 ## Open for Matt
 

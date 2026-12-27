@@ -53,6 +53,8 @@ var _anim_tree: AnimationTree = null
 ## pose in `hero_sprite.tscn` is the only place that has to change. Zero (no
 ## hold at all) if the sprite or the animation is missing.
 var _land_pose_duration := 0.0
+## How tall the hero's frame is, px, read off the sprite (`head_top`).
+var _frame_height := 0.0
 ## Counts down from `_land_pose_duration` after a landing; `Locomotion` reads
 ## it to hold the LAND state for that long before falling back to idle/run.
 var _landing_timer := 0.0
@@ -192,6 +194,9 @@ func _ready() -> void:
 		_sprite = SPRITE_SCENE.instantiate()
 		add_child(_sprite)
 		_anim_tree = _sprite.get_node_or_null("AnimationTree")
+		var frames := _sprite.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+		if frames != null:
+			_frame_height = -frames.offset.y
 		# Lit along the edge from whatever real light is nearest (not its own).
 		RimLight.attach(_sprite.get_node_or_null("AnimatedSprite2D") as CanvasItem, self)
 		var anim_player := _sprite.get_node_or_null("AnimationPlayer") as AnimationPlayer
@@ -618,6 +623,14 @@ func pass_through(feet: Vector2) -> void:
 ## Where the hero's feet meet the floor, in canvas coordinates.
 func _feet() -> Vector2:
 	return global_position + Vector2(0.0, world.hero_height * 0.5)
+
+
+## The top of the hero's frame, in canvas coordinates: where the sword counter
+## stands (`GAMEPLAY.md` rule 9). The frame is the same height in every pose,
+## so the counter rides with him and does not bob with his animation.
+func head_top() -> Vector2:
+	var height := _frame_height if _frame_height > 0.0 else world.hero_height
+	return _feet() - Vector2(0.0, height)
 
 
 func is_dead() -> bool:
