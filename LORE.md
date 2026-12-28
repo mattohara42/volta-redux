@@ -28,6 +28,24 @@ cutscenes (`SPEC.md`, *Non-goals*).
 Volta's current is a weapon. The ending uses the same current to free
 something instead.
 
+## Story seed (for later)
+
+An early idea, in Matt's words (2026-12-27), not decided:
+
+> As we get closer we'll have to think up a story. Something about Conan's
+> relative Lothar, coming down from the hills when he hears Volta is back...
+> an intro with some splash screens and something about a magical sword and
+> a destiny...
+
+Two things to settle before it goes further:
+
+- **Naming Conan.** Conan is a licensed character. A relative of Conan by
+  name could raise a licensing question if the game ever goes public, so a
+  hint may be safer than the name.
+- **Splash screens.** An intro of splash screens is a cutscene of sorts,
+  and `SPEC.md`'s *Non-goals* says the story is never told by cutscenes.
+  Either the intro is the exception or the rule changes.
+
 ## Open for Matt
 
 - Why Lothar is at the castle at all.

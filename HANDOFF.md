@@ -7,8 +7,8 @@
 | | |
 |---|---|
 | **State** | blocked on Matt |
-| **Updated** | 2026-12-27 |
-| **Last change** | Swords are never lost: a set of three, at most three out, and an empty-handed throw sends the oldest home (`SPEC.md`, *The set*; `SwordTally`). The counter over his head shows on a change, then fades. Act 1's chests give no swords: four stand beside a live coal, the other two chests and both found swords are gone. |
+| **Updated** | 2026-12-28 |
+| **Last change** | Matt's story seed (Lothar comes down from the hills when Volta is back) is in `LORE.md`, docs only. Before it: swords are never lost, three out at most (`SPEC.md`, *The set*), the counter fades, and four Act 1 chests stand beside a live coal. |
 | **Blocked on Matt** | Play the new sword rules on the wall (four throws into the hoarding's beams, the inner gate) and the fading counter. The chest art needs a redraw (`BACKLOG.md`). Then the wall notes below, and `BRIEF.md`'s pillars, USP and session length. |
 | **Next** | His notes, then the guardroom's windows and set pieces through the rest of the wall; then N4. |
 | **Links** | [Design review](https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3), [look review](https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). No live site: it is a native app. |
