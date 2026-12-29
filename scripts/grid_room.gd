@@ -171,7 +171,9 @@ func _build_things() -> void:
 	for t in level.of_kind("geyser"):
 		_add_geyser(t.rect)
 	for t in level.of_kind("tide"):
-		_add_tide(t.rect)
+		var tide := _add_tide(t.rect)
+		if t.flag("climb"):
+			tide.climbing()
 	for t in level.of_kind("ant"):
 		var size := t.size("size", ANT_SIZE)
 		if t.params.has("range"):
@@ -339,10 +341,13 @@ func indoors(stone: bool) -> ImageTexture:
 ## high at its top, low at its bottom, which sits under the passage floor. The
 ## rock it passes behind is drawn again in front of it, so a low tide sinks out
 ## of sight, as in the old tide room.
-func _add_tide(rect: Rect2) -> void:
+## High at the rect's top, low a cell under its foot: the rect is the air the
+## tide floods, and the floor under it is where a low tide hides.
+func _add_tide(rect: Rect2) -> LavaTideNode:
 	var tide := LavaTideNode.new()
 	add_child(tide)
-	tide.configure(Vector2(rect.position.x, rect.end.x), rect.end.y, rect.position.y, hazards, rect.end.y + level.cell)
+	var low := rect.end.y + level.cell
+	tide.configure(Vector2(rect.position.x, rect.end.x), low, rect.position.y, hazards, low + level.cell)
 	var layer := GroundLayer.new()
 	layer.tiles = _tiles
 	var reach := Rect2(rect.position.x, rect.position.y, rect.size.x, rect.size.y + level.cell * 2.0)
@@ -351,6 +356,7 @@ func _add_tide(rect: Rect2) -> void:
 		if cut.has_area():
 			layer.rects.append(cut)
 	add_child(layer)
+	return tide
 
 
 func route() -> ImageTexture:

@@ -119,6 +119,33 @@ func test_a_sword_thrown_from_a_ladder_is_a_ledge() -> void:
 	check(WalkBack.check(layout, _moves()).exit_reached, "from the ladder's top, one does")
 
 
+## Act 2's high bank: a jet throws you a storey short of a bank with a timber
+## face, and off its top you can step onto a shelf beside it. Nothing from the
+## floor reaches the bank, and the jet alone leaves you short, but a sword
+## thrown from the jet's top is a step the shelf can jump to.
+func test_a_sword_thrown_from_a_jets_top_is_a_ledge() -> void:
+	var layout := WalkBack.Layout.new()
+	var bank_top := FLOOR - 160.0
+	var jet_top := bank_top + 64.0
+	var face := Rect2(280.0, bank_top, 20.0, 96.0)
+	layout.solids = [
+		Rect2(0.0, bank_top, 280.0, 360.0 - bank_top),
+		face,
+		Rect2(280.0, bank_top + 96.0, 20.0, 360.0 - bank_top - 96.0),
+		Rect2(332.0, jet_top + 32.0, 48.0, 16.0),
+		Rect2(300.0, FLOOR, WIDTH - 300.0, 360.0 - FLOOR),
+		Rect2(-24.0, 0.0, 24.0, 360.0),
+		Rect2(WIDTH, 0.0, 24.0, 360.0),
+	]
+	layout.start = Vector2(500.0, FLOOR)
+	layout.exit = Rect2(40.0, bank_top - 48.0, 8.0, 48.0)
+	check(not WalkBack.check(layout, _moves()).exit_reached, "no jet: the bank is out of reach")
+	layout.geysers = [Rect2(300.0, jet_top, 32.0, FLOOR - jet_top)]
+	check(not WalkBack.check(layout, _moves()).exit_reached, "a jet alone leaves you a storey short")
+	layout.embeddable = [face]
+	check(WalkBack.check(layout, _moves()).exit_reached, "a sword in the timber is the step up")
+
+
 ## A portal pair between the lower level and the upper one is a way back up,
 ## and it runs both ways.
 func test_a_portal_pair_is_a_way_back_both_ways() -> void:

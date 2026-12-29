@@ -1,6 +1,7 @@
 # The lava caverns: Act 2, level 1
-# BUILDING (Matt, 2026-12-29: "one big level"): beats 1 to 8a are built in
-# `levels/act2_caverns.level`; 9 to 19 come next. Brought up to the sword set
+# BUILT (Matt, 2026-12-29: "one big level"): all of it is in
+# `levels/act2_caverns.level`, written by `tools/act2_caverns_layout.py`.
+# Where the build had to differ from the sheet, the beat says so. Brought up to the sword set
 # (2026-12-27) on the way: lava no longer takes a sword, the graveyard's whole
 # sword is a live coal, the forge hall's chest is a coal, and the well's jet
 # rises out of rock beside the lava, not out of it (Matt's playtest, 12-27).
@@ -148,6 +149,10 @@ stays up while the sword holds it. Ride across, go through, recall it from
 the far side, and the gate drops behind you. An eyeball drifts over the
 ferry's path at your height: a throw at the switch that misses comes home
 through it, and it eats the sword.
+(Built 2026-12-29 as a lift down a lava shaft, not a ferry across: side on,
+a ferry cannot pass a pillar. The switch is in the shaft's wall at riding
+height, below the top dock's throw and above the foot's, and the gate is at
+the foot.)
 can kill you: the lava, the eyeball
 loop: past the gate, a passage back to the brazier at 14
 
@@ -166,13 +171,18 @@ a low tide. Cross, turn when the tide is going down, come back, and fall
 through to the passage, then cross it to the far refuge before it rises.
 An ant walks the passage ceiling, so the wait for a low tide is not a
 wait you can stand still for.
+(Built 2026-12-29 with a slot at the far wall over a refuge, and a ladder in
+it: the walk back up, which every room has to have. It is also a way down
+that leaves the planks whole.)
 can kill you: the tide, the ant
 
 ## 18. The high bank  [combine: the geyser + a sword is a ledge]  floors 1 to 2
 A jet that throws you a storey short of the bank, against a timber face.
-At the top of the jet, throw into the timber. On the next eruption, ride up
-and step off onto your sword, then up onto the bank, and recall it from
-there.
+At the top of the jet, throw into the timber, and step off the jet onto the
+shelf beside it. Jump from the shelf to your sword, then up onto the bank,
+and recall it from there. (Built 2026-12-29: a jet holds you level with its
+top and a sword goes in a body's middle higher than your feet, so from the
+jet itself the sword is out of reach. The shelf is a jump below it.)
 can kill you: the lava
 brazier: on the high bank
 

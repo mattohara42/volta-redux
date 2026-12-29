@@ -44,7 +44,9 @@
 ##     geyser                   a shaft: the jet comes out of its floor and
 ##                              throws as high as its top
 ##     tide                     lava over a passage, on a clock: high at the
-##                              rect's top, low at its foot under the floor
+##                              rect's top, low a cell under its foot (under
+##                              the passage floor); `climb` rises at a climbing
+##                              pace instead, up a shaft
 ##     ant                      walks the inside faces of the hollow it fills,
 ##                              or with `range=96` a floor, there and back
 ##     eyeball                  roams the rect it fills, starting in the middle

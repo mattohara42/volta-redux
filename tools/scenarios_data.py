@@ -949,6 +949,22 @@ SCENARIOS: list[dict] = [
 		],
 	},
 	{
+		# Beat 14: the rising shaft. Its tide climbs past the ledge at a pace
+		# you can see coming, and the alcove at the flue's foot, outside the
+		# shaft, is where you watch it from.
+		"name": "Act 2 caverns: the shaft's tide climbs while the alcove stays dry",
+		"scene": "res://scenes/rooms/act2_caverns.tscn",
+		"out": "act2_caverns_shaft.png",
+		"at": (5500, 672),
+		"input": "-:240",
+		"zoom": 1.0,
+		"centre": (5380, 600),
+		"checks": [
+			{"type": "contains", "pattern": "capture: no deaths",
+				"message": "the alcove is outside the shaft's tide"},
+		],
+	},
+	{
 		"name": "Act 2: ride both jets up the geyser shaft",
 		"scene": "res://scenes/rooms/act2_geysers.tscn",
 		"out": "act2_geysers_ride.png",
