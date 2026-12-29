@@ -38,6 +38,12 @@ uniform vec4 indoor_light : source_color = vec4(1.0);
 uniform sampler2D lit : filter_linear, repeat_disable, hint_default_white;
 uniform vec4 unlit_light : source_color = vec4(1.0);
 
+// The route (`LightField.lift_route`): ladders, vines and the walkable lip of
+// every floor, a texel a cell, never darker than `route_floor` times it
+// (GAMEPLAY.md rule 5: what you can touch reads over what is behind it).
+uniform sampler2D route : filter_linear, repeat_disable, hint_default_black;
+uniform vec4 route_floor : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+
 varying vec2 world_px;
 
 void vertex() {
@@ -71,6 +77,7 @@ void fragment() {
 		float wobble = 1.0 - flickers[i] * (0.5 + 0.5 * sin(TIME * flicker_speed) * sin(TIME * flicker_speed * 0.37 + 1.3));
 		light += c.rgb * reach * reach * wobble;
 	}
+	light = max(light, route_floor.rgb * texture(route, cell).r);
 	light = min(light, 1.0);
 	vec3 level = light * steps;
 	vec3 band = floor(level);

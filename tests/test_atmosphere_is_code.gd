@@ -50,8 +50,9 @@ func test_no_shader_samples_a_texture_but_the_screen() -> void:
 		for line in text.split("\n"):
 			# The level's own map of where it is roofed, worked out from its
 			# cells (`TileArt.indoor_field`), and of where fire has reached
-			# (`Firelight`), are not pictures anyone drew.
-			if line.contains("sampler2D") and not line.contains("sampler2D inside ") and not line.contains("sampler2D lit "):
+			# (`Firelight`), and of where its route runs (`TileArt.route_field`),
+			# are not pictures anyone drew.
+			if line.contains("sampler2D") and not line.contains("sampler2D inside ") and not line.contains("sampler2D lit ") and not line.contains("sampler2D route "):
 				check(line.contains("hint_screen_texture"), "%s: %s" % [path, line.strip_edges()])
 
 

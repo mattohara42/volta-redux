@@ -125,6 +125,10 @@ func _dress_the_room() -> void:
 			var fires := firelight()
 			if fires != null:
 				field.keep_dark(fires.map, _art(act).unlit_light)
+		var path := route()
+		if path != null:
+			field.lift_route(path, ATMOSPHERE.route_floor)
+			_lift_touchables()
 		# Dust in the air, only seen where something lights it. Ash in the
 		# caverns, where the air is hot.
 		var ash := act.backdrop == Backdrop.Style.CAVERN
@@ -147,6 +151,18 @@ func indoors(_stone: bool) -> ImageTexture:
 ## null for a room that is as lit as it will ever be.
 func firelight() -> Firelight:
 	return null
+
+
+## Where this room's route runs, one texel a cell over `indoors_size`: its
+## ladders and the lips of its floors (`GridRoom`), or null for a room that
+## cannot say.
+func route() -> ImageTexture:
+	return null
+
+
+## Over the dark, whatever this room's touchables need to read (`GridRoom`).
+func _lift_touchables() -> void:
+	pass
 
 
 ## The art px `indoors` covers.

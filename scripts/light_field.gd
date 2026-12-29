@@ -64,6 +64,13 @@ func keep_dark(lit: ImageTexture, dim: Color) -> void:
 	_material.set_shader_parameter("unlit_light", dim)
 
 
+## Never darker than `floor` on the route: `route` is one texel a cell over
+## the same `covers` as `inside`, white on a ladder, a vine or a floor's lip.
+func lift_route(route: ImageTexture, floor: Color) -> void:
+	_material.set_shader_parameter("route", route)
+	_material.set_shader_parameter("route_floor", floor)
+
+
 func _process(_delta: float) -> void:
 	_cover_the_view()
 	_gather()
