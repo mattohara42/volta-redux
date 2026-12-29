@@ -322,6 +322,19 @@ def card():
     return fade(mix(*parts))
 
 
+def warn():
+    """A beast about to move: a dry rattle that tightens and rises, short
+    enough to finish inside the half second a warning lasts (GAMEPLAY.md,
+    rule 4). Nothing like a sword's four, so it never reads as yours."""
+    dur = 0.34
+    t = time(dur)
+    rate = 22.0 + 30.0 * t / dur
+    clicks = (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * np.cumsum(rate) / SR))) ** 4
+    grit = bandpass(noise(dur, seed=41), sweep(900.0, 2200.0, dur), q=2.0)
+    hiss = highpass(noise(dur, seed=42), 3500.0) * adsr(dur, 0.12, 0.08, 0.6, 0.1) * 0.3
+    return fade(mix(grit * clicks * adsr(dur, 0.02, 0.1, 0.8, 0.08) * 1.4, hiss))
+
+
 RECIPES = {
     "sword_throw": throw,
     "sword_catch": catch,
@@ -352,6 +365,7 @@ RECIPES = {
     "pull": pull,
     "card": card,
     "thunder": thunder,
+    "warn": warn,
 }
 ## The ones the engine loops rather than plays once.
 LOOPS = {"sword_fly"}
@@ -365,7 +379,7 @@ LEVELS = {
     "hero_respawn": 0.45, "brazier": 0.7, "chest": 0.6, "kill": 0.8, "gem": 0.6,
     "gem_set": 0.75, "switch": 0.6, "gate": 0.65, "zap": 0.55, "short": 0.95,
     "geyser": 0.5, "crumble": 0.55, "roar": 0.85, "bolt": 0.7, "pull": 0.75, "card": 0.7,
-    "thunder": 0.9,
+    "thunder": 0.9, "warn": 0.6,
 }
 
 

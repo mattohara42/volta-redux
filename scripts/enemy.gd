@@ -54,6 +54,17 @@ var fell_at_checkpoint := 0
 
 var _starts_dormant := false
 var _fallen := false
+## Seconds of warning left before a sleeper wakes (`GAMEPLAY.md`, rule 4).
+var _waking := 0.0
+## A sleeper that twitches now and then (`start_dormant` in a species), and
+## where it is in its own clock.
+var _twitches_asleep := false
+var _twitch_clock := 0.0
+var _twitch_left := 0.0
+var _warn_light: LightSource = null
+## True from a warned waking until the species has used it: a sleeper that
+## has just warned does not warn a second time when it starts to hunt.
+var _woke_warned := false
 
 ## The frame-animated sprite a species draws itself with (`ANIMATION.md`), set
 ## by `_attach_sprite`. Art faces right; `_face_sprite` mirrors it.
@@ -153,6 +164,9 @@ func revive(frozen_for: float) -> void:
 	add_to_group("enemies")
 	add_to_group("mechanisms")
 	is_dormant = _starts_dormant
+	_waking = 0.0
+	_woke_warned = false
+	_twitch_left = 0.0
 	_set_sprite_animating(_animates_asleep or not is_dormant)
 	set_deferred("monitoring", true)
 	set_deferred("monitorable", true)
@@ -221,20 +235,78 @@ func _set_sprite_animating(on: bool) -> void:
 ## else this frame: a sleeping scorpion does not patrol, a sleeping bat does
 ## not tumble. Waking has no tell beyond starting to move, which is the
 ## point: the surprise is that decoration moves at all.
-func _step_dormancy(_delta: float) -> bool:
+func _step_dormancy(delta: float) -> bool:
 	if not is_dormant:
 		return false
+	if _waking > 0.0:
+		_waking -= delta
+		if _waking <= 0.0:
+			_waking = 0.0
+			_woke_warned = true
+			is_dormant = false
+			_set_sprite_animating(true)
+			return false
+		return true
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	if player != null and global_position.distance_to(player.global_position) <= _wake_range:
+		if _config != null and _config.warning_time > 0.0:
+			# Committed: it wakes even if the hero backs off, so the warning
+			# always means what it says.
+			_waking = _config.warning_time
+			_set_sprite_animating(true)
+			_telegraph(_waking)
+			return true
 		is_dormant = false
 		_set_sprite_animating(true)
 		return false
-	_set_sprite_animating(_animates_asleep)
+	_set_sprite_animating(_animates_asleep or _twitch(delta))
 	return true
 
 
-## For the debug overlay and `tools/capture.gd`. Every species overrides this,
-## appending `_status_suffix` so a sleeping one says so in the log.
+## Whether a sleeping twitcher is mid-twitch this frame. Its clock starts from
+## where it was put, so no two keep time.
+func _twitch(delta: float) -> bool:
+	if not _twitches_asleep or _config == null or _config.twitch_every <= 0.0:
+		return false
+	if _twitch_left > 0.0:
+		_twitch_left = maxf(_twitch_left - delta, 0.0)
+		if _twitch_left <= 0.0 and _sprite != null:
+			_sprite.position.y = 0.0
+		return _twitch_left > 0.0
+	_twitch_clock += delta
+	var spread := 0.1 * _config.twitch_every * sin(float(hash(Vector2i(global_position))))
+	if _twitch_clock >= _config.twitch_every + spread:
+		_twitch_clock = 0.0
+		_twitch_left = _config.twitch_seconds
+		if _sprite != null:
+			_sprite.position.y = -1.0
+		return true
+	return false
+
+
+## The warning before it comes (`GAMEPLAY.md`, rule 4): a rattle, a hot flash
+## on its body twice over, and its own light so the flash shows in the dark.
+## `seconds` is how long the warning holds.
+func _telegraph(seconds: float) -> void:
+	Sfx.play(self, Sfx.CONFIG.warn)
+	if _sprite != null:
+		_sprite.position.y = 0.0
+		var flash := create_tween()
+		var half := maxf(seconds, 0.05) * 0.25
+		for i in 2:
+			flash.tween_property(_sprite, "modulate", Color(Palette.FIRE_HOT * 2.2, 1.0), half)
+			flash.tween_property(_sprite, "modulate", Color.WHITE, half)
+	if _warn_light != null:
+		_warn_light.queue_free()
+	_warn_light = LightSource.point(_config.warning_light_radius, Palette.FIRE_CORE, _config.warning_light_strength)
+	add_child(_warn_light)
+	var light := _warn_light
+	get_tree().create_timer(maxf(seconds, 0.05), false).timeout.connect(func() -> void:
+		if is_instance_valid(light):
+			light.queue_free()
+	)
+
+
 func status() -> String:
 	return "enemy" + _status_suffix()
 

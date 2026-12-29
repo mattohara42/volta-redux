@@ -99,6 +99,7 @@ func _dress_the_room() -> void:
 		return
 	# The room arrives out of the dark rather than cutting in.
 	Dissolve.reveal(self, ATMOSPHERE.room_reveal_seconds)
+	add_child(Nudge.new())
 	if act.backdrop != Backdrop.Style.NONE:
 		var backdrop := Backdrop.new()
 		backdrop.setup(act.backdrop as Backdrop.Style, hash(scene_file_path), room_height)

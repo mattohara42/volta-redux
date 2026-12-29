@@ -102,6 +102,19 @@ extends Resource
 ## precise trigger, and LEVELS.md's whole point is that the hero finds out by
 ## something moving, not by reading a hitbox.
 @export var dormant_wake_range: float = 40.0
+## The warning every regular enemy gives before it moves on you, seconds
+## (`GAMEPLAY.md`, rule 4: 0.4 to 0.6): a sleeper waking, a scorpion that has
+## just seen you. It flashes, rattles (`AudioConfig.warn`) and holds still for
+## this long, and only then comes. Nought turns warnings off.
+@export_range(0.0, 1.0) var warning_time: float = 0.5
+## How far the warning's flash lights the dark around it, px, and how bright.
+@export var warning_light_radius: float = 28.0
+@export var warning_light_strength: float = 0.9
+## A sleeping scorpion is not a rock: it twitches every this many seconds, a
+## tenth either way so two never keep time (Matt, 2026-12-27).
+@export var twitch_every: float = 2.2
+## How long one twitch lasts, seconds.
+@export var twitch_seconds: float = 0.18
 
 @export_group("Generator")
 ## The rest between arcs, seconds. The generator throws at where you were when

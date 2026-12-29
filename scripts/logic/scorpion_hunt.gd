@@ -24,6 +24,9 @@ class State:
 	var hunting := false
 	## Seconds of hunting since it last saw the hero.
 	var unseen := 0.0
+	## Seconds of warning still to give before the hunt moves (`GAMEPLAY.md`,
+	## rule 4). It faces the hero and holds still while this runs down.
+	var alert := 0.0
 
 
 ## Whether the hero is where this scorpion can see him: `offset` is the hero's
@@ -42,11 +45,16 @@ static func sees(offset: Vector2, facing: float, hunting: bool, sight: Vector2) 
 ## `hero_dx` is the hero's x minus the scorpion's, read only while hunting.
 ## `blocked_left` and `blocked_right` say whether its floor stops (a ledge or a
 ## wall) within a step either way. `lo` and `hi` are the range it walks.
+## `warning` is how long a hunt that has just begun holds still, facing the
+## hero, before it comes: a scorpion's wind-up (`GAMEPLAY.md`, rule 4).
 static func step(
 	s: State, seen: bool, hero_dx: float, blocked_left: bool, blocked_right: bool,
-	lo: float, hi: float, walk_speed: float, hunt_speed: float, lose_after: float, delta: float
+	lo: float, hi: float, walk_speed: float, hunt_speed: float, lose_after: float, delta: float,
+	warning: float = 0.0
 ) -> void:
 	if seen:
+		if not s.hunting:
+			s.alert = maxf(warning, 0.0)
 		s.hunting = true
 		s.unseen = 0.0
 	elif s.hunting:
@@ -54,7 +62,11 @@ static func step(
 		if s.unseen >= lose_after:
 			s.hunting = false
 			s.unseen = 0.0
-	if s.hunting:
+	if s.hunting and s.alert > 0.0:
+		s.alert = maxf(s.alert - delta, 0.0)
+		if hero_dx != 0.0:
+			s.facing = signf(hero_dx)
+	elif s.hunting:
 		_hunt(s, hero_dx, blocked_left, blocked_right, hunt_speed, delta)
 	else:
 		_walk(s, blocked_left, blocked_right, lo, hi, walk_speed, delta)

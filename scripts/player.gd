@@ -466,8 +466,11 @@ func struck(cause: DeathMessages.Cause, from: Vector2) -> void:
 		velocity = WardRules.knock_velocity(global_position.x, from.x, facing, death_config.knock)
 	Burst.emit(get_parent(), global_position, Burst.Kind.FLARE)
 	Sfx.play(self, AUDIO.zap)
-	HitStop.kick(self, sword_config.hit_stop_kill)
-	Shake.kick(self, sword_config.shake_kill, sword_config.shake_kill_seconds)
+	# A heavy hit (`GAMEPLAY.md`, rule 3): the shorter freeze, and a shake that
+	# grows with every flame already lost.
+	HitStop.kick(self, sword_config.hit_stop_heavy)
+	var lost := maxi(ward_full() - ward - 1, 0)
+	Shake.kick(self, sword_config.shake_ward + sword_config.shake_ward_per_loss * lost, sword_config.shake_ward_seconds)
 
 
 ## Killed, with no second chance: by lava, spikes, live metal or a fall, which

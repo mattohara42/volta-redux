@@ -116,3 +116,24 @@ func test_a_hunt_that_left_its_range_walks_back_to_it() -> void:
 	s = _state(LO - 40.0, -1.0)
 	_walk(s, 10, false, true)
 	check_near(s.x, LO - 40.0, 0.001, "blocked on the way back, it holds rather than walking further off")
+
+
+func test_a_new_hunt_warns_before_it_moves() -> void:
+	var s := _state(LO, -1.0)
+	var warning := 0.5
+	ScorpionHunt.step(s, true, 80.0, false, false, LO, HI, WALK, HUNT, LOSE, DT, warning)
+	check(s.hunting, "seeing the hero starts the hunt")
+	check(s.facing > 0.0, "it turns to face him at once")
+	var start := s.x
+	for i in int(warning / DT) - 2:
+		ScorpionHunt.step(s, true, 80.0, false, false, LO, HI, WALK, HUNT, LOSE, DT, warning)
+	check_eq(s.x, start, "it holds still through the warning (GAMEPLAY.md, rule 4)")
+	for i in 10:
+		ScorpionHunt.step(s, true, 80.0, false, false, LO, HI, WALK, HUNT, LOSE, DT, warning)
+	check(s.x > start, "then it comes")
+
+
+func test_a_hunt_already_going_does_not_warn_again() -> void:
+	var s := _state(LO, 1.0, true)
+	ScorpionHunt.step(s, true, 80.0, false, false, LO, HI, WALK, HUNT, LOSE, DT, 0.5)
+	check(s.x > LO, "a hunt that never stopped keeps coming")

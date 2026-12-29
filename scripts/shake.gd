@@ -17,7 +17,12 @@ var _camera: Camera2D
 
 ## Shakes whichever camera is drawing `from`'s viewport, `strength` art px at
 ## first, gone after `seconds`. A stronger kick while one is running wins.
+## The player's setting scales it, and at nothing it never starts
+## (`ShakeSetting`).
 static func kick(from: Node, strength: float, seconds: float) -> void:
+	strength *= ShakeSetting.level()
+	if strength <= 0.0:
+		return
 	var camera := from.get_viewport().get_camera_2d() if from.is_inside_tree() else null
 	if camera == null:
 		return

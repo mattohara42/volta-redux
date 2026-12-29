@@ -26,6 +26,7 @@ func configure(size: Vector2) -> void:
 	collision_layer = 0
 	collision_mask = 4
 	monitorable = false
+	add_to_group("room_exits")
 	body_entered.connect(_on_body_entered)
 
 

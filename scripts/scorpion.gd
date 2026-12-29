@@ -66,13 +66,27 @@ func _physics_process(delta: float) -> void:
 			ScorpionHunt.sees(offset, _hunt.facing, _hunt.hunting, _config.scorpion_sight)
 			and _clear_line_to(hero.global_position)
 		)
+	var was_hunting := _hunt.hunting
+	# A sleeper that has just warned as it woke comes on without a second one.
+	var warning := 0.0 if _woke_warned else _config.warning_time
 	ScorpionHunt.step(
 		_hunt, seen, hero_dx, _floor_stops(-1.0), _floor_stops(1.0),
 		_home.x, _home.x + _range, _config.scorpion_speed, _config.scorpion_hunt_speed,
-		_config.scorpion_lose_after, delta
+		_config.scorpion_lose_after, delta, warning
 	)
+	if _hunt.hunting and not was_hunting:
+		_woke_warned = false
+		if _hunt.alert > 0.0:
+			_telegraph(_hunt.alert)
 	position.x = _hunt.x
 	_face_sprite(_hunt.facing)
+
+
+## Asleep, it still twitches now and then, so it reads as a beast and not a
+## rock (Matt, 2026-12-27).
+func start_dormant() -> void:
+	super.start_dormant()
+	_twitches_asleep = true
 
 
 func _feet() -> Vector2:
