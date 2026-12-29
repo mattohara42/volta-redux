@@ -43,6 +43,8 @@
 ##                              cells and back on its own clock
 ##     geyser                   a shaft: the jet comes out of its floor and
 ##                              throws as high as its top
+##     tide                     lava over a passage, on a clock: high at the
+##                              rect's top, low at its foot under the floor
 ##     ant                      walks the inside faces of the hollow it fills,
 ##                              or with `range=96` a floor, there and back
 ##     eyeball                  roams the rect it fills, starting in the middle
@@ -95,7 +97,7 @@ const DECOR := {
 	"D": "leaf_drift", "V": "ruin", "J": "hang_roots",
 }
 const KINDS: PackedStringArray = [
-	"gate", "switch", "plate", "scorpion", "bat", "lift", "geyser", "ant",
+	"gate", "switch", "plate", "scorpion", "bat", "lift", "geyser", "tide", "ant",
 	"eyeball", "slab", "sword", "sill", "cage", "portal", "beacon", "coal",
 ]
 

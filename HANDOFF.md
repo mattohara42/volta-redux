@@ -8,9 +8,9 @@
 |---|---|
 | **State** | blocked on Matt |
 | **Updated** | 2026-12-29 |
-| **Last change** | The plateau pass, as four stacked draft PRs: rules everywhere (#236: enemy warnings, SHAKE row, heavy hits, the 20 s nudge, soft light edges), the forest (#237: a safe course first; floors, ladders and beasts read in the dark), the wall (#238: parapets behind ladders, the sill's sleeper faces you, a coal in the high pocket, no chests in Act 1) and the opening told while you play (#239). Numbers in `audits/2026-12-29-plateau.md`. |
-| **Blocked on Matt** | Play and merge #236 to #239 in order. The opening's four lines are a draft for him (`LORE.md`). Whether the cave is rebuilt as one grid level from `levels/act2_caverns.beats` or its six rooms are made roomier. Enemy frequency in the wall (32, all agreed beats). `BRIEF.md`'s pillars, USP and session length. |
-| **Next** | The cave, once he picks how big. Then N4. |
+| **Last change** | The plateau pass, as four stacked draft PRs: rules everywhere (#236: enemy warnings, SHAKE row, heavy hits, the 20 s nudge, soft light edges), the forest (#237: a safe course first; floors, ladders and beasts read in the dark), the wall (#238: parapets behind ladders, the sill's sleeper faces you, a coal in the high pocket, no chests in Act 1) the opening told while you play (#239), and the cave as one level, first half (beats 1 to 8a, #240, `levels/act2_caverns.level`). Numbers in `audits/2026-12-29-plateau.md`. |
+| **Blocked on Matt** | Play and merge #236 to #240 in order. The opening's four lines are a draft for him (`LORE.md`). Enemy frequency in the wall (32, all agreed beats). `BRIEF.md`'s pillars, USP and session length. |
+| **Next** | The cave's second half, beats 9 to 19 (Matt picked one big level, 2026-12-29). Then N4. |
 | **Links** | [Design review](https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3), [look review](https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). No live site: it is a native app. |
 
 **Phase:** 3 rebuilt, depth before breadth. **G2 passed** on the rebuilt Act 1 (Matt, 2026-11-12). N3 and S1 are done:

@@ -170,6 +170,8 @@ func _build_things() -> void:
 		_add_moving_platform(t.rect, lift_travel(t, level.cell))
 	for t in level.of_kind("geyser"):
 		_add_geyser(t.rect)
+	for t in level.of_kind("tide"):
+		_add_tide(t.rect)
 	for t in level.of_kind("ant"):
 		var size := t.size("size", ANT_SIZE)
 		if t.params.has("range"):
@@ -331,6 +333,24 @@ func _is_indoors(at: Vector2i) -> bool:
 ## shelter keeps hard edges, because rain either falls on a cell or does not.
 func indoors(stone: bool) -> ImageTexture:
 	return TileArt.indoor_field(level, stone, 0 if stone else ATMOSPHERE.indoor_feather_cells)
+
+
+## Lava that rises and falls over the passage `rect` spans (`LavaTideNode`):
+## high at its top, low at its bottom, which sits under the passage floor. The
+## rock it passes behind is drawn again in front of it, so a low tide sinks out
+## of sight, as in the old tide room.
+func _add_tide(rect: Rect2) -> void:
+	var tide := LavaTideNode.new()
+	add_child(tide)
+	tide.configure(Vector2(rect.position.x, rect.end.x), rect.end.y, rect.position.y, hazards, rect.end.y + level.cell)
+	var layer := GroundLayer.new()
+	layer.tiles = _tiles
+	var reach := Rect2(rect.position.x, rect.position.y, rect.size.x, rect.size.y + level.cell * 2.0)
+	for ground in level.ground:
+		var cut := ground.intersection(reach)
+		if cut.has_area():
+			layer.rects.append(cut)
+	add_child(layer)
 
 
 func route() -> ImageTexture:

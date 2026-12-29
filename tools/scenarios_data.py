@@ -931,6 +931,24 @@ SCENARIOS: list[dict] = [
 		],
 	},
 	{
+		# Act 2's one level, beat 4: the vent at the foot of the first slabs'
+		# pit throws you back up to the undercroft's bank. A fall costs the
+		# way back up, never a life.
+		"name": "Act 2 caverns: the vent throws a fallen hero back up to the bank",
+		"scene": "res://scenes/rooms/act2_caverns.tscn",
+		"out": "act2_caverns_vent.png",
+		"at": (848, 320),
+		"input": "-:100;move_left:10;-:30",
+		"zoom": 1.0,
+		"centre": (800, 220),
+		"checks": [
+			{"type": "contains", "pattern": "capture: no deaths",
+				"message": "the vent should not kill"},
+			{"type": "player_position", "max_x": 830, "max_y": 228,
+				"message": "the hero should be back up on the bank before the slabs"},
+		],
+	},
+	{
 		"name": "Act 2: ride both jets up the geyser shaft",
 		"scene": "res://scenes/rooms/act2_geysers.tscn",
 		"out": "act2_geysers_ride.png",

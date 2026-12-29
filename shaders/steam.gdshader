@@ -51,9 +51,19 @@ void fragment() {
 	// The body's edge breathes with the billows, always inside the box.
 	float edge = 0.62 + 0.38 * billow;
 	float body_density = 1.0 - smoothstep(edge - 0.5, edge, across);
-	float density = max(edge_alpha, body_density * (0.55 + 0.45 * billow));
-	float head = step(px.y, crown - 1.0);
-	density = max(density, head * 0.9);
+	// Its faintest steam still marks the box, but its sides are ragged, a
+	// pixel or two in and out with height and time, so the column reads as
+	// steam and not as a slab (Matt, 2026-12-27: "flat rectangles").
+	float rag = 0.8 + 0.2 * noise(vec2(px.y * 0.18 + TIME * 2.5, seed * 5.0 + 3.0));
+	float inside = 1.0 - step(rag, across);
+	float density = max(edge_alpha * inside, body_density * (0.55 + 0.45 * billow));
+	// The head is a billow, round on top: thick in the middle and gone at the
+	// corners, never a flat lid.
+	float cap = crown * 1.6;
+	float head = (1.0 - step(cap, px.y)) * (0.6 + 0.4 * billow);
+	density = max(density, head * 0.9 * inside);
+	float rounded = px.y < cap ? step(across, sqrt(clamp((px.y + 1.0) / cap, 0.0, 1.0)) * (0.85 + 0.15 * billow)) : 1.0;
+	density *= rounded;
 	float level = clamp(density, 0.0, 1.0) * steps;
 	float band = floor(level);
 	float alpha = (band + step(bayer4(px), level - band)) / steps;

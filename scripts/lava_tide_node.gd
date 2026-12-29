@@ -21,13 +21,15 @@ var _surface: LavaSurface
 
 
 ## `span` is the x range it floods; it moves between `low_y` and `high_y`.
-func configure(span: Vector2, low_y: float, high_y: float, hazards: HazardConfig) -> void:
+## `bottom` is how far down its lava reaches, the room's foot by default: a
+## tall level hands in the passage's own.
+func configure(span: Vector2, low_y: float, high_y: float, hazards: HazardConfig, bottom: float = Bench.ROOM_HEIGHT) -> void:
 	config = hazards
 	_x = span.x
 	_width = span.y - span.x
 	_low_y = low_y
 	_high_y = high_y
-	var depth := Bench.ROOM_HEIGHT - high_y
+	var depth := maxf(bottom - high_y, low_y - high_y)
 	_hazard = Hazard.new()
 	_hazard.configure(Vector2(_width, depth))
 	_hazard.cause = DeathMessages.Cause.LAVA
