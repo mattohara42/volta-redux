@@ -78,12 +78,13 @@ and quit. There is no title screen and no level select.
 
 ## Where the build stands (checked 2026-12-27)
 
-1. **Teach through the level: mostly met.** There are no tutorial popups.
-   The only words on screen are the opening and act cards (`OpeningCard`),
-   which fade as soon as you move, and the death line (`DeathMessages`),
-   which is flavour, not instruction. Dying already costs under a second
-   and there are no lives (`SPEC.md`, *Difficulty*). The first 60 seconds
-   have not been timed against this rule. That is a check for N4's forest.
+1. **Teach through the level: met for the forest** (2026-12-29). There
+   are no tutorial popups. The only words on screen are the opening and act
+   cards (`OpeningCard`), which fade as soon as you move, and the death line
+   (`DeathMessages`), which is flavour, not instruction. The forest's
+   clearing now runs into a course of runs and jumps (a ditch, a ledge, a
+   wide ditch, a stump) before the first sleeper, and a fall into a ditch
+   costs a jump out, not a life. A capture scenario walks it with no death.
 2. **Forgiving jumps: met.** `config/movement.tres` already has
    `coyote_time = 0.1` and `jump_buffer_time = 0.12`, and so does
    `movement_strong.tres`.
@@ -101,10 +102,12 @@ and quit. There is no title screen and no level select.
    what it says. A bat already flying is a moving hazard with no single
    attack to warn of; its path is its tell. The two bosses warn longer, as
    the rule allows: the generator at 0.8 s and Volta at 0.7 s.
-5. **Readable rooms: with N5.** N5's proposed rules already say soft means
-   far and the route is the brightest band on every screen. This rule
-   adds leading lines toward the exit. N5 still waits on Matt's
-   confirmation.
+5. **Readable rooms: partly met** (2026-12-29). Every walkable lip has a
+   floor of light (`route_floor`), ladders and vines are drawn again faintly
+   over the dark (`TouchLift`), and every enemy's shape and the hero's are
+   too (`Echo`), so what you can touch parts from the dark behind it while
+   the dark itself stays. Numbers in `audits/2026-12-29-plateau.md`. Leading
+   lines toward the exit wait on N5.
 6. **No giveaways: met as far as checked.** No hint system exists.
 7. **Gentle nudge: built** (2026-12-29, `Nudge`, `NudgeRules`). After
    20 s without getting 48 px closer than ever to the room's next objective

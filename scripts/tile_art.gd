@@ -145,6 +145,8 @@ const UNSHADED: Array[Color] = [Color.WHITE]
 const TUFT_SINK: float = 3.0
 ## How many cells of stone round a room share its dark.
 const INDOOR_REACH := 8
+## Texels down each cell of the route field (`route_field`).
+const ROUTE_ROWS := 4
 ## The yard's pieces that are wood, drawn umber (`Palette.YARD_WOOD`): the
 ## sheet came cold as the stone it stood on.
 const YARD_WOOD: PackedStringArray = ["trebuchet", "ballista", "cart", "barrels", "crates", "rack"]
@@ -691,6 +693,24 @@ static func indoor_field(level: LevelGrid.Level, stone: bool, feather: int = 0) 
 		for x in width:
 			var lit := near[y * width + x]
 			image.set_pixel(x, y, Color(lit, lit, lit))
+	return ImageTexture.create_from_image(image)
+
+
+## The route (`LightField.lift_route`): `lip` along the top of every solid
+## cell with open air above it, which is where a foot lands. Ladders and vines
+## are lifted by `TouchLift` instead, pixel for pixel, so the wall behind a
+## ladder stays dark.
+static func route_field(level: LevelGrid.Level, lip: float) -> ImageTexture:
+	var width := level.rows[0].length()
+	var height := level.rows.size()
+	# `ROUTE_ROWS` texels down each cell, so a floor's lift covers only its lip
+	# and spills a texel's half into the air above it, not half a cell.
+	var image := Image.create(width, height * ROUTE_ROWS, false, Image.FORMAT_L8)
+	var shade := Color(lip, lip, lip)
+	for y in range(1, height):
+		for x in width:
+			if TileShape.is_solid(level.rows, x, y) and not TileShape.is_solid(level.rows, x, y - 1):
+				image.set_pixel(x, y * ROUTE_ROWS, shade)
 	return ImageTexture.create_from_image(image)
 
 

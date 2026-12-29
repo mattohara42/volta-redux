@@ -128,6 +128,19 @@ extends Resource
 ## cells each way rather than stopping at a cell's edge, so a doorway or an
 ## arch reads as the light changing and not as a box (Matt, 2026-12-27).
 @export_range(0, 8) var indoor_feather_cells: int = 3
+## The route never sits darker than this (`LightField.lift_route`,
+## `GAMEPLAY.md` rule 5): the lip a foot lands on, at `route_lip` of it. A coloured dark, cool, so it reads as the scene's
+## own light and not as a glow. Black turns it off.
+@export var route_floor: Color = Color(0.42, 0.39, 0.54)
+@export_range(0.0, 1.0) var route_lip: float = 0.6
+## And a ladder or a vine's own pixels added again over the dark at this
+## strength (`TouchLift`), so it parts from the wall behind it.
+@export_range(0.0, 1.0) var ladder_lift: float = 0.35
+## Every enemy's shape, and the hero's, added again over the dark at this
+## strength (`Echo`), so a beast in an unlit corner is never lost against it
+## (rule 5). Nought turns it off.
+@export_range(0.0, 1.0) var echo_enemy: float = 0.3
+@export_range(0.0, 1.0) var echo_hero: float = 0.15
 ## Rooms are dark until a fire is lit in them (`Firelight`): how many cells a
 ## brazier's light rolls out through the open, and a torch's you light yourself;
 ## how fast, cells a second; and over how many cells it fades out at the end.

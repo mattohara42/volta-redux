@@ -93,6 +93,7 @@ const SWORD_LAYER: int = 1 << 3
 ## The hit's weight, held and shaken by the sword's own numbers, since every
 ## kill in this game is a sword's (thrown, recalled or slashed).
 const SWORD: SwordConfig = preload("res://config/sword.tres")
+const LIGHT_CONFIG: AtmosphereConfig = preload("res://config/atmosphere.tres")
 
 
 func _on_area_entered(area: Area2D) -> void:
@@ -216,6 +217,9 @@ func _attach_sprite(scene: PackedScene, state: String) -> void:
 	_sprite_tree = _sprite.get_node("AnimationTree") as AnimationTree
 	_sprite_tree["parameters/playback"].travel(state)
 	RimLight.attach(_sprite.get_node_or_null("AnimatedSprite2D") as CanvasItem, self)
+	# Its shape over the dark, so it reads in an unlit corner (`GAMEPLAY.md`,
+	# rule 5).
+	Echo.attach(_sprite.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D, LIGHT_CONFIG.echo_enemy)
 
 
 ## The art faces right, so a species that walks or looks left mirrors it.

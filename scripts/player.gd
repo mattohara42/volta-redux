@@ -33,6 +33,7 @@ const DUST_LANDING_SPEED: float = 260.0
 const MERCY_BLINK: float = 0.2
 const LAVA_SHAKE: float = 2.0
 const LAVA_SHAKE_SECONDS: float = 0.25
+const ATMOSPHERE_ECHO: AtmosphereConfig = preload("res://config/atmosphere.tres")
 const AUDIO: AudioConfig = preload("res://config/audio.tres")
 
 
@@ -204,6 +205,7 @@ func _ready() -> void:
 			_frame_height = -frames.offset.y
 		# Lit along the edge from whatever real light is nearest (not its own).
 		RimLight.attach(_sprite.get_node_or_null("AnimatedSprite2D") as CanvasItem, self)
+		Echo.attach(_sprite.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D, ATMOSPHERE_ECHO.echo_hero)
 		var anim_player := _sprite.get_node_or_null("AnimationPlayer") as AnimationPlayer
 		if anim_player != null and anim_player.has_animation("land"):
 			_land_pose_duration = anim_player.get_animation("land").length

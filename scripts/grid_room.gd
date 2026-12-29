@@ -331,6 +331,16 @@ func indoors(stone: bool) -> ImageTexture:
 	return TileArt.indoor_field(level, stone, 0 if stone else ATMOSPHERE.indoor_feather_cells)
 
 
+func route() -> ImageTexture:
+	return TileArt.route_field(level, ATMOSPHERE.route_lip)
+
+
+func _lift_touchables() -> void:
+	var lift := TouchLift.new()
+	lift.setup(_ladders, _tiles)
+	add_child(lift)
+
+
 func indoors_size() -> Vector2:
 	return Vector2(level.rows[0].length(), level.rows.size()) * level.cell
 
