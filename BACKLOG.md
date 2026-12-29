@@ -45,10 +45,9 @@ needed rather than optional, because the content is about to exist.
 - **Spikes where lava cannot go**: teeth on top of the ledge you land on. The
   56 px jump cannot clear a bed on a 32 px step, so it wants a moving platform
   or a sword ledge to arrive on. Revisit when building a level.
-- **Redraw the chest.** Its art still shows gold sword hilts standing out of
-  it, but since 2026-12-27 a chest gives no swords: in Act 1 it stands beside
-  a live coal (`SPEC.md`, *The set*). The new art should say "coal", or the
-  chest should go and the coal stand alone.
+- **The chest is gone from Act 1** (2026-12-29): its four live coals stand
+  alone, so its sword-hilt art no longer shows there. Acts 2 to 4 still draw
+  it; redraw it when those rooms are rebuilt, or take it out there too.
 - **Acts 2 to 4 still have 17 chests** that give nothing (Matt, 2026-12-27:
   leave them; those rooms are rebuilt after the wall).
 - **Act 2's first two rooms never ask for the sword.** One beat each: a switch

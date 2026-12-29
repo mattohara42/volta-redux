@@ -20,6 +20,7 @@ var art: Texture2D = null:
 		queue_redraw()
 ## How much of a raised portcullis still shows at the top of its opening.
 const RAISED_SHOWING: float = 6.0
+const LIFT: AtmosphereConfig = preload("res://config/atmosphere.tres")
 ## How long the bars take to wind up, and to drop, seconds. Purely how it
 ## looks: the gate is passable or solid the moment it is asked, so the drop is
 ## fast, because bars still on their way down are already in the way.
@@ -46,6 +47,8 @@ func configure(size: Vector2) -> void:
 
 func _ready() -> void:
 	add_to_group("gates")
+	# Its bars over the dark (`GAMEPLAY.md`, rule 5).
+	Lift.attach(self, _draw_gate, LIFT.lift_gate)
 
 
 func _process(delta: float) -> void:
@@ -93,6 +96,11 @@ func is_really_open() -> bool:
 ## Drawn as the bars it is, so an open gate reads as an opening rather than as
 ## something that vanished.
 func _draw() -> void:
+	_draw_gate(self)
+
+
+## The gate as it stands, on `canvas`: its own, or its `Lift` over the dark.
+func _draw_gate(canvas: CanvasItem) -> void:
 	if _shape == null:
 		return
 	var shape := _shape.shape as RectangleShape2D
@@ -102,16 +110,16 @@ func _draw() -> void:
 		# Between the two while it winds up or drops.
 		var height := lerpf(RAISED_SHOWING, rect.size.y, _drop)
 		var shown := Rect2(rect.position, Vector2(rect.size.x, height))
-		draw_texture_rect_region(art, shown, Rect2(Vector2(0.0, rect.size.y - shown.size.y), shown.size))
+		canvas.draw_texture_rect_region(art, shown, Rect2(Vector2(0.0, rect.size.y - shown.size.y), shown.size))
 		return
 	if is_open:
 		# The frame stays. Only the bars go.
-		draw_rect(rect, Color(Palette.STONE_DEEP, 0.35))
-		draw_rect(rect, Color(Palette.STONE_MID, 0.5), false, 1.0)
+		canvas.draw_rect(rect, Color(Palette.STONE_DEEP, 0.35))
+		canvas.draw_rect(rect, Color(Palette.STONE_MID, 0.5), false, 1.0)
 		return
-	draw_rect(rect, Palette.STONE_DEEP)
+	canvas.draw_rect(rect, Palette.STONE_DEEP)
 	var bars := maxi(int(rect.size.x / 7.0), 2)
 	for i in range(1, bars):
 		var x := rect.position.x + rect.size.x * float(i) / float(bars)
-		draw_line(Vector2(x, rect.position.y), Vector2(x, rect.end.y), Palette.STONE_LIT, 2.0)
-	draw_rect(rect, Palette.STONE_LIT, false, 1.0)
+		canvas.draw_line(Vector2(x, rect.position.y), Vector2(x, rect.end.y), Palette.STONE_LIT, 2.0)
+	canvas.draw_rect(rect, Palette.STONE_LIT, false, 1.0)

@@ -141,6 +141,9 @@ extends Resource
 ## (rule 5). Nought turns it off.
 @export_range(0.0, 1.0) var echo_enemy: float = 0.3
 @export_range(0.0, 1.0) var echo_hero: float = 0.15
+## A gate's bars and a sword switch, the same way (`Lift`).
+@export_range(0.0, 1.0) var lift_gate: float = 0.3
+@export_range(0.0, 1.0) var lift_switch: float = 0.25
 ## Rooms are dark until a fire is lit in them (`Firelight`): how many cells a
 ## brazier's light rolls out through the open, and a torch's you light yourself;
 ## how fast, cells a second; and over how many cells it fades out at the end.

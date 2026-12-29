@@ -31,7 +31,8 @@
 ##
 ##     gate                     a portcullis
 ##     switch opens=G           wood a sword holds down, opening gate G
-##     scorpion range=96        a patrol; `dormant` asleep until you come near
+##     scorpion range=96        a patrol; `dormant` asleep until you come near;
+##                              `faces_left` turns it to meet a hero from the left
 ##     bat                      flies about the rect it fills; `dormant` asleep
 ##                              at its middle until you come near (a roost)
 ##     portal to=Q              a door you run into while it is open, coming
