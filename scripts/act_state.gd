@@ -167,6 +167,7 @@ func _start_or_resume() -> void:
 	var saved := _read_save()
 	if saved.is_empty():
 		get_tree().root.add_child(OpeningCard.make(first.title, first.card_font_size))
+		get_tree().root.add_child(IntroLines.make(first))
 		return
 	coals.assign(saved["coals"])
 	run_deaths = saved["deaths"]
@@ -209,6 +210,7 @@ func new_game() -> void:
 	var first: ActConfig = ACTS[0]
 	get_tree().change_scene_to_file(first.rooms[0])
 	get_tree().root.add_child(OpeningCard.make(first.title, first.card_font_size))
+	get_tree().root.add_child(IntroLines.make(first))
 
 
 ## Act `index` begins, with `swords` carried into it: the point a save

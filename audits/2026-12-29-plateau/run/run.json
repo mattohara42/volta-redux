@@ -1,0 +1,380 @@
+{
+ "prompt_count": [
+  {
+   "minute": 1,
+   "max_text_at_once": 3,
+   "texts_seen": [
+    "ACT 1: THE MOAT AND THE OUTER WALL",
+    "AND A DESTINY",
+    "LOTHAR COMES DOWN FROM THE HILLS",
+    "LOTHAR OF THE HILL PEOPLE",
+    "VOLTA IS BACK",
+    "VOLTA REDUX",
+    "WITH A MAGIC SWORD THAT ALWAYS COMES BACK"
+   ],
+   "rooms": [
+    "",
+    "act1_forest.tscn",
+    "act1_wall.tscn"
+   ]
+  },
+  {
+   "minute": 2,
+   "max_text_at_once": 0,
+   "texts_seen": [],
+   "rooms": [
+    "act1_wall.tscn"
+   ]
+  },
+  {
+   "minute": 3,
+   "max_text_at_once": 0,
+   "texts_seen": [],
+   "rooms": [
+    "act1_wall.tscn"
+   ]
+  },
+  {
+   "minute": 4,
+   "max_text_at_once": 1,
+   "texts_seen": [
+    "BESTED BY VERMIN"
+   ],
+   "rooms": [
+    "act1_wall.tscn"
+   ]
+  },
+  {
+   "minute": 5,
+   "max_text_at_once": 0,
+   "texts_seen": [],
+   "rooms": [
+    "act1_wall.tscn"
+   ]
+  },
+  {
+   "minute": 6,
+   "max_text_at_once": 0,
+   "texts_seen": [],
+   "rooms": [
+    "act1_wall.tscn"
+   ]
+  },
+  {
+   "minute": 7,
+   "max_text_at_once": 0,
+   "texts_seen": [],
+   "rooms": [
+    "act1_wall.tscn"
+   ]
+  },
+  {
+   "minute": 8,
+   "max_text_at_once": 0,
+   "texts_seen": [],
+   "rooms": [
+    "act1_wall.tscn"
+   ]
+  },
+  {
+   "minute": 9,
+   "max_text_at_once": 0,
+   "texts_seen": [],
+   "rooms": [
+    "act1_wall.tscn"
+   ]
+  },
+  {
+   "minute": 10,
+   "max_text_at_once": 0,
+   "texts_seen": [],
+   "rooms": [
+    "act1_wall.tscn"
+   ]
+  }
+ ],
+ "reading": {
+  "1": {
+   "appearances": 7,
+   "words": 35,
+   "avg_words_per_line": 5.0,
+   "longest_line": 8,
+   "longest_before_act": 0,
+   "distinct_lines": 7
+  },
+  "5": {
+   "appearances": 8,
+   "words": 38,
+   "avg_words_per_line": 4.8,
+   "longest_line": 8,
+   "longest_before_act": 3,
+   "distinct_lines": 8
+  },
+  "10": {
+   "appearances": 8,
+   "words": 38,
+   "avg_words_per_line": 4.8,
+   "longest_line": 8,
+   "longest_before_act": 3,
+   "distinct_lines": 8
+  }
+ },
+ "density": {
+  "play_frames": 36000,
+  "frames_with_text": 1220,
+  "pct_frames_with_text": 3.4,
+  "max_items": 3,
+  "max_area_pct": 7.74,
+  "mean_area_pct_when_text": 2.59
+ },
+ "motion": [
+  {
+   "t": 0.03,
+   "text": "VOLTA REDUX",
+   "size": 40,
+   "layer": 90,
+   "in_s": 0.0,
+   "out_s": 1.17,
+   "on_s": 2.17,
+   "blocked_s": 0.0
+  },
+  {
+   "t": 0.03,
+   "text": "LOTHAR OF THE HILL PEOPLE",
+   "size": 20,
+   "layer": 90,
+   "in_s": 0.0,
+   "out_s": 1.17,
+   "on_s": 2.17,
+   "blocked_s": 0.0
+  },
+  {
+   "t": 0.03,
+   "text": "ACT 1: THE MOAT AND THE OUTER WALL",
+   "size": 20,
+   "layer": 90,
+   "in_s": 0.0,
+   "out_s": 1.17,
+   "on_s": 2.17,
+   "blocked_s": 0.0
+  },
+  {
+   "t": 2.88,
+   "text": "VOLTA IS BACK",
+   "size": 20,
+   "layer": 89,
+   "in_s": 0.23,
+   "out_s": 0.97,
+   "on_s": 3.97,
+   "blocked_s": 0.0
+  },
+  {
+   "t": 6.92,
+   "text": "LOTHAR COMES DOWN FROM THE HILLS",
+   "size": 20,
+   "layer": 89,
+   "in_s": 0.23,
+   "out_s": 0.97,
+   "on_s": 4.02,
+   "blocked_s": 0.0
+  },
+  {
+   "t": 11.0,
+   "text": "WITH A MAGIC SWORD THAT ALWAYS COMES BACK",
+   "size": 20,
+   "layer": 89,
+   "in_s": 0.23,
+   "out_s": 0.97,
+   "on_s": 3.97,
+   "blocked_s": 0.0
+  },
+  {
+   "t": 15.03,
+   "text": "AND A DESTINY",
+   "size": 20,
+   "layer": 89,
+   "in_s": 0.23,
+   "out_s": 0.97,
+   "on_s": 3.97,
+   "blocked_s": 0.0
+  },
+  {
+   "t": 223.12,
+   "text": "BESTED BY VERMIN",
+   "size": 20,
+   "layer": 1,
+   "in_s": 0.18,
+   "out_s": 0.45,
+   "on_s": 2.25,
+   "blocked_s": 0.4
+  }
+ ],
+ "arrivals": [
+  {
+   "t": 0.03,
+   "room": "act1_forest.tscn",
+   "first_move_s": 1.0
+  },
+  {
+   "t": 41.95,
+   "room": "act1_wall.tscn",
+   "first_move_s": 0.03
+  }
+ ],
+ "dead_air": {
+  "blocked": [
+   {
+    "from": 223.12,
+    "to": 223.52,
+    "s": 0.4,
+    "why": "death"
+   }
+  ],
+  "blocked_total_s": 0.4,
+  "gaps_over_10s_without_press_or_new_text": []
+ },
+ "run": {
+  "seconds": 600.0,
+  "deaths": 1,
+  "skips": [
+   {
+    "frame": 4334,
+    "from": [
+     657.816589355469,
+     589.935424804688
+    ],
+    "room": "act1_wall.tscn",
+    "t": 72.2333333333333,
+    "to": [
+     736.0,
+     596.0
+    ],
+    "why": "stuck 25 s"
+   },
+   {
+    "frame": 6410,
+    "from": [
+     2166.99926757812,
+     589.925231933594
+    ],
+    "room": "act1_wall.tscn",
+    "t": 106.833333333333,
+    "to": [
+     2326.0,
+     320.0
+    ],
+    "why": "stuck 25 s"
+   },
+   {
+    "frame": 8126,
+    "from": [
+     2791.22387695312,
+     397.933654785156
+    ],
+    "room": "act1_wall.tscn",
+    "t": 135.433333333333,
+    "to": [
+     3232.0,
+     416.0
+    ],
+    "why": "stuck 25 s"
+   },
+   {
+    "frame": 9681,
+    "from": [
+     3146.5576171875,
+     397.933654785156
+    ],
+    "room": "act1_wall.tscn",
+    "t": 161.35,
+    "to": [
+     3136.0,
+     608.0
+    ],
+    "why": "stuck 25 s"
+   },
+   {
+    "frame": 11836,
+    "from": [
+     4790.99951171875,
+     685.925231933594
+    ],
+    "room": "act1_wall.tscn",
+    "t": 197.266666666667,
+    "to": [
+     5640.0,
+     704.0
+    ],
+    "why": "stuck 25 s"
+   },
+   {
+    "frame": 13384,
+    "from": [
+     5702.99951171875,
+     685.925231933594
+    ],
+    "room": "act1_wall.tscn",
+    "t": 223.066666666667,
+    "to": [
+     5880.0,
+     416.0
+    ],
+    "why": "stuck 25 s"
+   },
+   {
+    "frame": 14886,
+    "from": [
+     2166.99926757812,
+     589.998474121094
+    ],
+    "room": "act1_wall.tscn",
+    "t": 248.1,
+    "to": [
+     6176.0,
+     640.0
+    ],
+    "why": "stuck 25 s"
+   },
+   {
+    "frame": 16437,
+    "from": [
+     6246.92529296875,
+     614.497985839844
+    ],
+    "room": "act1_wall.tscn",
+    "t": 273.95,
+    "to": [
+     6500.0,
+     404.0
+    ],
+    "why": "stuck 25 s"
+   },
+   {
+    "frame": 18176,
+    "from": [
+     7190.99951171875,
+     397.998382568359
+    ],
+    "room": "act1_wall.tscn",
+    "t": 302.933333333333,
+    "to": [
+     7700.0,
+     416.0
+    ],
+    "why": "stuck 25 s"
+   }
+  ],
+  "rooms": [
+   "act1_forest.tscn",
+   "act1_wall.tscn"
+  ],
+  "deaths_by_room": {
+   "act1_wall.tscn": 1
+  },
+  "seconds_by_room": {
+   "": 0.0,
+   "act1_forest.tscn": 41.9,
+   "act1_wall.tscn": 558.1
+  }
+ }
+}

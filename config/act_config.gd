@@ -16,6 +16,14 @@ extends Resource
 ## The card's lettering, in the same size as the death messages. A multiple of
 ## the font's 10 px grid (`Lettering`); the game's name is set at twice it.
 @export var card_font_size: int = 20
+## The story's opening on a new game, told while you play (`IntroLines`):
+## one line at a time, each shown as the hero passes the x of the same index
+## in the first room, held `intro_hold_seconds` and faded over
+## `intro_fade_seconds`. Empty shows nothing. Matt owns the words (`LORE.md`).
+@export var intro_lines: PackedStringArray = []
+@export var intro_at_x: PackedFloat32Array = []
+@export var intro_hold_seconds: float = 3.0
+@export var intro_fade_seconds: float = 1.0
 
 ## The act's ground and painting (`ActTiles`). Rooms draw from their own copy;
 ## this one is for what the act as a whole needs from it, the lights the
