@@ -6,10 +6,10 @@
 
 | | |
 |---|---|
-| **State** | blocked on Matt |
+| **State** | waiting on Matt's play |
 | **Updated** | 2026-12-29 |
-| **Last change** | The plateau pass, as four stacked draft PRs: rules everywhere (#236: enemy warnings, SHAKE row, heavy hits, the 20 s nudge, soft light edges), the forest (#237: a safe course first; floors, ladders and beasts read in the dark), the wall (#238: parapets behind ladders, the sill's sleeper faces you, a coal in the high pocket, no chests in Act 1) the opening told while you play (#239), and the cave as one level, beats 1 to 19 (#240, `levels/act2_caverns.level`, written by `tools/act2_caverns_layout.py`), with a climbing tide, a throw from a jet's top in the walk-back check and a tide fix for tall levels. Numbers in `audits/2026-12-29-plateau.md`. |
-| **Blocked on Matt** | Play and merge #236 to #240 in order. The opening's four lines are a draft for him (`LORE.md`). Enemy frequency in the wall (32, all agreed beats). `BRIEF.md`'s pillars, USP and session length. |
+| **Last change** | The plateau pass, merged to main on Matt's word (2026-12-29): rules everywhere (#236: enemy warnings, SHAKE row, heavy hits, the 20 s nudge, soft light edges), the forest (#237: a safe course first; floors, ladders and beasts read in the dark), the wall (#238: parapets behind ladders, the sill's sleeper faces you, a coal in the high pocket, no chests in Act 1) the opening told while you play (#239), and the cave as one level, beats 1 to 19 (#240, `levels/act2_caverns.level`, written by `tools/act2_caverns_layout.py`), with a climbing tide, a throw from a jet's top in the walk-back check and a tide fix for tall levels. Numbers in `audits/2026-12-29-plateau.md`. |
+| **Blocked on Matt** | Play the plateau build, the cave above all: the shaft's climb pace (`tide_climb_speed`) and the high bank's shelf jump are the likeliest numbers to change. The opening's four lines are a draft for him (`LORE.md`). Enemy frequency in the wall (32, all agreed beats). `BRIEF.md`'s pillars, USP and session length. |
 | **Next** | Matt plays the cave. Then N4. |
 | **Links** | [Design review](https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3), [look review](https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). No live site: it is a native app. |
 
