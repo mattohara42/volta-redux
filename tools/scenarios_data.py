@@ -538,7 +538,8 @@ SCENARIOS: list[dict] = [
 		"name": "Wake the dormant scorpion by approaching it",
 		"scene": "res://scenes/rooms/room_m4_dormant.tscn",
 		"out": "room_m4_dormant_wake.png",
-		"input": "move_right:50",
+		# Its warning (GAMEPLAY.md rule 4) holds it asleep a half second more.
+		"input": "move_right:50;-:36",
 		"zoom": 1.0,
 		"centre": (220, 260),
 		"checks": [
@@ -2081,7 +2082,7 @@ SCENARIOS: list[dict] = [
 		"name": "N4 bench: throw away, somersault over the hunting scorpion, and the sword comes home through its back",
 		"scene": "res://scenes/rooms/bench_n4_moat.tscn",
 		"out": "bench_n4_moat.png",
-		"input": "-:86;move_left:1;throw:4;-:38;move_right,jump:20;move_right:10;-:90",
+		"input": "-:116;move_left:1;throw:4;-:38;move_right,jump:20;move_right:10;-:90",
 		"zoom": 1.0,
 		"centre": (400, 240),
 		"checks": [
@@ -2099,7 +2100,7 @@ SCENARIOS: list[dict] = [
 		"name": "N4 bench: the same somersault jumped late is caught before the sword is home",
 		"scene": "res://scenes/rooms/bench_n4_moat.tscn",
 		"out": "bench_n4_moat_late.png",
-		"input": "-:86;move_left:1;throw:4;-:43;move_right,jump:20;move_right:10;-:40",
+		"input": "-:116;move_left:1;throw:4;-:43;move_right,jump:20;move_right:10;-:40",
 		"zoom": 1.0,
 		"centre": (400, 240),
 		"checks": [

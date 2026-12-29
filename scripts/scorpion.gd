@@ -67,13 +67,17 @@ func _physics_process(delta: float) -> void:
 			and _clear_line_to(hero.global_position)
 		)
 	var was_hunting := _hunt.hunting
+	# A sleeper that has just warned as it woke comes on without a second one.
+	var warning := 0.0 if _woke_warned else _config.warning_time
 	ScorpionHunt.step(
 		_hunt, seen, hero_dx, _floor_stops(-1.0), _floor_stops(1.0),
 		_home.x, _home.x + _range, _config.scorpion_speed, _config.scorpion_hunt_speed,
-		_config.scorpion_lose_after, delta, _config.warning_time
+		_config.scorpion_lose_after, delta, warning
 	)
-	if _hunt.hunting and not was_hunting and _hunt.alert > 0.0:
-		_telegraph(_hunt.alert)
+	if _hunt.hunting and not was_hunting:
+		_woke_warned = false
+		if _hunt.alert > 0.0:
+			_telegraph(_hunt.alert)
 	position.x = _hunt.x
 	_face_sprite(_hunt.facing)
 

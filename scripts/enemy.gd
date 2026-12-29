@@ -62,6 +62,9 @@ var _twitches_asleep := false
 var _twitch_clock := 0.0
 var _twitch_left := 0.0
 var _warn_light: LightSource = null
+## True from a warned waking until the species has used it: a sleeper that
+## has just warned does not warn a second time when it starts to hunt.
+var _woke_warned := false
 
 ## The frame-animated sprite a species draws itself with (`ANIMATION.md`), set
 ## by `_attach_sprite`. Art faces right; `_face_sprite` mirrors it.
@@ -162,6 +165,7 @@ func revive(frozen_for: float) -> void:
 	add_to_group("mechanisms")
 	is_dormant = _starts_dormant
 	_waking = 0.0
+	_woke_warned = false
 	_twitch_left = 0.0
 	_set_sprite_animating(_animates_asleep or not is_dormant)
 	set_deferred("monitoring", true)
@@ -238,6 +242,7 @@ func _step_dormancy(delta: float) -> bool:
 		_waking -= delta
 		if _waking <= 0.0:
 			_waking = 0.0
+			_woke_warned = true
 			is_dormant = false
 			_set_sprite_animating(true)
 			return false
