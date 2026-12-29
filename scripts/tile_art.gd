@@ -650,7 +650,12 @@ static func shade_field(level: LevelGrid.Level, config: AtmosphereConfig, tiles:
 ## room. With `stone`, solid cells are too, whole (rain falls in no stone);
 ## without, only stone within `INDOOR_REACH` cells of a room, fading, so a
 ## room's own floor and walls share its dark and the wall's outside does not.
-static func indoor_field(level: LevelGrid.Level, stone: bool) -> ImageTexture:
+##
+## `feather` softens a room's edge where it meets the open air (never stone):
+## over that many cells inward the room lightens toward half dark, and over
+## that many outward the air darkens from it, so inside meets outside through
+## a doorway's worth of change and not at a cell's edge.
+static func indoor_field(level: LevelGrid.Level, stone: bool, feather: int = 0) -> ImageTexture:
 	var width := level.rows[0].length()
 	var height := level.rows.size()
 	var near := PackedFloat32Array()
@@ -679,12 +684,65 @@ static func indoor_field(level: LevelGrid.Level, stone: bool) -> ImageTexture:
 						near[to.y * width + to.x] = 1.0 - float(ring) / INDOOR_REACH
 						next.append(to)
 			edge = next
+	if feather > 0:
+		_feather_rooms(level, near, width, height, feather)
 	var image := Image.create(width, height, false, Image.FORMAT_L8)
 	for y in height:
 		for x in width:
 			var lit := near[y * width + x]
 			image.set_pixel(x, y, Color(lit, lit, lit))
 	return ImageTexture.create_from_image(image)
+
+
+## `indoor_field`'s soft edge, in place over `near`. A room cell is one under a
+## back wall; open air is any other cell that is not solid. Two walks of up to
+## `feather` steps: out from the rooms through the air, and in from the air
+## through the rooms.
+static func _feather_rooms(level: LevelGrid.Level, near: PackedFloat32Array, width: int, height: int, feather: int) -> void:
+	var room := PackedByteArray()
+	room.resize(width * height)
+	for rect in level.back_rects("#"):
+		for y in range(int(rect.position.y / level.cell), int(rect.end.y / level.cell)):
+			for x in range(int(rect.position.x / level.cell), int(rect.end.x / level.cell)):
+				if not TileShape.is_solid(level.rows, x, y):
+					room[y * width + x] = 1
+	var into_air := _steps_from(level, room, width, height, feather, 1, 0)
+	var into_room := _steps_from(level, room, width, height, feather, 0, 1)
+	var span := float(feather)
+	for i in width * height:
+		if room[i] == 1:
+			var d := into_room[i]
+			if d > 0:
+				near[i] = 0.5 + 0.5 * minf(float(d) / span, 1.0)
+		elif into_air[i] > 0:
+			near[i] = maxf(near[i], 0.5 * (1.0 - float(into_air[i]) / (span + 1.0)))
+
+
+## How many steps each cell of kind `to` (0 air, 1 room) is from the nearest
+## cell of kind `from`, walking only through `to` and never through stone, up
+## to `most`. Nought where it is further, or not of kind `to`.
+static func _steps_from(level: LevelGrid.Level, room: PackedByteArray, width: int, height: int, most: int, from: int, to: int) -> PackedInt32Array:
+	var steps := PackedInt32Array()
+	steps.resize(width * height)
+	var edge: Array[Vector2i] = []
+	for y in height:
+		for x in width:
+			if room[y * width + x] == from and (from == 1 or not TileShape.is_solid(level.rows, x, y)):
+				edge.append(Vector2i(x, y))
+	for ring in range(1, most + 1):
+		var next: Array[Vector2i] = []
+		for at in edge:
+			for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				var c := at + step
+				if c.x < 0 or c.y < 0 or c.x >= width or c.y >= height:
+					continue
+				var i := c.y * width + c.x
+				if room[i] != to or steps[i] > 0 or TileShape.is_solid(level.rows, c.x, c.y):
+					continue
+				steps[i] = ring
+				next.append(c)
+		edge = next
+	return steps
 
 
 static func _or_act1(tiles: ActTiles) -> ActTiles:

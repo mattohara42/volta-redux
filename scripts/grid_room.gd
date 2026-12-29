@@ -325,8 +325,10 @@ func _is_indoors(at: Vector2i) -> bool:
 	return level.back_rects("#").any(func(r: Rect2) -> bool: return r.has_point((Vector2(at) + Vector2(0.5, 0.5)) * level.cell))
 
 
+## The light field's (not `stone`) is feathered at doorways; the storm's
+## shelter keeps hard edges, because rain either falls on a cell or does not.
 func indoors(stone: bool) -> ImageTexture:
-	return TileArt.indoor_field(level, stone)
+	return TileArt.indoor_field(level, stone, 0 if stone else ATMOSPHERE.indoor_feather_cells)
 
 
 func indoors_size() -> Vector2:

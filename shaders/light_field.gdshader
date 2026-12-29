@@ -29,7 +29,8 @@ uniform float flickers[MAX_LIGHTS];
 
 // Where the room is under a roof, a texel a cell, and what that does to the
 // ambient (`LightField.darken_indoors`).
-uniform sampler2D inside : filter_nearest, repeat_disable, hint_default_black;
+// Smoothed, as `lit` is, so a doorway fades rather than steps.
+uniform sampler2D inside : filter_linear, repeat_disable, hint_default_black;
 uniform vec2 covers = vec2(1.0);
 uniform vec4 indoor_light : source_color = vec4(1.0);
 // Which of it a fire has lit yet, the same way, and the ambient where none has

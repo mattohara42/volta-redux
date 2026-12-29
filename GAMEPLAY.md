@@ -87,23 +87,31 @@ and quit. There is no title screen and no level select.
 2. **Forgiving jumps: met.** `config/movement.tres` already has
    `coyote_time = 0.1` and `jump_buffer_time = 0.12`, and so does
    `movement_strong.tres`.
-3. **Heavy hits: partly met.** Hitstop exists (`HitStop`), and a kill
-   holds for 60 ms (`hit_stop_kill = 0.06` in `config/sword.tres`). Every
-   sword hit on an enemy is a kill today, so the 40 ms freeze has no user
-   yet. Shake exists (`Shake`) and decays, but its size is fixed per event
-   (2 px on a kill, 1 px on an embed), because nothing takes damage in
-   amounts. There is no off switch for shake yet. The pause menu has one
-   for the storm's flashes, which is the natural home for it.
-4. **Fair enemies: needs an audit.** Enemies have tells. The two bosses
-   warn longer, as the rule allows: the generator at 0.8 s and Volta at
-   0.7 s (`config/enemies.tres`). Whether every attack has all three of
-   wind-up, flash and sound is not yet checked.
+3. **Heavy hits: met** (2026-12-29). A kill holds 60 ms
+   (`hit_stop_kill`); an enemy breaking a flame of your ward is the heavy
+   hit, 40 ms (`hit_stop_heavy`), with a shake that grows with every flame
+   already gone (`shake_ward`, `shake_ward_per_loss` in
+   `config/sword.tres`). The pause menu's SHAKE row scales every shake, and
+   at nothing the camera never moves (`ShakeSetting`).
+4. **Fair enemies: met for wake-ups and hunts** (2026-12-29). A sleeper
+   that is woken, and a scorpion that has just seen you, rattle
+   (`AudioConfig.warn`), flash hot twice under a light of their own, and
+   hold still for `warning_time` (0.5 s, `config/enemies.tres`) before they
+   come. A woken sleeper always finishes waking, so the warning always means
+   what it says. A bat already flying is a moving hazard with no single
+   attack to warn of; its path is its tell. The two bosses warn longer, as
+   the rule allows: the generator at 0.8 s and Volta at 0.7 s.
 5. **Readable rooms: with N5.** N5's proposed rules already say soft means
    far and the route is the brightest band on every screen. This rule
    adds leading lines toward the exit. N5 still waits on Matt's
    confirmation.
 6. **No giveaways: met as far as checked.** No hint system exists.
-7. **Gentle nudge: not built.**
+7. **Gentle nudge: built** (2026-12-29, `Nudge`, `NudgeRules`). After
+   20 s without getting 48 px closer than ever to the room's next objective
+   (the nearest unlit brazier on the way to the exit, else the exit), a soft
+   ring of firelight swells and fades over it, or at the screen's edge on the
+   way to it. A death or a new objective starts the clock again. Every number
+   is in `config/atmosphere.tres` (*Nudge*).
 8. **Fair luck: applies later.** Nothing in the game is random in a way
    that pays out. Randomness today is only looks and sound: arc shapes,
    bat flight phases, storm timing, sound pitch, and which death line you

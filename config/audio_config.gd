@@ -40,6 +40,8 @@ extends Resource
 @export var zap: AudioStream
 @export var geyser: AudioStream
 @export var crumble: AudioStream
+## A beast about to move: every regular enemy's warning (`GAMEPLAY.md`, rule 4).
+@export var warn: AudioStream
 
 @export_group("The bosses")
 @export var roar: AudioStream

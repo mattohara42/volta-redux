@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="AudioConfig" load_steps=25 format=3]
+[gd_resource type="Resource" script_class="AudioConfig" load_steps=26 format=3]
 
 [ext_resource type="Script" path="res://config/audio_config.gd" id="1_audio"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/loop_lava.wav" id="30_lava"]
@@ -18,6 +18,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/zap.wav" id="14_zap"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/geyser.wav" id="15_geyser"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/crumble.wav" id="16_crumble"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/warn.wav" id="40_warn"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/roar.wav" id="17_roar"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/short.wav" id="18_short"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/bolt.wav" id="19_bolt"]
@@ -48,6 +49,7 @@ gate = ExtResource("13_gate")
 zap = ExtResource("14_zap")
 geyser = ExtResource("15_geyser")
 crumble = ExtResource("16_crumble")
+warn = ExtResource("40_warn")
 roar = ExtResource("17_roar")
 short = ExtResource("18_short")
 bolt = ExtResource("19_bolt")

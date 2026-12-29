@@ -23,6 +23,7 @@ var _box: VBoxContainer
 var _music: Button
 var _effects: Button
 var _flashes: Button
+var _shake: Button
 var _new_game: Button
 
 
@@ -51,6 +52,7 @@ func _ready() -> void:
 	_music = _item("", func() -> void: _step(Audio.MUSIC_BUS, 1))
 	_effects = _item("", func() -> void: _step(Audio.SFX_BUS, 1))
 	_flashes = _item("", func() -> void: _step_flashes(1))
+	_shake = _item("", func() -> void: _step_shake(1))
 	_new_game = _item(NEW_GAME, _ask_new_game)
 	_new_game.focus_exited.connect(func() -> void: _new_game.text = NEW_GAME)
 	_item("LEAVE", func() -> void: get_tree().quit())
@@ -137,6 +139,12 @@ func _step_focused_level() -> void:
 		elif Input.is_action_just_pressed("ui_left"):
 			_step_flashes(-1)
 		return
+	if focused == _shake:
+		if Input.is_action_just_pressed("ui_right"):
+			_step_shake(1)
+		elif Input.is_action_just_pressed("ui_left"):
+			_step_shake(-1)
+		return
 	var bus := &""
 	if focused == _music:
 		bus = Audio.MUSIC_BUS
@@ -154,6 +162,11 @@ func _step_focused_level() -> void:
 ## on the row itself goes past the top.
 func _step(bus: StringName, by: int) -> void:
 	Audio.set_level(bus, next_level(Audio.levels[bus], by))
+	_refresh()
+
+
+func _step_shake(by: int) -> void:
+	ShakeSetting.set_level(next_level(ShakeSetting.level(), by))
 	_refresh()
 
 
@@ -176,6 +189,7 @@ func _refresh() -> void:
 	_music.text = "MUSIC    %s" % level_bar(Audio.levels[Audio.MUSIC_BUS])
 	_effects.text = "EFFECTS  %s" % level_bar(Audio.levels[Audio.SFX_BUS])
 	_flashes.text = "FLASHES  %s" % level_bar(Flashes.level())
+	_shake.text = "SHAKE    %s" % level_bar(ShakeSetting.level())
 
 
 ## A level drawn as text: `[=======---]` for 0.7.

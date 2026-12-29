@@ -91,6 +91,14 @@ extends Resource
 ## The same for a sword biting wood or metal: a nudge, not a hit.
 @export var shake_embed: float = 1.0
 @export var shake_embed_seconds: float = 0.08
+## A heavy hit: an enemy breaking a flame of your ward (`GAMEPLAY.md`, rule 3).
+## The freeze, seconds, and a shake bigger than a kill's, because it is you
+## that was hit. `shake_ward_per_loss` adds that much again for each flame
+## already gone, so the shake grows with the damage.
+@export var hit_stop_heavy: float = 0.04
+@export var shake_ward: float = 2.5
+@export var shake_ward_per_loss: float = 1.0
+@export var shake_ward_seconds: float = 0.22
 ## How far the newest sword in the counter jumps when one comes home, whole
 ## art px, and how long it stays up, seconds. Whole pixels, so the HUD keeps
 ## the art's pixel size.

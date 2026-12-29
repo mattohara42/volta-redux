@@ -124,6 +124,10 @@ extends Resource
 ## Bands between full dark and full light in a room's light (`LightField`).
 ## Fewer is chunkier pixel-art banding, more is smoother.
 @export var light_field_steps: float = 8.0
+## Where a room under a roof opens onto the air, its dark fades over this many
+## cells each way rather than stopping at a cell's edge, so a doorway or an
+## arch reads as the light changing and not as a box (Matt, 2026-12-27).
+@export_range(0, 8) var indoor_feather_cells: int = 3
 ## Rooms are dark until a fire is lit in them (`Firelight`): how many cells a
 ## brazier's light rolls out through the open, and a torch's you light yourself;
 ## how fast, cells a second; and over how many cells it fades out at the end.
@@ -164,6 +168,21 @@ extends Resource
 ## screen is never lost in a dark corner.
 @export var light_sword_radius: float = 22.0
 @export_range(0.0, 1.0) var light_sword_strength: float = 0.3
+
+@export_group("Nudge")
+## The gentle nudge (`GAMEPLAY.md`, rule 7, `Nudge`): after this many seconds
+## of not getting closer to the room's next objective, it pulses softly.
+@export var nudge_after_seconds: float = 20.0
+## One swell and fade, seconds.
+@export var nudge_period: float = 1.6
+## Getting this many px closer than ever counts as progress.
+@export var nudge_progress: float = 48.0
+## A brazier further than this behind the hero, the wrong way from the exit,
+## is not the next objective, px.
+@export var nudge_behind: float = 32.0
+## The ring's size, art px, and how bright it gets at the top of a swell.
+@export var nudge_radius: float = 18.0
+@export_range(0.0, 1.0) var nudge_strength: float = 0.45
 
 @export_group("Steam")
 ## A geyser's jet (`shaders/steam.gdshader`): how fast its billows rise, px/s.
