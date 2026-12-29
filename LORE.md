@@ -44,7 +44,23 @@ Two things to settle before it goes further:
   hint may be safer than the name.
 - **Splash screens.** An intro of splash screens is a cutscene of sorts,
   and `SPEC.md`'s *Non-goals* says the story is never told by cutscenes.
-  Either the intro is the exception or the rule changes.
+  The draft opening below is told while you play instead, so neither has
+  to give way. Matt's call whether that is the intro he meant.
+
+## The opening, told while you play (draft, 2026-12-29)
+
+Built from the seed above, in its own words, for Matt to keep, change or
+cut (`config/act1.tres`, `intro_lines`). One line at a time over the
+forest's first course, each as the hero passes its spot, after the title
+has gone. Nothing waits and nothing takes the controls, so it is told by
+the place rather than by a cutscene, which keeps `SPEC.md`'s rule:
+
+1. VOLTA IS BACK
+2. LOTHAR COMES DOWN FROM THE HILLS
+3. WITH A MAGIC SWORD THAT ALWAYS COMES BACK
+4. AND A DESTINY
+
+Conan is not named. If a hint is wanted, it is Matt's line to write.
 
 ## Open for Matt
 
