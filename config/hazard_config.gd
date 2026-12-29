@@ -122,6 +122,11 @@ extends Resource
 @export var tide_rise_time: float = 1.0
 @export var tide_high_time: float = 1.6
 @export var tide_fall_time: float = 1.0
+## A tide that climbs a shaft (`tide climb` in a level): it lies low this long,
+## then rises at this pace, px/s, however tall the shaft, so the climb out is a
+## race you can see coming. Its high and fall are the tide's own.
+@export var tide_climb_low_time: float = 1.0
+@export var tide_climb_speed: float = 20.0
 
 @export_group("Portals")
 ## The original's portal (`LEVELS.md`, Decisions 2026-10-25): each door is

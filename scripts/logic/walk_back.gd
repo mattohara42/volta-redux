@@ -4,7 +4,8 @@
 ## them: walking along one, jumping or stepping off it on a real arc (the same
 ## gravity and run speed as `Motion`), climbing a ladder, riding a ferry, being
 ## thrown up a geyser. Going forward the hero may also stand on a sword thrown
-## into wood or metal. Going back may not: a route home that needs a trick is
+## into wood or metal, from anywhere he can stand or from the top of a jet,
+## which holds him there while he throws. Going back may not: a route home that needs a trick is
 ## the drop the kids got stuck behind.
 ##
 ## What it reports is every surface you can reach from the start that has no
@@ -220,8 +221,17 @@ static func rungs_of(ladders: Array[Rect2]) -> Array[Rect2]:
 static func _ledges(base: Array[Rect2], layout: Layout, moves: Moves) -> Array[Rect2]:
 	var found: Array[Rect2] = []
 	var from: Array[Rect2] = base.duplicate()
-	for _round in LEDGE_ROUNDS:
+	for round_index in LEDGE_ROUNDS:
 		var fresh: Array[Rect2] = []
+		if round_index == 0:
+			# The top of a jet holds you level with its shaft's top: a throw
+			# from there is the high bank's (`act2_caverns.beats`, 18).
+			for shaft in layout.geysers:
+				var at := Vector2(shaft.get_center().x, shaft.position.y - moves.hero_height * 0.5)
+				for dir: float in [-1.0, 1.0]:
+					var ledge := _throw(at, dir, layout, moves)
+					if ledge.size.x > 0.0 and not _has(fresh, ledge):
+						fresh.append(ledge)
 		for surface in from:
 			for x in _samples(surface):
 				var y := surface.position.y - moves.hero_height * 0.5

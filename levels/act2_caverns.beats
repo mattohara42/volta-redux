@@ -1,4 +1,10 @@
 # The lava caverns: Act 2, level 1
+# BUILT (Matt, 2026-12-29: "one big level"): all of it is in
+# `levels/act2_caverns.level`, written by `tools/act2_caverns_layout.py`.
+# Where the build had to differ from the sheet, the beat says so. Brought up to the sword set
+# (2026-12-27) on the way: lava no longer takes a sword, the graveyard's whole
+# sword is a live coal, the forge hall's chest is a coal, and the well's jet
+# rises out of rock beside the lava, not out of it (Matt's playtest, 12-27).
 # DRAFT by Claude for Matt to mark up (2026-10-25). Started before G2 passes,
 # at Matt's word: the plan is provisional until he and the kids have played
 # the rebuilt wall. Nothing is built from it until he approves it. Matt's
@@ -64,8 +70,9 @@ can kill you: the tide
 brazier: at the passage mouth
 
 ## 8. The geyser well  [develop: the geyser]  floors 3 to 5
-A jet that comes out of lava, not rock: step in while it runs, or step in
-the lava. A bat at the well's top ledge. Throw at it from the well floor,
+A steam vent in the rock beside the lava (it was a jet out of the lava,
+which Matt found improbable, 2026-12-27): step in while it runs, or step in
+the lava past it. A bat at the well's top ledge. Throw at it from the well floor,
 then ride the jet. A sword that misses comes home to you at the top, not
 at the floor you threw from.
 can kill you: the bat, the lava
@@ -79,8 +86,8 @@ fight over again. It opens for a few seconds, then its top door opens in
 the cave a second later, and so on in turn.
 Inside, a floor scattered with swords left by whoever came before and did
 not come back for theirs. Every one is broken (snapped blades, lone hilts,
-rusted stubs) except one, which is whole, and is a fourth sword. Taking it
-wakes a roost in the cave roof.
+rusted stubs), and among them a live coal (the set is three, so no fourth
+sword, 2026-12-29). Taking it wakes a roost in the cave roof.
 The way back is the top door. You come out of the bottom door still moving
 the way you went in, onto the lip with the lava past it, so the run into
 the top door has to be a short one and you have to stop on the lip.
@@ -115,8 +122,8 @@ can kill you: the bat, the tide
 
 ## 12. The forge hall  [breather]  floor 3
 An old working: anvils, a quench trough of lava, chains on the walls. From
-below, a sound you will hear again at the lair. A chest, because the next
-stretch is the hardest.
+below, a sound you will hear again at the lair. A live coal, because the
+next stretch is the hardest.
 brazier: here
 
 ## 13. The flue  [twist: the geyser]  floors 3 to 1
@@ -142,6 +149,10 @@ stays up while the sword holds it. Ride across, go through, recall it from
 the far side, and the gate drops behind you. An eyeball drifts over the
 ferry's path at your height: a throw at the switch that misses comes home
 through it, and it eats the sword.
+(Built 2026-12-29 as a lift down a lava shaft, not a ferry across: side on,
+a ferry cannot pass a pillar. The switch is in the shaft's wall at riding
+height, below the top dock's throw and above the foot's, and the gate is at
+the foot.)
 can kill you: the lava, the eyeball
 loop: past the gate, a passage back to the brazier at 14
 
@@ -160,13 +171,18 @@ a low tide. Cross, turn when the tide is going down, come back, and fall
 through to the passage, then cross it to the far refuge before it rises.
 An ant walks the passage ceiling, so the wait for a low tide is not a
 wait you can stand still for.
+(Built 2026-12-29 with a slot at the far wall over a refuge, and a ladder in
+it: the walk back up, which every room has to have. It is also a way down
+that leaves the planks whole.)
 can kill you: the tide, the ant
 
 ## 18. The high bank  [combine: the geyser + a sword is a ledge]  floors 1 to 2
 A jet that throws you a storey short of the bank, against a timber face.
-At the top of the jet, throw into the timber. On the next eruption, ride up
-and step off onto your sword, then up onto the bank, and recall it from
-there.
+At the top of the jet, throw into the timber, and step off the jet onto the
+shelf beside it. Jump from the shelf to your sword, then up onto the bank,
+and recall it from there. (Built 2026-12-29: a jet holds you level with its
+top and a sword goes in a body's middle higher than your feet, so from the
+jet itself the sword is out of reach. The shelf is a jump below it.)
 can kill you: the lava
 brazier: on the high bank
 
