@@ -72,6 +72,9 @@ func test_the_postern_sill_lands_a_throw_in_the_skeletons_top() -> void:
 	var level := _level()
 	var skeleton := level.thing("K")
 	check(skeleton.flag("dormant"), "asleep")
+	# Its armour meets you, so a throw from the floor bounces and the sill is
+	# the answer (Matt, 2026-12-27: the step read as pointless).
+	check(skeleton.flag("faces_left"), "facing the way you come")
 	var patrol := _patrol(skeleton)
 	var roof := Rect2()
 	for solid in level.solids():
@@ -115,10 +118,10 @@ func test_the_guardroom_has_a_step_in_range_of_each_guard() -> void:
 	check(first.x > near.end.x and second.y < far.position.x, "neither guard reaches a step")
 	check(near.end.x - world.hero_width * 0.5 + sword.max_range >= first.x, "the near step reaches the first")
 	check(far.position.x + world.hero_width * 0.5 - sword.max_range <= second.y, "the far step reaches the second")
-	var chest := false
-	for base in level.chests:
-		chest = chest or (is_equal_approx(base.y, FLOOR_2) and base.x < near.position.x)
-	check(chest, "a chest before the near step")
+	var coal := false
+	for t in level.of_kind("coal"):
+		coal = coal or (is_equal_approx(t.rect.end.y, FLOOR_2) and t.rect.end.x <= near.position.x)
+	check(coal, "a live coal before the near step")
 	var brazier := false
 	for base in level.braziers:
 		brazier = brazier or (is_equal_approx(base.y, FLOOR_2) and base.x > far.end.x)
@@ -212,6 +215,12 @@ func test_the_high_hoarding_has_bats_over_planks_that_hold_once() -> void:
 	for anchor in ["Z", "N"]:
 		var box := _bat_box(anchor)
 		check(box.position.y < line and box.end.y > line, "bat %s crosses the throw line" % anchor)
+	# The pocket past the planks ends in a live coal (Matt, 2026-12-27: it
+	# led to nothing once the sword set took its sword).
+	var coal := false
+	for t in level.of_kind("coal"):
+		coal = coal or (is_equal_approx(t.rect.end.y, FLOOR_5) and t.rect.position.x >= planks.rect.end.x)
+	check(coal, "a live coal past the planks")
 
 
 ## Beat 8. A wooden stanchion, then planks that hold once over spikes, then
@@ -230,10 +239,10 @@ func test_the_hoarding_chest_is_reached_over_planks_that_hold_once() -> void:
 			spiked += bed.size.x
 	check_eq(spiked, planks.rect.size.x, "over spikes their whole width")
 	var chest := Vector2.ZERO
-	for base in level.chests:
-		if is_equal_approx(base.y, FLOOR_3) and base.x > planks.rect.end.x:
-			chest = base
-	check(chest != Vector2.ZERO, "the chest beyond them")
+	for t in level.of_kind("coal"):
+		if is_equal_approx(t.rect.end.y, FLOOR_3) and t.rect.position.x > planks.rect.end.x:
+			chest = Vector2(t.rect.get_center().x, t.rect.end.y)
+	check(chest != Vector2.ZERO, "the live coal beyond them")
 	var line := _throw_y(FLOOR_3)
 	var post := Rect2()
 	for wood in level.wood:
@@ -565,14 +574,9 @@ func test_no_bat_flies_at_the_beacon() -> void:
 
 
 ## The sword set (Matt, 2026-12-27): no sword lies in the wall to be found,
-## since a found sword would add nothing to a full set, and the two chests
-## that reward a detour each stand beside a live coal.
-func test_the_wall_has_coals_beside_its_chests_and_no_found_swords() -> void:
+## since a found sword would add nothing to a full set. The two chests that
+## rewarded a detour are gone and their live coals stand alone (2026-12-29).
+func test_the_wall_has_coals_and_no_chests_or_found_swords() -> void:
 	var level := _level()
 	check_eq(level.of_kind("sword").size(), 0, "no found swords")
-	for base in level.chests:
-		var beside := false
-		for t in level.of_kind("coal"):
-			var at := Vector2(t.rect.get_center().x, t.rect.end.y)
-			beside = beside or (is_equal_approx(at.y, base.y) and absf(at.x - base.x) <= float(level.cell))
-		check(beside, "a live coal beside the chest at %s" % base)
+	check_eq(level.chests.size(), 0, "no chests")

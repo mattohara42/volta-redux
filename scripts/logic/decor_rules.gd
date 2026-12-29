@@ -34,6 +34,9 @@
 class_name DecorRules
 extends RefCounted
 
+## The widest hole in a wall walk the parapet runs on over, cells.
+const PARAPET_BRIDGE := 3
+
 const STYLES: PackedStringArray = ["castle", "forest"]
 
 ## A drop is a wall when it falls at least this many cells.
@@ -188,6 +191,40 @@ static func _battlements(rows: Array[String], grid: Array[String], back: Diction
 		for x in range(from, to + 1):
 			if _sky_above(rows, x, y) and not back.has(Vector2i(x, y)):
 				_put(rows, grid, x, y, "n")
+	_bridge_ladder_gaps(rows, grid)
+
+
+## Where a ladder comes up through a wall walk, the parapet runs on behind it
+## rather than stopping either side of the hole (Matt, 2026-12-27: the
+## battlements broke awkwardly round the ladders). A gap of up to
+## `PARAPET_BRIDGE` cells between two runs of battlements, with a ladder in it
+## or just under it, is filled wherever the map leaves air.
+static func _bridge_ladder_gaps(rows: Array[String], grid: Array[String]) -> void:
+	for y in grid.size():
+		var row := grid[y]
+		var x := 0
+		while x < row.length():
+			if row[x] != "n":
+				x += 1
+				continue
+			var end := x
+			while end + 1 < row.length() and row[end + 1] == "n":
+				end += 1
+			var next := end + 1
+			while next < row.length() and row[next] != "n" and next - end - 1 <= PARAPET_BRIDGE:
+				next += 1
+			var gap := next - end - 1
+			if next < row.length() and row[next] == "n" and gap >= 1 and gap <= PARAPET_BRIDGE:
+				var ladder := false
+				for c in range(end + 1, next):
+					if rows[y][c] == "H" or (y + 1 < rows.size() and rows[y + 1][c] == "H"):
+						ladder = true
+				if ladder:
+					for c in range(end + 1, next):
+						if rows[y][c] == AIR and grid[y][c] == AIR:
+							grid[y] = grid[y].substr(0, c) + "n" + grid[y].substr(c + 1)
+			row = grid[y]
+			x = end + 1
 
 
 static func _torches(rows: Array[String], grid: Array[String], back: Dictionary) -> void:

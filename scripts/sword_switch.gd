@@ -15,6 +15,7 @@ signal held_changed(is_held: bool)
 ## How far past the block's edges a sword still counts as in the switch. A sword
 ## stops with its blade against the face, so without this the overlap is a hair
 ## wide and whether it registers is down to rounding.
+const LIFT: AtmosphereConfig = preload("res://config/atmosphere.tres")
 const REACH: float = 12.0
 
 ## The slot a blade goes into, in px. Sits at the block's vertical centre, which
@@ -44,6 +45,8 @@ func _ready() -> void:
 	# Layer 4 is swords. The switch watches for them and nothing else.
 	collision_layer = 0
 	collision_mask = 8
+	# Its gold over the dark (`GAMEPLAY.md`, rule 5).
+	Lift.attach(self, _draw_switch, LIFT.lift_switch)
 
 
 func _physics_process(_delta: float) -> void:
@@ -75,22 +78,27 @@ func _a_sword_is_in_it() -> bool:
 ## So: gold from across the room, and a slot at throw height, so the shape says
 ## a blade goes in here rather than leaving you to discover it by spending one.
 func _draw() -> void:
+	_draw_switch(self)
+
+
+## The switch as it stands, on `canvas`: its own, or its `Lift` over the dark.
+func _draw_switch(canvas: CanvasItem) -> void:
 	if _block == Vector2.ZERO:
 		return
 	var block := Rect2(-_block * 0.5, _block)
 	var gold: Color = Palette.GOLD_FACE if is_held else Palette.GOLD_SHADE
 
-	draw_rect(block, Palette.WOOD_DEEP)
-	draw_rect(Rect2(block.position, Vector2(block.size.x, 3.0)), Palette.WOOD_FACE)
+	canvas.draw_rect(block, Palette.WOOD_DEEP)
+	canvas.draw_rect(Rect2(block.position, Vector2(block.size.x, 3.0)), Palette.WOOD_FACE)
 
 	var slot := Rect2(block.position.x, -SLOT_HEIGHT * 0.5, block.size.x, SLOT_HEIGHT)
-	draw_rect(slot, Palette.GOLD_FACE if is_held else Palette.BACKDROP)
-	draw_line(slot.position, Vector2(slot.end.x, slot.position.y), gold, 1.0)
-	draw_line(Vector2(slot.position.x, slot.end.y), slot.end, gold, 1.0)
+	canvas.draw_rect(slot, Palette.GOLD_FACE if is_held else Palette.BACKDROP)
+	canvas.draw_line(slot.position, Vector2(slot.end.x, slot.position.y), gold, 1.0)
+	canvas.draw_line(Vector2(slot.position.x, slot.end.y), slot.end, gold, 1.0)
 
 	# Mouth plates at both ends. A sword can arrive from either side, and the
 	# silhouette needs the notch in it either way: ART_DIRECTION.md makes
 	# silhouette a rule rather than a preference.
 	var plate := Vector2(3.0, SLOT_HEIGHT + 10.0)
-	draw_rect(Rect2(block.position.x, -plate.y * 0.5, plate.x, plate.y), gold)
-	draw_rect(Rect2(block.end.x - plate.x, -plate.y * 0.5, plate.x, plate.y), gold)
+	canvas.draw_rect(Rect2(block.position.x, -plate.y * 0.5, plate.x, plate.y), gold)
+	canvas.draw_rect(Rect2(block.end.x - plate.x, -plate.y * 0.5, plate.x, plate.y), gold)

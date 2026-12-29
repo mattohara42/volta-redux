@@ -29,6 +29,8 @@ const WORLD_MASK := 1
 
 var _range: float = 0.0
 var _home := Vector2.ZERO
+## Which way it faces when the room puts it down, and after every respawn.
+var _home_facing := 1.0
 var _hunt := ScorpionHunt.State.new()
 ## Seconds still to wait before moving, the hero's freeze at a respawn.
 var _frozen := 0.0
@@ -82,6 +84,16 @@ func _physics_process(delta: float) -> void:
 	_face_sprite(_hunt.facing)
 
 
+## Turns it to face `dir` (1 right, -1 left) where the room put it, which is
+## also how it comes back at a respawn: a sleeper whose armour meets you
+## (`faces_left` in a level's `[things]`).
+func face(dir: float) -> void:
+	_home_facing = signf(dir) if dir != 0.0 else 1.0
+	_hunt.facing = _home_facing
+	if _sprite != null:
+		_face_sprite(_hunt.facing)
+
+
 ## Asleep, it still twitches now and then, so it reads as a beast and not a
 ## rock (Matt, 2026-12-27).
 func start_dormant() -> void:
@@ -122,6 +134,7 @@ func _clear_line_to(target: Vector2) -> bool:
 func reset(frozen_for: float) -> void:
 	_hunt = ScorpionHunt.State.new()
 	_hunt.x = _home.x
+	_hunt.facing = _home_facing
 	_frozen = maxf(frozen_for, 0.0)
 	position.x = _hunt.x
 	_face_sprite(_hunt.facing)

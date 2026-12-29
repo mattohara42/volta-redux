@@ -191,6 +191,8 @@ func _build_things() -> void:
 		var size := t.size("size", SCORPION_SIZE)
 		var base := Vector2(t.rect.get_center().x, t.rect.end.y)
 		var scorpion := _add_scorpion(Rect2(base - Vector2(size.x * 0.5, size.y), size), t.number("range", 0.0))
+		if scorpion != null and t.flag("faces_left"):
+			scorpion.face(-1.0)
 		if scorpion != null and t.flag("dormant"):
 			scorpion.start_dormant()
 	for t in level.of_kind("portal"):
