@@ -59,7 +59,7 @@ func _find_player() -> Player:
 func _process(delta: float) -> void:
 	if _player == null:
 		return
-	# Real seconds, not game seconds: a catch's hit-stop holds game time at
+	# Real seconds, not game seconds: a catch's hit-stop holds game time near
 	# zero, and the jump that marks the catch should not wait it out.
 	var real := delta / Engine.time_scale if Engine.time_scale > 0.0 else 1.0 / 60.0
 	if _held_before >= 0 and _player.swords_held > _held_before:

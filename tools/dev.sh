@@ -10,6 +10,8 @@
 #   tools/dev.sh scenarios [filter]  the capture-and-check scenarios CI runs
 #   tools/dev.sh route               every room's exit, in order, to the ending
 #   tools/dev.sh walkback [filter]   every room can be walked back to its start
+#   tools/dev.sh ferries [filter]    ride every ferry, through a hit stop
+#   tools/dev.sh enemies [filter]    no enemy buried, every one still drawn
 #   tools/dev.sh frametime [scene]   frame times in a real build (R3)
 #   tools/dev.sh decorate LEVEL STYLE [--replace|--add=KINDS]   a level's [decor], by rule (N2)
 #
@@ -75,6 +77,12 @@ frametime)
 	;;
 walkback)
 	"$GODOT_BIN" --headless --path . --script res://tools/walk_back_check.gd -- "${1:-}"
+	;;
+ferries)
+	"$GODOT_BIN" --headless --fixed-fps 60 --path . --script res://tools/ferry_check.gd -- "${1:-}"
+	;;
+enemies)
+	"$GODOT_BIN" --headless --fixed-fps 60 --path . --script res://tools/enemy_check.gd -- "${1:-}"
 	;;
 decorate)
 	"$GODOT_BIN" --headless --path . --script res://tools/decorate.gd -- "$@"

@@ -144,6 +144,7 @@ func _build_things() -> void:
 	var openers := {}
 	for t in level.of_kind("switch"):
 		var switch := _add_switch(t.rect)
+		switch.latches = t.flag("latch")
 		switches[t.anchor] = switch
 		_wire_opener(t, switch, openers)
 	for t in level.of_kind("plate"):

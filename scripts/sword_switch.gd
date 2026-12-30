@@ -23,6 +23,12 @@ const REACH: float = 12.0
 const SLOT_HEIGHT: float = 8.0
 
 var is_held := false
+## A plain switch: one sword in it and it stays held for good, so its gate
+## stays open (`latch` in a level's `[things]`). Matt, Dec 30: with swords
+## never lost, a switch that needs a sword left in it costs nothing, so it
+## should not pretend to be a puzzle. Two-switch gates stay as they were:
+## they take two of your three swords at once.
+var latches := false
 
 ## The block itself, which is smaller than the area that senses it.
 var _block := Vector2.ZERO
@@ -50,6 +56,8 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if latches and is_held:
+		return
 	var held := _a_sword_is_in_it()
 	if held == is_held:
 		return

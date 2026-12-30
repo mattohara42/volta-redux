@@ -518,10 +518,10 @@ class CaptureAgent:
 			await _step()
 
 	## One physics frame of game time. A hit-stop (`HitStop`) holds the time
-	## scale at zero while physics frames keep ticking with nothing moving, so
+	## scale near zero while physics frames keep ticking with nothing moving, so
 	## those frames are waited out rather than counted: a scripted run's frame
 	## counts mean the same game time whether or not a hit landed in it.
 	func _step() -> void:
 		await get_tree().physics_frame
-		while Engine.time_scale == 0.0:
+		while HitStop.stopped():
 			await get_tree().physics_frame
