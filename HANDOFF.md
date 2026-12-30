@@ -7,10 +7,10 @@
 | | |
 |---|---|
 | **State** | waiting on Matt's play |
-| **Updated** | 2026-12-29 |
-| **Last change** | The plateau pass, merged to main on Matt's word (2026-12-29): rules everywhere (#236: enemy warnings, SHAKE row, heavy hits, the 20 s nudge, soft light edges), the forest (#237: a safe course first; floors, ladders and beasts read in the dark), the wall (#238: parapets behind ladders, the sill's sleeper faces you, a coal in the high pocket, no chests in Act 1) the opening told while you play (#239), and the cave as one level, beats 1 to 19 (#240, `levels/act2_caverns.level`, written by `tools/act2_caverns_layout.py`), with a climbing tide, a throw from a jet's top in the walk-back check and a tide fix for tall levels. Numbers in `audits/2026-12-29-plateau.md`. |
-| **Blocked on Matt** | Play the plateau build, the cave above all: the shaft's climb pace (`tide_climb_speed`) and the high bank's shelf jump are the likeliest numbers to change. The opening's four lines are a draft for him (`LORE.md`). Enemy frequency in the wall (32, all agreed beats). `BRIEF.md`'s pillars, USP and session length. |
-| **Next** | Matt plays the cave. Then N4. |
+| **Updated** | 2026-12-30 |
+| **Last change** | Matt's Dec 30 playtest, first half (`dec30-fixes`): the cave ferry crash (a hit stop made a ferry's speed 0/0; `HitStop.STOPPED`), the invisible sleeper before the forest's first torch (killed asleep, it came back drawing only its outline), the wall's one-switch doors latch open, ladders asked not counted, portals slide the view and mark their pairs. New CI checks: `dev.sh ferries`, `enemies`, `climbs`. The forest art pass is the next PR. |
+| **Blocked on Matt** | Play the ferry, the oak's sleeper, a portal trip and the wall's doors. The cave's switch W (ferry gate) still holds a sword: same question as the wall's, his call. Still open from before: the shaft's climb pace, the high bank's shelf jump, the opening's four lines (`LORE.md`), wall enemy count, `BRIEF.md`'s pillars, USP and session length. |
+| **Next** | The forest art pass: trees as one piece with limbs, ground with worn edges, vines as strands. Then N4. |
 | **Links** | [Design review](https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3), [look review](https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). No live site: it is a native app. |
 
 **Phase:** 3 rebuilt, depth before breadth. **G2 passed** on the rebuilt Act 1 (Matt, 2026-11-12). N3 and S1 are done:
