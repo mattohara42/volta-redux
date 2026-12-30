@@ -57,6 +57,21 @@ jobs:
       - name: Every room can be walked back
         run: GODOT=~/godot/godot tools/dev.sh walkback
 
+      # Matt's Dec 30 crash: a hit stop while riding a ferry over lava left
+      # the hero NaN. Rides every ferry in every act through two stops.
+      - name: Every ferry can be ridden through a hit stop
+        run: GODOT=~/godot/godot tools/dev.sh ferries
+
+      # Matt's Dec 30 "invisible enemy": no enemy buried in a wall, and every
+      # one still drawn after being killed and brought back.
+      - name: Every enemy is out in the open and drawn
+        run: GODOT=~/godot/godot tools/dev.sh enemies
+
+      # Matt's Dec 30 vine: every ladder and vine takes you anywhere across
+      # its drawn width.
+      - name: Every ladder takes you across its width
+        run: GODOT=~/godot/godot tools/dev.sh climbs
+
       # N1's benches and the S1 slice are in no act, so the walk above does
       # not reach them.
       - name: The N1 benches and the slice can be walked back

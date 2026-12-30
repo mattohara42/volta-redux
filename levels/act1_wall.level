@@ -68,16 +68,16 @@ P bat
 Q bat
 R bat
 I gate
-F switch opens=I
+F switch opens=I latch
 U slab holds=1
 G gate
-S switch opens=G
+S switch opens=G latch
 Y slab holds=1
 V slab holds=1
 Z bat
 N bat
 D cage
-1 switch opens=2
+1 switch opens=2 latch
 2 gate
 3 bat
 4 bat
@@ -97,7 +97,7 @@ i eyeball
 j slab holds=1
 k scorpion range=128
 o sill height=12
-m switch opens=n
+m switch opens=n latch
 l scorpion range=48
 n gate
 p ant range=80

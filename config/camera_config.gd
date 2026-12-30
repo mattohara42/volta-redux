@@ -18,3 +18,7 @@ extends Resource
 ## Godot's own position smoothing, which follows the hero and the lead both.
 ## It lived in player.tscn until N0.
 @export var smoothing_speed: float = 8.0
+## How long the view slides from a portal's entrance to its exit, seconds
+## (Matt, Dec 30: "i don't know if i moved forward or backward, up or down").
+## A cut told you nothing; the slide shows which way and how far you went.
+@export var portal_glide_seconds: float = 0.5

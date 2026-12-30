@@ -70,6 +70,9 @@ var _woke_warned := false
 ## by `_attach_sprite`. Art faces right; `_face_sprite` mirrors it.
 var _sprite: Node2D = null
 var _sprite_tree: AnimationTree = null
+## The state `_attach_sprite` started the tree in, started again by
+## `_set_sprite_animating` when a tree comes back on stopped.
+var _sprite_state: StringName = &""
 
 
 func configure(size: Vector2) -> void:
@@ -215,6 +218,7 @@ func _attach_sprite(scene: PackedScene, state: String) -> void:
 	_sprite = scene.instantiate()
 	add_child(_sprite)
 	_sprite_tree = _sprite.get_node("AnimationTree") as AnimationTree
+	_sprite_state = state
 	_sprite_tree["parameters/playback"].travel(state)
 	RimLight.attach(_sprite.get_node_or_null("AnimatedSprite2D") as CanvasItem, self)
 	# Its shape over the dark, so it reads in an unlit corner (`GAMEPLAY.md`,
@@ -229,9 +233,24 @@ func _face_sprite(facing: float) -> void:
 
 ## A dormant enemy is decoration, and decoration holds still: the sprite's
 ## animation stops until it wakes.
+##
+## Switching a tree back on can find its state machine stopped at Start, with
+## nothing playing: a sleeper killed asleep and revived came back that way
+## (Matt's "invisible enemy" before the forest's first torch, Dec 30). With
+## nothing playing, the mixer puts the sprite's animation back to its empty
+## default and it draws nothing, while its echo still shows a grey outline
+## and its body still kills. So it starts its state again whenever it is
+## stopped.
 func _set_sprite_animating(on: bool) -> void:
-	if _sprite_tree != null and _sprite_tree.active != on:
+	if _sprite_tree == null:
+		return
+	if _sprite_tree.active != on:
 		_sprite_tree.active = on
+	if on:
+		var playback: AnimationNodeStateMachinePlayback = _sprite_tree["parameters/playback"]
+		var at := playback.get_current_node()
+		if not playback.is_playing() or at == &"" or at == &"Start" or at == &"End":
+			playback.start(_sprite_state)
 
 
 ## The one thing every species calls first in its own `_physics_process`.
@@ -241,6 +260,9 @@ func _set_sprite_animating(on: bool) -> void:
 ## point: the surprise is that decoration moves at all.
 func _step_dormancy(delta: float) -> bool:
 	if not is_dormant:
+		# Cheap, and it catches a tree that came back on stopped a frame
+		# after it was switched on (`_set_sprite_animating`).
+		_set_sprite_animating(true)
 		return false
 	if _waking > 0.0:
 		_waking -= delta

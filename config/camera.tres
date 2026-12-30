@@ -9,3 +9,4 @@ raise = 40.0
 look_ahead_speed = 160.0
 look_ahead_min_speed = 20.0
 smoothing_speed = 8.0
+portal_glide_seconds = 0.5

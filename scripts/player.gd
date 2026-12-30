@@ -161,8 +161,6 @@ var _message_timer := 0.0
 ## out of a jet is.
 var _lift_speed := 0.0
 
-# Ladders currently overlapping the body.
-var _ladders_touched := 0
 ## Read by the debug overlay.
 var climbing := false
 
@@ -222,8 +220,6 @@ func _ready() -> void:
 	_sound.bus = Sfx.BUS
 	Lettering.apply(_message_label, death_config.message_font_size, Palette.FIRE_HOT)
 	_message_label.text = ""
-	_ladder_probe.area_entered.connect(func(_a: Area2D) -> void: _ladders_touched += 1)
-	_ladder_probe.area_exited.connect(func(_a: Area2D) -> void: _ladders_touched = maxi(_ladders_touched - 1, 0))
 
 
 func _physics_process(delta: float) -> void:
@@ -307,8 +303,16 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 
+## Asked of the probe each time rather than counted from enter and exit
+## signals: a count can drift (a respawn or a lift moving a ladder under the
+## hero), and a vine that will not take you when you are standing on it is
+## the bug Matt hit on Dec 30.
+func _on_a_ladder() -> bool:
+	return _ladder_probe.has_overlapping_areas()
+
+
 func _step_climbing(input_dir: float, climb_dir: float, delta: float) -> void:
-	if _ladders_touched == 0 or Input.is_action_just_pressed("jump"):
+	if not _on_a_ladder() or Input.is_action_just_pressed("jump"):
 		climbing = false
 		if Input.is_action_just_pressed("jump"):
 			_jump(delta)
@@ -351,7 +355,7 @@ func _step_recovery(delta: float) -> void:
 
 
 func _step_airborne(input_dir: float, climb_dir: float, on_floor: bool, delta: float) -> void:
-	if _ladders_touched > 0 and not is_zero_approx(climb_dir):
+	if _on_a_ladder() and not is_zero_approx(climb_dir):
 		climbing = true
 		_somersaulting = false
 		velocity = Vector2.ZERO
@@ -635,9 +639,15 @@ func warp_to(feet: Vector2) -> void:
 func pass_through(feet: Vector2) -> void:
 	var kept := velocity
 	var flipping := _somersaulting
+	var camera := get_node_or_null("Camera2D") as HeroCamera
+	var before := camera.get_screen_center_position() if camera != null else Vector2.ZERO
 	warp_to(feet)
 	velocity = kept
 	_somersaulting = flipping
+	# The view slides from the door you went in to the one you came out of
+	# (Matt, Dec 30), rather than cutting.
+	if camera != null:
+		camera.glide_from(before)
 
 
 ## Where the hero's feet meet the floor, in canvas coordinates.

@@ -580,3 +580,22 @@ func test_the_wall_has_coals_and_no_chests_or_found_swords() -> void:
 	var level := _level()
 	check_eq(level.of_kind("sword").size(), 0, "no found swords")
 	check_eq(level.chests.size(), 0, "no chests")
+
+
+## Matt, Dec 30: swords are never lost, so a door that keeps a sword in its
+## switch costs nothing. Each gate with one switch is a plain switch now: one
+## hit and it stays open. The inner gate's two switches stay a puzzle, since
+## holding both takes two of your three swords at once.
+func test_a_gate_with_one_switch_latches_and_the_pair_does_not() -> void:
+	var level := GridRoom.read("res://levels/act1_wall.level")
+	var by_gate := {}
+	for t in level.of_kind("switch"):
+		var opens := String(t.params.get("opens", ""))
+		by_gate[opens] = by_gate.get(opens, []) + [t]
+	for opens: String in by_gate:
+		var switches: Array = by_gate[opens]
+		for t in switches:
+			if switches.size() == 1:
+				check(t.flag("latch"), "gate %s: its one switch %s latches" % [opens, t.anchor])
+			else:
+				check(not t.flag("latch"), "gate %s: switch %s is half a pair and does not latch" % [opens, t.anchor])
