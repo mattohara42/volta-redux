@@ -24,8 +24,16 @@ const LIGHT_STRENGTH := 0.6
 const FRAME := 3.0
 ## The width of each band of light inside an open door, px.
 const BAND := 4.0
+## How high over the crown the pair's carving sits, and how big it is, px.
+const MARK_LIFT := 7.0
+const MARK_SIZE := 7.0
 
 var doors: Array[Rect2] = []
+## Which pair this is in its room, counted from 0 (`Bench._add_portal`). Both
+## doors carry the same carving over their crown, a different one for each
+## pair, so you know the door you come out of is the partner of the one you
+## went in (Matt, Dec 30).
+var pair := 0
 ## The room's tile set, for the door's art, or null to draw it in code.
 var art: ActTiles = null
 var _config: HazardConfig
@@ -96,6 +104,30 @@ func _draw() -> void:
 			_draw_art(doors[i], _openness(i))
 		else:
 			_draw_in_code(doors[i], _openness(i))
+		_draw_mark(i)
+
+
+## The pair's carving over door `i`'s crown: a ring, a triangle, a diamond or
+## a cross, gold because you use it, lit while either door is open.
+func _draw_mark(i: int) -> void:
+	var foot := PortalCycle.foot_of(doors[i])
+	var top := doors[i].position.y - FRAME
+	if art != null and art.portal_frame != null:
+		top = foot.y - art.portal_hole.size.y - art.portal_hole.position.y
+	var c := Vector2(foot.x, top - MARK_LIFT).floor()
+	var r := MARK_SIZE * 0.5
+	var lit := _openness(0) > 0.0 or _openness(1) > 0.0
+	var gold := Palette.GOLD_FACE if lit else Palette.GOLD_SHADE
+	match pair % 4:
+		0:
+			draw_arc(c, r, 0.0, TAU, 12, gold, 2.0)
+		1:
+			draw_colored_polygon(PackedVector2Array([c + Vector2(0, -r), c + Vector2(r, r), c + Vector2(-r, r)]), gold)
+		2:
+			draw_colored_polygon(PackedVector2Array([c + Vector2(0, -r), c + Vector2(r, 0), c + Vector2(0, r), c + Vector2(-r, 0)]), gold)
+		_:
+			draw_rect(Rect2(c - Vector2(1, r), Vector2(2, r * 2.0)), gold)
+			draw_rect(Rect2(c - Vector2(r, 1), Vector2(r * 2.0, 2)), gold)
 
 
 ## The opening's foot on the door's floor, the light in the opening, the slab

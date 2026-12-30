@@ -415,6 +415,7 @@ func _add_portal(first: Rect2, second: Rect2) -> Portal:
 		push_error("bench: a portal needs config/hazards.tres wired into the scene")
 		return null
 	var portal := Portal.new()
+	portal.pair = get_children().filter(func(n: Node) -> bool: return n is Portal).size()
 	portal.configure(first, second, hazards)
 	add_child(portal)
 	# Behind the hero: a doorway is something you stand in front of.
