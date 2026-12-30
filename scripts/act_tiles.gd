@@ -44,6 +44,9 @@ extends Resource
 @export var portal_slab: Texture2D = null
 @export var portal_hole := Rect2()
 
+## Ground with worn sides and rounded corners, and wood that grows as limbs,
+## posts and logs (`ForestArt`), instead of tiles in boxes. The forest's.
+@export var organic := false
 @export_group("Edges and depth (N2)")
 ## The line drawn along a solid's open side and under it (`TileShape`): the
 ## darkest outline already in the fill art, so an edge reads as the art's own.

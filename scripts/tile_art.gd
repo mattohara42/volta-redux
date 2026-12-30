@@ -416,6 +416,10 @@ static func draw_edges(canvas: CanvasItem, level: LevelGrid.Level, tiles: ActTil
 				continue
 			var edge := ACT1.edge_dark if row[x] == "&" else set.edge_dark
 			var at := Vector2(x, y) * cell
+			# `ForestArt` draws worn ground's side edges itself, where the wear
+			# leaves them.
+			if set.organic and row[x] == "#":
+				sides &= ~(TileShape.LEFT | TileShape.RIGHT)
 			if sides & TileShape.LEFT:
 				canvas.draw_rect(Rect2(at, Vector2(1.0, cell)), edge)
 			if sides & TileShape.RIGHT:
