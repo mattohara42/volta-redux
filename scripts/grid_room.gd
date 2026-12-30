@@ -404,8 +404,11 @@ func _draw_back(canvas: CanvasItem) -> void:
 
 ## What you stand on and against.
 func _draw_stone(canvas: CanvasItem) -> void:
-	for rect in level.ground_faces:
-		TileArt.draw_ground(canvas, rect, _tiles)
+	if _tiles != null and _tiles.organic:
+		ForestArt.draw_ground(canvas, level, _tiles)
+	else:
+		for rect in level.ground_faces:
+			TileArt.draw_ground(canvas, rect, _tiles)
 	var drawn_as_boughs := TileArt.bough_cells(level)
 	for rect in level.wall_faces:
 		if not _all_in(rect, drawn_as_boughs):
@@ -428,8 +431,11 @@ func _all_in(rect: Rect2, cells: Dictionary) -> bool:
 
 
 func _draw_level(canvas: CanvasItem) -> void:
-	for rect in level.wood:
-		TileArt.draw_wood(canvas, rect, _tiles)
+	if _tiles != null and _tiles.organic:
+		ForestArt.draw_wood(canvas, level, _tiles)
+	else:
+		for rect in level.wood:
+			TileArt.draw_wood(canvas, rect, _tiles)
 	for ladder in _ladders:
 		TileArt.draw_ladder(canvas, ladder, _tiles)
 	for bed in _spike_beds:

@@ -8,9 +8,9 @@
 |---|---|
 | **State** | waiting on Matt's play |
 | **Updated** | 2026-12-30 |
-| **Last change** | Matt's Dec 30 playtest, first half (`dec30-fixes`): the cave ferry crash (a hit stop made a ferry's speed 0/0; `HitStop.STOPPED`), the invisible sleeper before the forest's first torch (killed asleep, it came back drawing only its outline), the wall's one-switch doors latch open, ladders asked not counted, portals slide the view and mark their pairs. New CI checks: `dev.sh ferries`, `enemies`, `climbs`. The forest art pass is the next PR. |
-| **Blocked on Matt** | Play the ferry, the oak's sleeper, a portal trip and the wall's doors. The cave's switch W (ferry gate) still holds a sword: same question as the wall's, his call. Still open from before: the shaft's climb pace, the high bank's shelf jump, the opening's four lines (`LORE.md`), wall enemy count, `BRIEF.md`'s pillars, USP and session length. |
-| **Next** | The forest art pass: trees as one piece with limbs, ground with worn edges, vines as strands. Then N4. |
+| **Last change** | Matt's Dec 30 playtest. `dec30-fixes`: the cave ferry crash (a hit stop made a ferry's speed 0/0; `HitStop.STOPPED`), the invisible sleeper (killed asleep, it came back drawing only its outline), the wall's one-switch doors latch, ladders asked not counted, portals slide the view and mark their pairs; CI checks `dev.sh ferries`, `enemies`, `climbs`. `dec30-forest-art` on top: `ForestArt` draws wood as limbs growing from trunks (a tree drawn behind where there was none), posts as young trunks, the deep run as a log, ground with worn sides and rounded tops; the vine is twisted green strands (`tools/vine-art.py`). Numbers in `audits/2026-12-30-forest-art.md`. |
+| **Blocked on Matt** | Play both: the ferry, the oak's sleeper, a portal trip, the wall's doors, then the forest's look. The cave's switch W (ferry gate) still holds a sword, his call. The forest's background trunks and the oak's foot are unchanged. Still open: the shaft's climb pace, the high bank's shelf jump, the opening's four lines (`LORE.md`), wall enemy count, `BRIEF.md`'s pillars, USP and session length. |
+| **Next** | Matt plays. Then N4. |
 | **Links** | [Design review](https://claude.ai/artifact/3W1WwdBb7SB7BgcUTBu1x3), [look review](https://claude.ai/artifact/VznJakffciS7aC1PSZj6y3). No live site: it is a native app. |
 
 **Phase:** 3 rebuilt, depth before breadth. **G2 passed** on the rebuilt Act 1 (Matt, 2026-11-12). N3 and S1 are done:
